@@ -1,5 +1,5 @@
 /* Trois Lions · Practice pages (2026-12)
-   Rebuilds a practice page as four chapters: when clients come, what we do, what remains, how we work.
+   Rebuilds a practice page as four chapters: mandates, process, deliverables, principles.
    The page's own thesis and full statement are kept; everything here is added around them. */
 (function () {
   'use strict';
@@ -8,17 +8,17 @@
 
   var CALM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* ── shared: how we work (from the Approach section of the home page) ── */
+  /* ── shared: principles (from the Approach section of the home page) ── */
   var WAYS = [
     ['Principal-led', '파트너 직접 수행',
       'Every engagement is conducted directly by a principal with contractual authority. There are no junior analysts. There are no associates.',
-      '모든 사안은 계약상 권한을 가진 파트너가 직접 수행합니다. 주니어 애널리스트와 어소시에이트를 두지 않습니다.'],
-    ['Field intelligence', '현장의 정보',
+      '모든 자문은 계약상 권한을 가진 파트너가 직접 수행합니다. 주니어 애널리스트와 어소시에이트는 두지 않습니다.'],
+    ['Field intelligence', '현장 중심',
       'Our counsel draws on direct presence in conflict zones, sovereign negotiations, and high-consequence environments across four continents and seven theatres.',
-      '분쟁 지역, 주권 협상, 결과가 무거운 현장에 직접 있었던 경험에서 자문이 나옵니다. 네 개 대륙, 일곱 개 활동 지역에 걸친 경험입니다.'],
-    ['Outcome over output', '산출물보다 결과',
+      '분쟁 지역, 대정부 협상 등 고위험 현장에서 직접 활동한 경험을 바탕으로 자문합니다. 활동 범위는 4개 대륙, 7개 지역입니다.'],
+    ['Outcome over output', '결과 중심',
       'We do not measure our work by what is presented. We measure it by what moves.',
-      '일의 값은 실제로 움직인 것으로 잽니다.']
+      '업무 성과는 실제로 일어난 변화로 평가합니다.']
   ];
 
   /* ── pages ── */
@@ -29,45 +29,45 @@
         '정보가 불완전하고, 이해관계자의 이해가 어긋나며, 오판의 대가가 관할권과 시간축을 넘어 복리로 쌓이는 조건에서 의사결정의 구조를 설계합니다.'],
       when: {
         items: [
-          ['Before a commitment that cannot be reversed.', '되돌릴 수 없는 결정을 앞두었을 때'],
-          ['On entering a market where political risk and commercial logic cannot be separated.', '정치적 리스크와 상업적 논리를 분리할 수 없는 시장에 들어설 때'],
-          ['When a regulatory shift in one jurisdiction alters a transaction in another.', '한 관할권의 규제 변동이 다른 관할권의 거래를 흔들 때'],
-          ['When a single appointment to a board reshapes the balance of a venture.', '이사회의 인사 하나가 사업 전체의 균형을 바꿀 때']
+          ['Before a commitment that cannot be reversed.', '번복할 수 없는 의사결정을 앞둔 경우'],
+          ['On entering a market where political risk and commercial logic cannot be separated.', '정치적 리스크와 상업적 논리를 분리할 수 없는 시장에 진입하는 경우'],
+          ['When a regulatory shift in one jurisdiction alters a transaction in another.', '한 관할권의 규제 변동이 다른 관할권의 거래에 영향을 미치는 경우'],
+          ['When a single appointment to a board reshapes the balance of a venture.', '이사 한 명의 선임이 사업 전체의 균형을 바꾸는 경우']
         ],
         figure: 'compound',
         compound: {
-          range: ['When counsel enters', '자문이 들어오는 시점'],
+          range: ['Point of engagement', '자문 착수 시점'],
           axis: ['Consequence of error', '오판의 대가'],
-          ends: [['Earlier', '이른 개입'], ['Later', '늦은 개입']],
-          stages: [['Before the commitment', '결정 이전'], ['At the commitment', '결정 시점'], ['After second-order effects', '이차 효과 이후'], ['After third-order effects', '삼차 효과 이후']],
-          meter: ['What can still be prevented', '아직 막을 수 있는 것'],
+          ends: [['Earlier', '조기'], ['Later', '사후']],
+          stages: [['Before the commitment', '의사결정 이전'], ['At the commitment', '의사결정 시점'], ['After second-order effects', '이차 효과 발생 이후'], ['After third-order effects', '삼차 효과 발생 이후']],
+          meter: ['Scope for prevention', '예방 가능 범위'],
           caption: ['The consequences of error compound across jurisdictions and timeframes.', '오판의 대가는 관할권과 시간축을 넘어 복리로 쌓입니다.']
         }
       },
       does: {
         figure: 'topology',
         steps: [
-          ['Read what is presented', '제시된 것을 읽습니다', 'The formal structure: the parties, the board, the regulator of record.', '공식 구조입니다. 계약 당사자, 이사회, 소관 규제기관.'],
-          ['Map who actually decides', '실제로 결정하는 이를 그립니다', 'The unstated interests of sovereign actors, the institutional memory of regulators, the reputational calculus of principals who never appear in the documents.', '주권 행위자의 비공표 이해, 규제기관의 제도적 기억, 문서에 등장하지 않는 의사결정자의 평판 셈법.'],
-          ['Trace what follows', '이후의 파급을 따라갑니다', 'The second- and third-order effects that surface only after commitment.', '실행 이후에야 드러나는 이차·삼차 효과.'],
-          ['Design the decision', '결정을 설계합니다', 'The sequence of regulatory engagement, the calibration of local partnerships, governance that survives political transition, and the interlocutors whose endorsement determines access.', '규제 접촉의 순서, 현지 파트너십의 조율, 정치적 전환을 견디는 거버넌스, 진입을 좌우하는 접점 기관.']
+          ['Formal structure review', '공식 구조 검토', 'The formal structure: the parties, the board, the regulator of record.', '계약 당사자, 이사회, 소관 규제기관 등 공식 구조를 검토합니다.'],
+          ['Stakeholder mapping', '이해관계자 분석', 'The unstated interests of sovereign actors, the institutional memory of regulators, the reputational calculus of principals who never appear in the documents.', '주권 행위자의 비공표 이해, 규제기관의 제도적 기억, 공식 문서에 등장하지 않는 의사결정자의 평판 셈법을 파악합니다.'],
+          ['Consequence analysis', '파급효과 분석', 'The second- and third-order effects that surface only after commitment.', '실행 이후에 드러나는 이차·삼차 효과를 분석합니다.'],
+          ['Decision design', '의사결정 구조 설계', 'The sequence of regulatory engagement, the calibration of local partnerships, governance that survives political transition, and the interlocutors whose endorsement determines access.', '규제기관 협의 순서, 현지 파트너십, 정권 교체에도 유지되는 거버넌스, 시장 진입을 좌우하는 핵심 관계기관까지 포함해 의사결정 구조를 설계합니다.']
         ],
         topology: {
           alt: 'A decision at the centre, its formal structure, the informal networks around it, and the effects that follow.',
           labels: {
-            hub: ['Decision', '결정'], B: ['Board', '이사회'], R: ['Regulator', '규제기관'], X: ['Counterparty', '거래 상대방'], L: ['Local partner', '현지 파트너'],
-            S: ['Sovereign actor', '주권 행위자'], M: ['Institutional memory', '제도적 기억'], P: ['Principal off the record', '문서 밖의 의사결정자'], J: ['Another jurisdiction', '다른 관할권']
+            hub: ['Decision', '의사결정'], B: ['Board', '이사회'], R: ['Regulator', '규제기관'], X: ['Counterparty', '거래 상대방'], L: ['Local partner', '현지 파트너'],
+            S: ['Sovereign actor', '주권 행위자'], M: ['Institutional memory', '제도적 기억'], P: ['Principal off the record', '비공식 의사결정자'], J: ['Another jurisdiction', '타 관할권']
           }
         }
       },
       left: {
         items: [
-          ['Decision architecture', '의사결정 구조', 'The formal structure, the informal networks, and the effects that follow, in one frame.', '공식 구조, 비공식 영향력, 이후의 파급을 한 틀에 담습니다.'],
-          ['Stakeholder map', '이해관계자 지도', 'Drawn beyond the organisational chart.', '조직도 너머까지 그립니다.'],
-          ['Regulatory sequence', '규제 접촉의 순서', 'Whom to engage, and in what order.', '누구를 어떤 순서로 만날지 정합니다.'],
-          ['Partnership calibration', '현지 파트너십의 조율', 'Local partners, weighed and balanced.', '현지 파트너의 무게와 균형을 맞춥니다.'],
-          ['Governance design', '거버넌스 설계', 'Structures that survive political transition.', '정치적 전환을 견디는 구조를 세웁니다.'],
-          ['Institutional interlocutors', '접점 기관', 'The precise institutions whose endorsement determines access.', '진입을 좌우하는 정확한 기관을 짚습니다.']
+          ['Decision architecture', '의사결정 구조', 'The formal structure, the informal networks, and the effects that follow, in one frame.', '공식 구조, 비공식 영향력, 파급효과를 하나의 체계로 정리합니다.'],
+          ['Stakeholder map', '이해관계자 지도', 'Drawn beyond the organisational chart.', '조직도에 나타나지 않는 이해관계까지 포함합니다.'],
+          ['Regulatory sequence', '규제기관 협의 순서', 'Whom to engage, and in what order.', '협의 대상 기관과 순서를 정합니다.'],
+          ['Partnership calibration', '현지 파트너십 조율', 'Local partners, weighed and balanced.', '현지 파트너의 역할과 비중을 조율합니다.'],
+          ['Governance design', '거버넌스 설계', 'Structures that survive political transition.', '정권 교체에도 유지되는 구조를 설계합니다.'],
+          ['Institutional interlocutors', '핵심 관계기관', 'The precise institutions whose endorsement determines access.', '시장 진입을 좌우하는 관계기관을 특정합니다.']
         ],
         glyphs: ['layers', 'nodes', 'sequence', 'meet', 'frame', 'one']
       }
@@ -75,10 +75,10 @@
   };
 
   var CH = [
-    ['I', 'When clients come to us', '찾으시는 때', 'When', '찾으시는 때'],
-    ['II', 'What we do', '하는 일', 'What we do', '하는 일'],
-    ['III', 'What you are left with', '손에 남는 것', 'What remains', '손에 남는 것'],
-    ['IV', 'How we work', '일하는 방식', 'How we work', '일하는 방식']
+    ['I', 'Mandates', '자문 대상', 'Mandates', '자문 대상'],
+    ['II', 'Process', '수행 절차', 'Process', '수행 절차'],
+    ['III', 'Deliverables', '산출물', 'Deliverables', '산출물'],
+    ['IV', 'Principles', '수행 원칙', 'Principles', '수행 원칙']
   ];
 
   /* ── rendering (plain strings, so the same markup can later be placed in the page itself) ── */
@@ -172,7 +172,7 @@
       '<div class="tlp-enq"><small>Enquiries <i>문의</i></small><a href="mailto:consult@troislions.com">consult@troislions.com</a><span>한국어 · English · Français</span></div></div>' +
       '</div></div></section>';
     /* statement: the page's own text is moved in here */
-    h += '<section class="tlp-sec" id="tlp-statement"><div class="tlp-in"><div class="tlp-label tlp-rv">Statement <i>전문</i></div>' +
+    h += '<section class="tlp-sec" id="tlp-statement"><div class="tlp-in"><div class="tlp-label tlp-rv">Statement <i>업무 소개</i></div>' +
       '<div class="tlp-st tlp-rv"><div class="tlp-st-en"></div><div class="tlp-st-kr"></div></div></div></section>';
     return h;
   }
