@@ -71,6 +71,264 @@
         ],
         glyphs: ['layers', 'nodes', 'sequence', 'meet', 'frame', 'one']
       }
+    },
+
+    '/investment-attraction': {
+      label: ['Investment Attraction', '투자 유치'],
+      lead: ['The full arc from pre-engagement positioning to term sheet execution, with the decisive work completed before the first meeting: the investment thesis, the financial architecture, and the identification of institutional counterparts.',
+        '사전 포지셔닝부터 텀시트 체결까지의 전 과정을 다루며, 결정적 작업은 첫 미팅 이전에 완료합니다. 투자 논거의 설계, 재무 구조의 구축, 대상 기관투자자의 식별이 그 작업입니다.'],
+      when: {
+        items: [
+          ['Technology ventures and infrastructure projects with a technically complex proposition and a substantial capital requirement.', '기술적으로 복잡하고 자본 소요가 큰 기술 벤처와 인프라 프로젝트'],
+          ['Where merit exists but has not been translated into the language and risk framework of institutional allocators.', '기술력은 있으나 기관투자자의 언어와 리스크 평가 체계로 제시되지 않은 경우'],
+          ['Where the counterparts are sovereign wealth funds, development finance institutions, or strategic corporate investors.', '국부펀드, 개발금융기관, 전략적 투자자를 대상으로 유치하는 경우'],
+          ['Before the first meeting, while the investment thesis and the financial architecture are still to be built.', '첫 미팅 이전에 투자 논거와 재무 구조를 갖추어야 하는 경우']
+        ],
+        figure: 'order',
+        dial: {
+          alt: 'Scattered points settle into a lattice as structure increases, and capital begins to flow through it.',
+          axis: ['As presented', '사업의 제시 형태'],
+          range: ['Degree of structure', '구조화 수준'],
+          ends: [['Narrative', '서사'], ['Structure', '구조']],
+          cuts: [0.25, 0.5, 0.78],
+          stages: [['Narrative', '서사'], ['Investment thesis', '투자 논거'], ['Financial architecture', '재무 구조'], ['Investment-grade articulation', '투자 적격 수준의 구조']],
+          meter: ['Readiness for institutional capital', '기관 자본 유치 여건'],
+          caption: ['Institutional capital deploys against structure.', '기관 자본은 구조를 보고 움직입니다.'],
+          demo: [0.06, 1], start: 6
+        }
+      },
+      does: {
+        figure: 'arc',
+        steps: [
+          ['Pre-engagement positioning', '사전 포지셔닝', 'Proprietary capability translated into the language and risk framework of institutional allocators.', '고유 역량을 기관투자자의 언어와 리스크 평가 체계로 정리합니다.'],
+          ['Thesis and financial architecture', '투자 논거와 재무 구조 설계', 'The design of the investment thesis and the construction of the financial architecture.', '투자 논거를 설계하고 재무 구조를 구축합니다.'],
+          ['Institutional engagement', '기관투자자 협의', 'The counterparts for whom the opportunity resolves a portfolio-level constraint, identified and engaged.', '해당 기회가 포트폴리오 제약을 해소하는 기관투자자를 선별해 협의합니다.'],
+          ['Term sheet execution', '텀시트 체결', 'From the negotiation of terms to an executed term sheet.', '조건 협상부터 텀시트 체결까지 수행합니다.']
+        ],
+        art: {
+          alt: 'An arc of four stages from positioning to term sheet. The first two stages lie before the first meeting.',
+          labels: { n1: ['Positioning', '사전 포지셔닝'], n2: ['Thesis and architecture', '투자 논거·재무 구조'], n3: ['Engagement', '기관투자자 협의'], n4: ['Term sheet', '텀시트'], meet: ['First meeting', '첫 미팅'], band: ['Decisive work', '결정적 작업'] }
+        }
+      },
+      left: {
+        items: [
+          ['Regulatory pathway', '규제 경로', 'The approvals the venture requires, and their sequence.', '사업에 필요한 인허가와 그 순서를 정리합니다.'],
+          ['Unit economics under stress', '스트레스 상황의 단위 경제성', 'Unit economics tested under stress scenarios.', '스트레스 상황을 가정해 단위 경제성을 검증합니다.'],
+          ['Intellectual property architecture', '지식재산권 구조', 'How the intellectual property is held and protected.', '지식재산권의 보유와 보호 구조를 정리합니다.'],
+          ['Governance provisions', '거버넌스 조항', 'Provisions that satisfy fiduciary obligation.', '수탁자 책임을 충족하는 거버넌스 조항을 마련합니다.'],
+          ['Exit mechanics', '투자 회수 구조', 'The mechanics that make institutional participation rational.', '기관투자자의 참여가 합리적 선택이 되도록 회수 구조를 설계합니다.'],
+          ['Institutional counterparts', '대상 기관투자자', 'The allocators for whom the opportunity resolves a portfolio-level constraint.', '해당 기회가 포트폴리오 제약을 해소하는 기관투자자를 특정합니다.']
+        ],
+        glyphs: ['route', 'frame', 'layers', 'balance', 'exit', 'one']
+      }
+    },
+
+    '/political-economy': {
+      label: ['Political Economy', '정치경제 분석'],
+      lead: ['The reconstruction of the actual decision environment in which principals must operate, beyond published indices and country reports.',
+        '공개된 지수와 국가 보고서의 범위를 넘어, 의사결정권자가 실제로 마주하는 환경을 복원합니다.'],
+      when: {
+        items: [
+          ['Entry into, or operations in, conflict-affected states, post-conflict transitions, and frontier economies.', '분쟁 영향국, 분쟁 후 전환기 국가, 프런티어 경제권에 진출하거나 사업을 운영하는 경우'],
+          ['Where published indices and country reports do not describe the actual decision environment.', '공개 지수와 국가 보고서만으로 실제 의사결정 환경을 파악하기 어려운 경우'],
+          ['Where a single project is at once a development intervention, a diplomatic instrument, and a commercial transaction.', '하나의 사업이 개발 협력, 외교 수단, 상업 거래의 성격을 함께 갖는 경우'],
+          ['Before long-horizon commitments exposed to fiscal, demographic, and resource constraints.', '재정, 인구, 자원 제약의 영향을 받는 장기 투자를 결정하는 경우']
+        ],
+        figure: 'terrain',
+        dial: {
+          alt: 'A flat grid. As the analysis deepens, three areas of relief appear beneath it.',
+          axis: ['The published record', '공개 자료의 범위'],
+          range: ['Depth of analysis', '분석의 깊이'],
+          ends: [['Published', '공개 자료'], ['Field', '현장']],
+          cuts: [0.2, 0.46, 0.72],
+          stages: [['Published indices and country reports', '공개 지수와 국가 보고서'], ['Regulatory trajectories', '규제 방향'], ['Fiscal pressures', '재정 압력'], ['Informal power structures', '비공식 권력 구조']],
+          meter: ['Environment reconstructed', '의사결정 환경 복원 수준'],
+          legend: [
+            [0.2, 'Regulatory trajectories that have not yet been announced', '아직 발표되지 않은 규제 방향'],
+            [0.46, 'Fiscal pressures not yet reflected in sovereign credit assessments', '국가신용등급에 아직 반영되지 않은 재정 압력'],
+            [0.72, 'Informal power structures that published frameworks do not capture', '공개된 거버넌스 체계에 나타나지 않는 비공식 권력 구조']
+          ],
+          caption: ['The map is never the terrain.', '지도만으로는 결코 지형을 알 수 없습니다.'],
+          demo: [0.04, 0.92], start: 4
+        }
+      },
+      does: {
+        figure: 'bounds',
+        steps: [
+          ['Field presence', '현장 조사', 'Direct presence where the gap between formal institutions and actual governance is widest.', '공식 제도와 실제 통치의 간극이 큰 현장에서 직접 조사합니다.'],
+          ['Structural analysis', '구조 요인 분석', 'Fiscal arithmetic, demographic pressures, and resource dependencies.', '재정 여건, 인구 구조 변화, 자원 의존도를 분석합니다.'],
+          ['Boundaries of the possible', '가능 범위 확정', 'The structural constraints within which outcomes must fall.', '결과가 형성될 수 있는 구조적 범위를 확정합니다.'],
+          ['Decision support', '의사결정 지원', 'The commercial, humanitarian, and geopolitical dimensions read together.', '상업, 인도주의, 지정학의 세 측면을 함께 검토해 의사결정에 반영합니다.']
+        ],
+        art: {
+          alt: 'Field observations. Three structural constraints are drawn across them, the region they enclose is marked, and a decision is placed within it.',
+          labels: { field: ['Field observations', '현장 관찰'], a: ['Fiscal arithmetic', '재정 여건'], b: ['Demography', '인구 구조 변화'], c: ['Resources', '자원 의존도'], zone: ['Boundaries of the possible', '가능한 것의 경계'], d: ['Decision', '의사결정'] }
+        }
+      },
+      left: {
+        items: [
+          ['Decision environment', '의사결정 환경 분석', 'The environment in which principals must actually operate, reconstructed.', '의사결정권자가 실제로 마주하는 환경을 복원합니다.'],
+          ['Regulatory trajectories', '규제 방향 분석', 'Trajectories that have not yet been announced.', '아직 발표되지 않은 규제 방향을 파악합니다.'],
+          ['Fiscal arithmetic', '재정 여건 분석', 'The arithmetic that constrains sovereign behaviour, whatever the stated policy.', '표명된 정책과 별개로 국가의 선택을 제약하는 재정 여건을 분석합니다.'],
+          ['Informal power structures', '비공식 권력 구조 분석', 'What published governance frameworks do not capture.', '공개된 거버넌스 체계에 나타나지 않는 권력 구조를 파악합니다.'],
+          ['Demographic and resource constraints', '인구·자원 제약 분석', 'Pressures and dependencies over decadal horizons.', '인구 구조 변화와 자원 의존도를 10년 단위로 분석합니다.'],
+          ['Boundaries of the possible', '가능 범위', 'The constraints within which outcomes must fall.', '결과가 형성될 수 있는 범위를 확정합니다.']
+        ],
+        glyphs: ['layers', 'route', 'balance', 'nodes', 'sequence', 'bounds']
+      }
+    },
+
+    '/dispute-negotiation': {
+      label: ['Dispute &amp; Negotiation', '분쟁·협상'],
+      lead: ['Dispute resolution that begins long before the dispute: contractual architecture, evidentiary foundations, and governance mechanisms first, then pre-litigation strategy and negotiation.',
+        '분쟁 해결은 분쟁 이전에 시작합니다. 계약 구조, 증거 기반, 거버넌스 장치를 먼저 설계하고, 분쟁이 발생하면 소송 전 전략과 협상을 수행합니다.'],
+      when: {
+        items: [
+          ['At the contracting stage, before any disagreement exists.', '분쟁이 발생하기 전, 계약을 체결하는 단계'],
+          ['When a dispute has materialised and litigation is under consideration.', '분쟁이 현실화되어 소송을 검토하는 경우'],
+          ['Where winning the legal argument and achieving the commercial objective diverge.', '법적 승소와 상업적 목적의 달성이 일치하지 않는 경우'],
+          ['Multi-party negotiations across cultural, jurisdictional, and linguistic boundaries.', '문화, 관할권, 언어의 경계를 넘는 다자간 협상']
+        ],
+        figure: 'fan',
+        dial: {
+          alt: 'Six paths fan out from a single point. As the dispute advances they close one by one until a single path remains.',
+          axis: ['Courses still open', '남아 있는 선택지'],
+          range: ['Stage of the dispute', '분쟁 진행 단계'],
+          ends: [['Before', '분쟁 이전'], ['Litigation', '소송']],
+          cuts: [0.2, 0.46, 0.75],
+          stages: [['Contract design', '계약 설계'], ['Disagreement', '이견 발생'], ['Dispute materialised', '분쟁 현실화'], ['Litigation', '소송']],
+          meter: ['Optionality preserved', '보전된 선택지'],
+          closes: [0.2, 0.46, 0.75, 9, 0.6, 0.33],
+          caption: ['Dispute resolution begins long before the dispute.', '분쟁 해결은 분쟁 이전에 시작됩니다.'],
+          demo: [0.9, 0.08], start: 90
+        }
+      },
+      does: {
+        figure: 'table',
+        steps: [
+          ['Structural design', '사전 구조 설계', 'Contractual architectures that allocate risk with precision, evidentiary foundations established before they are needed, and governance mechanisms that channel conflict toward resolution.', '리스크를 정밀하게 배분하는 계약 구조, 사전에 확보하는 증거 기반, 갈등을 해결로 유도하는 거버넌스 장치를 설계합니다.'],
+          ['Evidential reconstruction', '증거 지형 복원', 'The full evidential landscape, contractual, regulatory, and relational.', '계약, 규제, 관계 측면의 증거 지형을 전면 복원합니다.'],
+          ['Pre-litigation strategy', '소송 전 전략 수립', 'Leverage maximised and optionality preserved, with the commercial objective kept distinct from the legal argument.', '협상력을 극대화하고 선택지를 보전합니다. 법적 쟁점의 승패와 상업적 목적의 달성을 구분해 판단합니다.'],
+          ['Negotiation', '협상 수행', 'Asymmetric information managed across cultural, jurisdictional, and linguistic boundaries, through the formal table and the informal channels.', '문화, 관할권, 언어의 경계를 넘어 정보 비대칭을 관리하며, 공식 협상과 비공식 소통 경로를 함께 운용합니다.']
+        ],
+        art: {
+          alt: 'Two parties at a table. Beneath the table lie the contract, the evidence, and the governance mechanisms. Above it are the routes that remain open, and below it the informal channels.',
+          labels: { a: ['Principal', '의뢰인'], b: ['Counterparty', '상대방'], s1: ['Contract', '계약 구조'], s2: ['Evidence', '증거 기반'], s3: ['Governance', '거버넌스 장치'], land: ['Evidential landscape', '증거 지형'], lit: ['Litigation', '소송'], lev: ['Leverage', '협상력'], set: ['Settlement', '합의'], tab: ['Formal table', '공식 협상'], inf: ['Informal channels', '비공식 소통 경로'] }
+        }
+      },
+      left: {
+        items: [
+          ['Contractual architecture', '계약 구조', 'Risk allocated with enough precision to keep disagreement narrow.', '이견의 폭을 좁히도록 리스크를 정밀하게 배분합니다.'],
+          ['Evidentiary foundation', '증거 기반', 'Established before it is needed.', '필요한 시점 이전에 증거를 확보합니다.'],
+          ['Governance mechanisms', '거버넌스 장치', 'Mechanisms that channel conflict toward resolution.', '갈등을 해결로 유도하는 장치를 마련합니다.'],
+          ['Evidential landscape', '증거 지형 분석', 'Contractual, regulatory, and relational evidence, reconstructed in full.', '계약, 규제, 관계 측면의 증거를 전면 복원합니다.'],
+          ['Pre-litigation strategy', '소송 전 전략', 'Leverage maximised, optionality preserved.', '협상력을 극대화하고 선택지를 보전합니다.'],
+          ['Negotiation', '협상 수행', 'Conducted in Korean, English, and French.', '한국어, 영어, 프랑스어로 협상을 수행합니다.']
+        ],
+        glyphs: ['layers', 'scan', 'route', 'nodes', 'balance', 'meet']
+      }
+    },
+
+    '/esg-governance': {
+      label: ['ESG &amp; Governance', 'ESG·거버넌스'],
+      lead: ['Governance architectures that satisfy institutional scrutiny through the substance of compliance, for enterprises seeking access to international capital markets.',
+        '국제 자본시장 진입을 준비하는 기업을 위해, 기관투자자의 검증을 실질로 충족하는 거버넌스 구조를 설계합니다.'],
+      when: {
+        items: [
+          ['Enterprises seeking access to international capital markets.', '국제 자본시장 진입을 준비하는 기업'],
+          ['Where ESG credibility is a precondition of institutional engagement.', 'ESG 신뢰성이 기관투자자 협의의 전제 조건인 경우'],
+          ['When an ESG audit must withstand adversarial examination.', 'ESG 감사가 적대적 검증을 견뎌야 하는 경우'],
+          ['When audit findings call for structural remediation.', '감사에서 발견된 사항에 구조적 시정이 필요한 경우']
+        ],
+        figure: 'load',
+        load: {
+          alt: 'A beam resting on four pillars under load. When a pillar is removed, the beam sags.',
+          axis: ['Institutional scrutiny', '기관투자자의 검증'],
+          pillars: [['Board independence', '이사회 독립성'], ['Audit integrity', '감사 절차의 무결성'], ['Aligned compensation', '성과 연동 임원 보수'], ['Whistleblower and grievance mechanisms', '내부신고·고충처리 제도']],
+          count: ['Mechanisms in place', '작동 중인 장치'],
+          states: [['Disclosure without accountability', '책임성 없는 공시'], ['Three points of failure', '취약 지점 3곳'], ['Two points of failure', '취약 지점 2곳'], ['One point of failure', '취약 지점 1곳'], ['Trust is structural', '신뢰가 구조로 작동']],
+          meter: ['Structural trust', '구조화된 신뢰'],
+          hint: ['Select a mechanism to remove or restore it.', '항목을 선택하면 해당 장치가 제거되거나 복원됩니다.'],
+          caption: ['Governance is the condition under which trust becomes structural.', '거버넌스는 신뢰의 구조화입니다.']
+        }
+      },
+      does: {
+        figure: 'loop',
+        steps: [
+          ['Governance architecture review', '거버넌스 구조 진단', 'Board composition and independence, audit integrity, executive compensation, and whistleblower and grievance mechanisms.', '이사회 구성과 독립성, 감사 절차의 무결성, 임원 보수 체계, 내부신고·고충처리 제도를 진단합니다.'],
+          ['ESG audit coordination', 'ESG 감사 조율', 'Audit processes that withstand adversarial examination, conducted by auditors with genuine independence.', '감사 절차가 적대적 검증을 견디는지, 감사인이 실질적 독립성을 갖추었는지 확인합니다.'],
+          ['Structural remediation', '구조적 시정', 'Findings addressed through changes to structure.', '감사에서 발견된 사항을 구조 개선으로 처리합니다.'],
+          ['Institutional scrutiny', '기관투자자 검증 대응', 'Governance that fiduciary investors can verify for themselves.', '기관투자자가 직접 확인할 수 있는 수준으로 거버넌스를 정비합니다.']
+        ],
+        art: {
+          alt: 'A cycle of four stages around a structure of four pillars: review, audit, remediation, scrutiny.',
+          labels: { n1: ['Review', '구조 진단'], n2: ['Audit', 'ESG 감사'], n3: ['Remediation', '구조적 시정'], n4: ['Scrutiny', '투자자 검증'], c: ['Structural trust', '구조화된 신뢰'] }
+        }
+      },
+      left: {
+        items: [
+          ['Board composition and independence', '이사회 구성과 독립성', 'The independence of the board&rsquo;s oversight function.', '이사회 감독 기능의 독립성을 확보합니다.'],
+          ['Audit integrity', '감사 절차의 무결성', 'Audit processes, and the protection of those who conduct them.', '감사 절차를 정비하고 감사 수행자를 보호합니다.'],
+          ['Executive compensation', '임원 보수 체계', 'Aligned with sustainable performance metrics.', '지속 가능한 성과 지표에 연동합니다.'],
+          ['Whistleblower and grievance mechanisms', '내부신고·고충처리 제도', 'Mechanisms that function under pressure.', '압력이 가해지는 상황에서도 작동하도록 설계합니다.'],
+          ['ESG audit coordination', 'ESG 감사 조율', 'Audits that withstand adversarial examination.', '적대적 검증을 견디는 감사가 되도록 조율합니다.'],
+          ['Structural remediation', '구조적 시정', 'Findings addressed in structure.', '발견 사항을 구조 개선으로 처리합니다.']
+        ],
+        glyphs: ['gate', 'scan', 'balance', 'one', 'frame', 'loop']
+      }
+    },
+
+    '/cross-border-transactions': {
+      label: ['Cross-Border Transactions', '국경 간 거래'],
+      lead: ['Transaction architectures that account for jurisdictional asymmetry from inception: technology transfer, joint ventures, and infrastructure concessions across Africa, the Middle East, and South and Southeast Asia.',
+        '관할권 간 비대칭을 설계 단계부터 반영하는 거래 구조를 만듭니다. 아프리카, 중동, 남아시아와 동남아시아의 기술 이전, 합작 투자, 인프라 양허가 대상입니다.'],
+      when: {
+        items: [
+          ['Technology transfer across jurisdictions with incompatible intellectual property regimes.', '지식재산권 제도가 서로 다른 관할권 간의 기술 이전'],
+          ['Joint ventures in Africa, the Middle East, and South and Southeast Asia.', '아프리카, 중동, 남아시아와 동남아시아에서의 합작 투자'],
+          ['Infrastructure concessions in frontier markets.', '프런티어 시장의 인프라 양허 사업'],
+          ['Where the formal legal framework diverges from the operative regulatory reality.', '공식 법률 체계와 실제 규제 현실이 다른 지역에서의 거래']
+        ],
+        figure: 'views',
+        views: {
+          alt: 'Two parties on either side of a border. Three transaction types, each with its own flows across the border.',
+          border: ['Border', '국경'],
+          tabs: [['Technology transfer', '기술 이전'], ['Joint venture', '합작 투자'], ['Infrastructure concession', '인프라 양허']],
+          v: [
+            { l: ['Originator', '기술 원천자'], r: ['Local operator', '현지 운영 주체'], top: ['Phased transfer', '단계적 이전'], low: ['Licensing terms', '라이선스 조건'],
+              pts: [['Intellectual property protection across incompatible regimes', '관할권별 지식재산권 보호 구조'], ['Licensing terms that incentivise local adoption without surrendering proprietary advantage', '기술 우위를 유지하면서 현지 도입을 유인하는 라이선스 조건'], ['Phased transfer protocols over the full lifecycle', '계약 전 기간에 걸친 단계적 이전 절차']] },
+            { l: ['Investor', '투자자'], r: ['Local partner', '현지 파트너'], top: ['Agreement', '주주간 계약'], c: ['Joint venture', '합작법인'], ll: ['Contribution', '출자'], rl: ['Contribution', '출자'],
+              pts: [['Jurisdictional asymmetry accounted for from inception', '설계 단계부터 반영하는 관할권 간 비대칭'], ['Political risk embedded in contractual performance', '계약 이행에 내재된 정치적 리스크'], ['The distance between a signed agreement and an implemented one', '서명된 합의와 이행된 합의 사이의 간극']] },
+            { l: ['Private capital', '민간 자본'], r: ['Host government', '투자유치국 정부'], top: ['Development finance', '개발금융기관'], c: ['Concession', '양허 사업'], ll: ['Returns', '수익 기대'], rl: ['Public interest', '공익 의무'],
+              pts: [['Commercial, sovereign, and development finance perspectives within a single structure', '상업, 정부, 개발금융의 관점을 하나의 거래 구조에 통합'], ['Private return expectations and the public interest obligations of host governments', '민간 자본의 수익 기대와 투자유치국 정부의 공익 의무'], ['Imperatives designed to reinforce one another', '두 요구가 서로를 강화하는 구조']] }
+          ],
+          caption: ['Every border crossed is a jurisdiction entered.', '국경을 넘는 순간 세계관이 바뀝니다.']
+        }
+      },
+      does: {
+        figure: 'borders',
+        steps: [
+          ['Jurisdictional analysis', '관할권 분석', 'Legal systems, regulatory expectations, and cultural assumptions made explicit at inception.', '법체계, 규제 환경, 문화적 전제의 차이를 거래 초기에 명시합니다.'],
+          ['Transaction architecture', '거래 구조 설계', 'A structure that accounts for jurisdictional asymmetry from inception.', '관할권 간 비대칭을 반영해 거래 구조를 설계합니다.'],
+          ['Alignment of interests', '이해관계 조정', 'Private return expectations and the public interest obligations of host governments, set to reinforce one another.', '민간 자본의 수익 기대와 투자유치국 정부의 공익 의무가 서로를 강화하도록 조정합니다.'],
+          ['From signature to implementation', '체결 이후 이행 관리', 'The distance between a signed agreement and an implemented one, managed through relationships and institutional dynamics.', '계약 체결 이후 실제 이행에 이르기까지 관계와 제도 여건을 관리합니다.']
+        ],
+        art: {
+          alt: 'Three jurisdictions separated by two borders, each with its own levels of law, regulation, and assumption. A single structure spans all three, and a line runs from signature to implementation.',
+          labels: { ja: ['Jurisdiction A', '관할권 A'], jb: ['Jurisdiction B', '관할권 B'], jc: ['Jurisdiction C', '관할권 C'], law: ['Legal system', '법체계'], reg: ['Regulation', '규제 환경'], prac: ['Assumptions', '문화적 전제'], arch: ['Transaction structure', '거래 구조'], pc: ['Private capital', '민간 자본'], hg: ['Host government', '투자유치국 정부'], sig: ['Signature', '계약 체결'], imp: ['Implementation', '이행'] }
+        }
+      },
+      left: {
+        items: [
+          ['Transaction architecture', '거래 구조', 'Jurisdictional asymmetry accounted for from inception.', '설계 단계부터 관할권 간 비대칭을 반영합니다.'],
+          ['Intellectual property protection', '지식재산권 보호 구조', 'Protection across jurisdictions with incompatible regimes.', '지식재산권 제도가 다른 관할권에 걸쳐 보호 구조를 설계합니다.'],
+          ['Licensing terms', '라이선스 조건', 'Local adoption incentivised, proprietary advantage retained.', '현지 도입을 유인하면서 기술 우위를 유지하도록 조건을 정합니다.'],
+          ['Phased transfer protocol', '단계적 이전 절차', 'Originator and local operator aligned over the full lifecycle.', '계약 전 기간에 걸쳐 기술 원천자와 현지 운영 주체의 이해를 맞춥니다.'],
+          ['Concession structure', '양허 사업 구조', 'Commercial, sovereign, and development finance perspectives in one structure.', '상업, 정부, 개발금융의 관점을 하나의 거래 구조에 통합합니다.'],
+          ['Implementation management', '이행 관리', 'From a signed agreement to an implemented one.', '서명된 합의가 실제 이행에 이르도록 관리합니다.']
+        ],
+        glyphs: ['layers', 'gate', 'balance', 'steps', 'nodes', 'route']
+      }
     }
   };
 
@@ -94,7 +352,15 @@
     sequence: '<svg class="tlp-gl g3" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 32H54M10 27V37M24.67 27V37M39.33 27V37M54 27V37"/><circle class="mv fa" cx="10" cy="32" r="3.2"/></svg>',
     meet: '<svg class="tlp-gl g4" viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="32" r="13"/><circle class="mv a" cx="39" cy="32" r="13"/></svg>',
     frame: '<svg class="tlp-gl g5" viewBox="0 0 64 64" aria-hidden="true" style="overflow:hidden"><path class="mv a" d="M-32 41q8-9 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0"/><path d="M19 14H45V50H19ZM19 25H45"/></svg>',
-    one: '<svg class="tlp-gl g6" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="16" r="1.6"/><circle class="f" cx="32" cy="16" r="1.6"/><circle class="f" cx="16" cy="32" r="1.6"/><circle class="f" cx="32" cy="32" r="1.6"/><circle class="f" cx="48" cy="32" r="1.6"/><circle class="f" cx="16" cy="48" r="1.6"/><circle class="f" cx="32" cy="48" r="1.6"/><circle class="f" cx="48" cy="48" r="1.6"/><circle class="mv a" cx="48" cy="16" r="5"/><circle class="fa" cx="48" cy="16" r="2.6"/></svg>'
+    one: '<svg class="tlp-gl g6" viewBox="0 0 64 64" aria-hidden="true"><circle class="f" cx="16" cy="16" r="1.6"/><circle class="f" cx="32" cy="16" r="1.6"/><circle class="f" cx="16" cy="32" r="1.6"/><circle class="f" cx="32" cy="32" r="1.6"/><circle class="f" cx="48" cy="32" r="1.6"/><circle class="f" cx="16" cy="48" r="1.6"/><circle class="f" cx="32" cy="48" r="1.6"/><circle class="f" cx="48" cy="48" r="1.6"/><circle class="mv a" cx="48" cy="16" r="5"/><circle class="fa" cx="48" cy="16" r="2.6"/></svg>',
+    route: '<svg class="tlp-gl g7" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 48C24 48 22 20 34 20S46 40 54 18"/><path class="mv a" d="M10 48C24 48 22 20 34 20S46 40 54 18"/><circle class="f" cx="10" cy="48" r="2"/><circle class="fa" cx="54" cy="18" r="2.4"/></svg>',
+    gate: '<svg class="tlp-gl g8" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 14V50M40 14V50M14 50H50"/><circle class="mv fa" cx="12" cy="32" r="2.6"/></svg>',
+    balance: '<svg class="tlp-gl g9" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 22V50M22 50H42"/><path class="mv a" d="M12 22H52"/><circle class="f" cx="32" cy="22" r="2"/></svg>',
+    exit: '<svg class="tlp-gl g10" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 26V16H14V48H40V38"/><path class="mv a" d="M24 32H54M48 27L54 32L48 37"/></svg>',
+    bounds: '<svg class="tlp-gl g11" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20L54 28L26 54Z"/><circle class="mv a" cx="31" cy="34" r="5"/><circle class="fa" cx="31" cy="34" r="2.6"/></svg>',
+    loop: '<svg class="tlp-gl g12" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18"/><path class="mv a" d="M32 14A18 18 0 0 1 50 32"/><circle class="f" cx="32" cy="32" r="2"/></svg>',
+    steps: '<svg class="tlp-gl g13" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 50H24V38H38V26H52V14"/><circle class="mv fa" cx="17" cy="44" r="2.6"/></svg>',
+    scan: '<svg class="tlp-gl g14" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20H52M12 32H52M12 44H52"/><path class="mv a" d="M16 12V52"/></svg>'
   };
 
   function figCompound(c) {
@@ -136,6 +402,220 @@
     return s + '</div>';
   }
 
+  /* ── figures for the other practices ── */
+  function f1(n) { return String(Math.round(n * 10) / 10); }
+  function rng(seed) { var s = seed; return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
+  function note() { return '<span class="tlp-note">Illustrative <i>개념도</i></span>'; }
+
+  /* I · a figure driven by one slider: the slider sets --p (0 to 1) on the figure and the drawing follows it in CSS */
+  function figDial(type, c, art, extra) {
+    return '<figure class="tlp-chart tlp-dial d-' + type + '" data-fig="dial" style="--p:' + (c.start / 100) + '">' +
+      '<p class="tlp-axis">' + c.axis[0] + '<i>' + c.axis[1] + '</i></p>' +
+      '<div class="tlp-art">' + art + '</div>' +
+      '<input class="tlp-range" type="range" min="0" max="100" step="1" value="' + c.start + '" aria-label="' + c.range[0] + '">' +
+      '<p class="tlp-ends"><span>' + c.ends[0][0] + ' · ' + c.ends[0][1] + '</span><span>' + c.ends[1][0] + ' · ' + c.ends[1][1] + '</span></p>' +
+      (extra || '') +
+      '<div class="tlp-read" aria-live="polite">' +
+      '<div><small>' + c.range[0] + '<i>' + c.range[1] + '</i></small><strong data-stage></strong></div>' +
+      '<div><small>' + c.meter[0] + '<i>' + c.meter[1] + '</i></small><div class="tlp-meter"><span></span></div></div></div>' +
+      '<figcaption class="tlp-cap">' + bi(c.caption[0], c.caption[1]) + note() + '</figcaption></figure>';
+  }
+
+  /* 02 · scattered points settle into a lattice; capital flows once the lattice stands */
+  function artOrder(c) {
+    var R = rng(11), x0 = 150, y0 = 49, gx = 44, gy = 50.5, i, j, cx, cy, dx, dy,
+      s = '<svg viewBox="0 0 520 250" role="img" aria-label="' + c.alt + '"><g class="ol">';
+    for (j = 0; j < 4; j++) s += '<path d="M' + x0 + ' ' + f1(y0 + gy * j) + 'H' + (x0 + gx * 5) + '"/>';
+    for (i = 0; i < 6; i++) s += '<path d="M' + (x0 + gx * i) + ' ' + y0 + 'V' + f1(y0 + gy * 3) + '"/>';
+    s += '</g><g class="of">';
+    for (j = 0; j < 4; j++) s += '<path d="M8 ' + f1(y0 + gy * j) + 'H512"/>';
+    s += '</g>';
+    for (j = 0; j < 4; j++) for (i = 0; i < 6; i++) {
+      cx = x0 + gx * i; cy = y0 + gy * j;
+      dx = Math.round((R() - 0.5) * 250); dy = Math.round((R() - 0.5) * 150);
+      dx = Math.max(14 - cx, Math.min(506 - cx, dx)); dy = Math.max(12 - cy, Math.min(238 - cy, dy));
+      s += '<circle class="od" cx="' + cx + '" cy="' + f1(cy) + '" r="3" style="--dx:' + dx + 'px;--dy:' + f1(dy) + 'px"/>';
+    }
+    return s + '</svg>';
+  }
+
+  /* 03 · a flat grid; relief appears beneath it as the analysis deepens */
+  function blob(cx, cy, r, seed) {
+    var R = rng(seed), n = 9, P = [], i, a, rr, d;
+    for (i = 0; i < n; i++) { a = Math.PI * 2 * i / n; rr = r * (0.78 + R() * 0.44); P.push([cx + Math.cos(a) * rr * 1.35, cy + Math.sin(a) * rr]); }
+    d = 'M' + f1(P[0][0]) + ' ' + f1(P[0][1]);
+    for (i = 0; i < n; i++) {
+      var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      d += 'C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f1(p2[0]) + ' ' + f1(p2[1]);
+    }
+    return d + 'Z';
+  }
+  function artTerrain(c) {
+    var i, F = [[118, 152, 56, 3], [286, 92, 50, 8], [408, 168, 54, 5]], marks = '',
+      s = '<svg viewBox="0 0 520 250" role="img" aria-label="' + c.alt + '"><g class="tg"><rect x="0.5" y="0.5" width="519" height="249"/>';
+    for (i = 1; i < 8; i++) s += '<path d="M' + i * 65 + ' 0V250"/>';
+    for (i = 1; i < 4; i++) s += '<path d="M0 ' + i * 62.5 + 'H520"/>';
+    s += '</g>';
+    F.forEach(function (ft, n) {
+      var t = c.legend[n][0];
+      s += '<g class="tf" style="--t:' + t + '">' + [1, 0.66, 0.34].map(function (k, m) { return '<path' + (m === 2 ? ' class="in"' : '') + ' d="' + blob(ft[0], ft[1], ft[2] * k, ft[3]) + '"/>'; }).join('') + '</g>';
+      marks += '<p class="lb n tn" style="--t:' + t + ';left:' + (ft[0] / 5.2).toFixed(2) + '%;top:' + (ft[1] / 2.5).toFixed(2) + '%">' + (n + 1) + '</p>';
+    });
+    return s + '</svg>' + marks;
+  }
+  function legend(items, cls) {
+    return '<ol class="tlp-leg' + (cls ? ' ' + cls : '') + '">' + items.map(function (l, n) {
+      return '<li' + (typeof l[0] === 'number' ? ' style="--t:' + l[0] + '"' : '') + '><b>' + (n + 1) + '</b><div>' + bi(l[l.length - 2], l[l.length - 1]) + '</div></li>';
+    }).join('') + '</ol>';
+  }
+
+  /* 04 · six courses of action from one point; they close as the dispute advances */
+  function artFan(c) {
+    var ys = [25, 65, 105, 145, 185, 225], s = '<svg viewBox="0 0 520 250" role="img" aria-label="' + c.alt + '">';
+    ys.forEach(function (y, n) {
+      var d = 'M40 125C200 125 300 ' + y + ' 480 ' + y;
+      s += '<g class="fbr" style="--t:' + c.closes[n] + '"><path class="fb" d="' + d + '"/><circle class="fe" cx="480" cy="' + y + '" r="3"/></g>';
+      if (c.closes[n] > 1) s += '<path class="fg" d="' + d + '"/>';
+    });
+    return s + '<path class="fm" d="M40 6V244"/><circle class="fo" cx="40" cy="125" r="5"/></svg>';
+  }
+
+  /* 05 · a beam on four pillars; each pillar can be removed and restored */
+  function figLoad(c) {
+    var xs = [110, 210, 310, 410], s = '<figure class="tlp-chart tlp-load is-whole" data-fig="load">' +
+      '<p class="tlp-axis">' + c.axis[0] + '<i>' + c.axis[1] + '</i></p>' +
+      '<svg viewBox="0 0 520 226" role="img" aria-label="' + c.alt + '"><g class="lw">';
+    [70, 160, 260, 360, 450].forEach(function (x) { s += '<path d="M' + x + ' 12V52M' + (x - 5) + ' 45L' + x + ' 52L' + (x + 5) + ' 45"/>'; });
+    s += '</g><path class="lg" d="M40 206H480"/>';
+    xs.forEach(function (x) { s += '<path class="lpv"/><path class="lpb" d="M' + (x - 14) + ' 206H' + (x + 14) + '"/>'; });
+    s += '<path class="lbm"/></svg><ul class="tlp-tog">';
+    c.pillars.forEach(function (p, i) { s += '<li><button type="button" class="tlp-tog-b" data-i="' + i + '" aria-pressed="true"><b>0' + (i + 1) + '</b><span>' + p[0] + '<i>' + p[1] + '</i></span></button></li>'; });
+    return s + '</ul><p class="tlp-hint">' + c.hint[0] + '<i>' + c.hint[1] + '</i></p>' +
+      '<div class="tlp-read" aria-live="polite"><div><small>' + c.count[0] + '<i>' + c.count[1] + '</i></small><strong data-stage></strong></div>' +
+      '<div><small>' + c.meter[0] + '<i>' + c.meter[1] + '</i></small><div class="tlp-meter"><span></span></div></div></div>' +
+      '<figcaption class="tlp-cap">' + bi(c.caption[0], c.caption[1]) + note() + '</figcaption></figure>';
+  }
+
+  /* 06 · two parties on either side of a border; three transaction types */
+  function figViews(c) {
+    var W = 520, H = 320, s, lb = '';
+    function L(t, x, y, cls) { return '<p class="lb ' + cls + '" style="left:' + (x / W * 100).toFixed(2) + '%;top:' + (y / H * 100).toFixed(2) + '%">' + t[0] + '<i>' + t[1] + '</i></p>'; }
+    s = '<figure class="tlp-chart tlp-views" data-fig="views" data-view="1"><div class="tlp-seg" role="tablist">';
+    c.tabs.forEach(function (t, i) { s += '<button type="button" role="tab" class="tlp-seg-b" data-view="' + (i + 1) + '" aria-selected="' + (i === 0) + '">' + t[0] + '<i>' + t[1] + '</i></button>'; });
+    s += '</div><div class="tlp-art"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + c.alt + '">' +
+      '<path class="vb" d="M260 56V312"/>' +
+      '<g class="v1"><path class="vl" d="M72 126H448"/><path class="vt" d="M160 120V132M360 120V132"/><path class="vg vm" d="M72 126H448"/><rect class="vf" x="247" y="113" width="26" height="26"/><path class="vl vd" d="M460 131V236H60V131"/></g>' +
+      '<g class="v2"><path class="vl" d="M72 126H448"/><path class="vl" d="M60 131V246H246M460 131V246H274"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
+      '<g class="v3"><path class="vl" d="M60 131V246H246M460 131V246H274M260 131V232"/><path class="vg vm" d="M60 131V246H246"/><path class="vg vm" d="M460 131V246H274"/><circle class="vn" cx="260" cy="126" r="5"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
+      '<circle class="vn" cx="60" cy="126" r="5"/><circle class="vn h" cx="460" cy="126" r="5"/></svg>';
+    lb += L(c.border, 260, 2, 'q');
+    c.v.forEach(function (v, i) {
+      var k = 'v' + (i + 1);
+      lb += L(v.l, 8, 140, 'l bgc ' + k) + L(v.r, 512, 140, 'r bgc ' + k) + L(v.top, 260, 106, 't bgc ' + k);
+      if (v.low) lb += L(v.low, 260, 244, 'bgc ' + k);
+      if (v.c) lb += L(v.c, 260, 268, 'bgc g ' + k) + L(v.ll, 150, 254, k) + L(v.rl, 370, 254, k);
+    });
+    s += lb + '</div><div class="tlp-vpts">' + c.v.map(function (v, i) { return legend(v.pts, 'is-plain v' + (i + 1)); }).join('') + '</div>' +
+      '<figcaption class="tlp-cap">' + bi(c.caption[0], c.caption[1]) + note() + '</figcaption></figure>';
+    return s;
+  }
+
+  /* II · staged figures: elements carry f2 to f4 (shown from that step on) or o1 to o4 (shown at that step only) */
+  function stg(type, H, alt, inner, labels) {
+    return '<div class="tlp-topo t-' + type + '" data-fig="staged" data-step="1" style="aspect-ratio:520/' + H + '"><svg viewBox="0 0 520 ' + H + '" role="img" aria-label="' + alt + '">' + inner + '</svg>' + labels + '</div>';
+  }
+  function SL(t, x, y, H, cls) { return '<p class="lb' + (cls ? ' ' + cls : '') + '" style="left:' + (x / 5.2).toFixed(2) + '%;top:' + (y / H * 100).toFixed(2) + '%">' + t[0] + '<i>' + t[1] + '</i></p>'; }
+  function nodes(P, gold) {
+    var s = '';
+    P.forEach(function (p, n) {
+      s += '<circle class="dh" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/><circle class="' + (n === gold ? 'dg' : 'dn') + (n ? ' f' + (n + 1) : '') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/><circle class="rg o' + (n + 1) + '" cx="' + p[0] + '" cy="' + p[1] + '" r="11"/>';
+    });
+    return s;
+  }
+
+  /* 02 · the arc from positioning to term sheet */
+  function figArc(a) {
+    var H = 440, l = a.labels, P = [[48, 360], [190, 306], [334, 178], [474, 76]], C = [[134, 360], [249, 249], [406, 118]], seg = [], tail = [], i, s;
+    for (i = 0; i < 3; i++) { tail.push('Q' + C[i][0] + ' ' + C[i][1] + ' ' + P[i + 1][0] + ' ' + P[i + 1][1]); seg.push('M' + P[i][0] + ' ' + P[i][1] + tail[i]); }
+    s = '<rect class="ar" x="30" y="24" width="232" height="396"/><path class="kf kd" d="M262 52V420"/>' +
+      '<path class="kf kd" d="' + seg[0] + tail[1] + tail[2] + '"/>' +
+      '<path class="k dw f2" pathLength="1" d="' + seg[0] + '"/><path class="k dw f3" pathLength="1" d="' + seg[1] + '"/><path class="kg dw f4" pathLength="1" d="' + seg[2] + '"/>' +
+      '<path class="kg km f4" d="' + seg[0] + tail[1] + '"/>' + nodes(P, 3);
+    return stg('arc', H, a.alt, s, SL(l.band, 44, 40, H, 'l q') + SL(l.meet, 262, 46, H, 't q') + SL(l.n1, 40, 378, H, 'l') + SL(l.n2, 204, 316, H, 'l') + SL(l.n3, 346, 190, H, 'l') + SL(l.n4, 486, 58, H, 'r t'));
+  }
+
+  /* 03 · three structural constraints and the region they enclose */
+  function figBounds(a) {
+    var H = 520, l = a.labels, A = [150, 128], B = [424, 206], Cc = [226, 410], R = rng(23), s = '', i, x, y;
+    function side(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
+    function inside(pt) { var d1 = side(A, B, pt), d2 = side(B, Cc, pt), d3 = side(Cc, A, pt); return (d1 > 0 && d2 > 0 && d3 > 0) || (d1 < 0 && d2 < 0 && d3 < 0); }
+    function ext(p, q, k) { var dx = q[0] - p[0], dy = q[1] - p[1]; return 'M' + f1(p[0] - dx * k) + ' ' + f1(p[1] - dy * k) + 'L' + f1(q[0] + dx * k) + ' ' + f1(q[1] + dy * k); }
+    for (i = 0; i < 34; i++) { x = Math.round(50 + R() * 420); y = Math.round(72 + R() * 396); s += '<circle class="bd' + (inside([x, y]) ? '' : ' out') + '" cx="' + x + '" cy="' + y + '" r="2.4"/>'; }
+    s += '<path class="k dw f2" pathLength="1" d="' + ext(A, B, 0.14) + '"/><path class="k dw f2" pathLength="1" style="transition-delay:.35s" d="' + ext(B, Cc, 0.14) + '"/><path class="k dw f2" pathLength="1" style="transition-delay:.7s" d="' + ext(Cc, A, 0.14) + '"/>' +
+      '<path class="ar f3" d="M' + A + 'L' + B + 'L' + Cc + 'Z"/><path class="kg dw f3" pathLength="1" d="M' + A + 'L' + B + 'L' + Cc + 'Z"/>' +
+      '<g class="f4"><circle class="rg pl" cx="262" cy="250" r="6"/><circle class="dg" cx="262" cy="250" r="5"/></g>';
+    return stg('bounds', H, a.alt, s, SL(l.field, 260, 22, H, 'q o1') + SL(l.a, 352, 152, H, 't f2') + SL(l.b, 512, 300, H, 'r f2') + SL(l.c, 8, 248, H, 'l f2') + SL(l.zone, 226, 458, H, 'g f3') + SL(l.d, 262, 262, H, 'f4'));
+  }
+
+  /* 04 · the table, what lies beneath it, and the routes above it */
+  function figTable(a) {
+    var H = 480, l = a.labels, s =
+      '<path class="k" d="M40 220H480"/>' +
+      '<path class="k dw f1" pathLength="1" d="M50 262H200"/><path class="k dw f1" pathLength="1" style="transition-delay:.3s" d="M50 318H200"/><path class="k dw f1" pathLength="1" style="transition-delay:.6s" d="M50 374H200"/>' +
+      '<g class="f2"><path class="k kd" d="M320 262H470M320 318H470M320 374H470"/><path class="kf" d="M350 220V374M395 220V374M440 220V374"/></g>' +
+      '<g class="f3"><path class="k kd" d="M142 150H248"/><path class="k kd" d="M136 140Q176 72 250 66"/><path class="kf kd" d="M270 66Q344 72 384 140"/><circle class="dh" cx="260" cy="66" r="5"/><circle class="rg" cx="130" cy="150" r="12"/><circle class="dh" cx="260" cy="150" r="5"/></g>' +
+      '<g class="f4"><path class="k dw f4" pathLength="1" d="M142 150H254"/><path class="k dw f4" pathLength="1" d="M378 150H266"/><circle class="dg" cx="260" cy="150" r="5"/><circle class="rg pl" cx="260" cy="150" r="6"/><path class="kg km" d="M130 224C150 330 370 330 390 224"/></g>' +
+      '<circle class="dn" cx="130" cy="150" r="5"/><circle class="dh" cx="390" cy="150" r="5"/>';
+    return stg('table', H, a.alt, s,
+      SL(l.a, 128, 132, H, 'r t') + SL(l.b, 392, 132, H, 'l t') + SL(l.tab, 260, 212, H, 't q u2') +
+      SL(l.s1, 50, 268, H, 'l') + SL(l.s2, 50, 324, H, 'l') + SL(l.s3, 50, 380, H, 'l') +
+      SL(l.land, 395, 384, H, 'f2') + SL(l.lit, 260, 52, H, 't f3') + SL(l.lev, 130, 166, H, 'g f3') + SL(l.set, 260, 162, H, 'f3') + SL(l.inf, 260, 316, H, 'g f4'));
+  }
+
+  /* 05 · the cycle of review, audit, remediation and scrutiny */
+  function figLoop(a) {
+    var H = 520, l = a.labels, N = [[260, 112], [410, 262], [260, 412], [110, 262]], frame = 'M214 232H306M214 288H306M228 232V288M250 232V288M270 232V288M292 232V288', s =
+      '<circle class="kf kd" cx="260" cy="262" r="150"/>' +
+      '<path class="k dw f2" pathLength="1" d="M260 112A150 150 0 0 1 410 262"/><path class="k dw f3" pathLength="1" d="M410 262A150 150 0 0 1 260 412"/><path class="k dw f4" pathLength="1" d="M260 412A150 150 0 0 1 110 262"/><path class="kg dw f4" pathLength="1" style="transition-delay:1.1s" d="M110 262A150 150 0 0 1 260 112"/>' +
+      '<path class="kf" d="' + frame + '"/><path class="kg f4" d="' + frame + '"/>' + nodes(N, 3);
+    return stg('loop', H, a.alt, s, SL(l.n1, 260, 96, H, 't') + SL(l.n2, 512, 278, H, 'r') + SL(l.n3, 260, 428, H) + SL(l.n4, 8, 278, H, 'l') + SL(l.c, 260, 300, H, 'g f4'));
+  }
+
+  /* 06 · three jurisdictions, one structure, and the line from signature to implementation */
+  function figBorders(a) {
+    var H = 560, l = a.labels, Z = [[30, 166, [150, 232, 314]], [206, 314, [128, 262, 296]], [354, 490, [182, 214, 332]]], k, z,
+      s = '<path class="kf kd" d="M186 56V410M334 56V410"/>';
+    for (k = 0; k < 3; k++) {
+      for (z = 0; z < 3; z++) s += '<path class="k dw f1" pathLength="1" style="transition-delay:' + (0.2 * z + 0.15 * k).toFixed(2) + 's" d="M' + Z[z][0] + ' ' + Z[z][2][k] + 'H' + Z[z][1] + '"/>';
+      s += '<path class="kf" d="M' + Z[0][1] + ' ' + Z[0][2][k] + 'L' + Z[1][0] + ' ' + Z[1][2][k] + 'M' + Z[1][1] + ' ' + Z[1][2][k] + 'L' + Z[2][0] + ' ' + Z[2][2][k] + '"/>';
+    }
+    s += '<path class="kg dw f2" pathLength="1" d="M16 66H504V356H16Z"/>' +
+      '<g class="f3"><path class="k" d="M60 430H248M460 430H272"/><path class="k" d="M240 425L248 430L240 435M280 425L272 430L280 435"/><circle class="dg" cx="260" cy="430" r="5"/></g>' +
+      '<path class="kf" d="M60 498H460"/><path class="kg dw f4" pathLength="1" d="M60 498H460"/><circle class="dn" cx="60" cy="498" r="4"/><circle class="dh" cx="460" cy="498" r="5"/>' +
+      '<g class="f4"><circle class="dg" cx="460" cy="498" r="5"/><circle class="rg pl" cx="460" cy="498" r="6"/></g>';
+    return stg('borders', H, a.alt, s,
+      SL(l.ja, 98, 6, H, 'q') + SL(l.jb, 260, 6, H, 'q') + SL(l.jc, 422, 6, H, 'q') +
+      SL(l.law, 30, 144, H, 'l t') + SL(l.reg, 30, 226, H, 'l t') + SL(l.prac, 30, 308, H, 'l t') +
+      SL(l.arch, 260, 362, H, 'g f2') + SL(l.pc, 60, 438, H, 'l f3') + SL(l.hg, 460, 438, H, 'r f3') + SL(l.sig, 52, 506, H, 'l') + SL(l.imp, 468, 506, H, 'r'));
+  }
+
+  var FIG1 = {
+    compound: function (d) { return figCompound(d.when.compound); },
+    order: function (d) { return figDial('order', d.when.dial, artOrder(d.when.dial)); },
+    terrain: function (d) { return figDial('terrain', d.when.dial, artTerrain(d.when.dial), legend(d.when.dial.legend)); },
+    fan: function (d) { return figDial('fan', d.when.dial, artFan(d.when.dial)); },
+    load: function (d) { return figLoad(d.when.load); },
+    views: function (d) { return figViews(d.when.views); }
+  };
+  var FIG2 = {
+    topology: function (d) { return figTopology(d.does.topology); },
+    arc: function (d) { return figArc(d.does.art); },
+    bounds: function (d) { return figBounds(d.does.art); },
+    table: function (d) { return figTable(d.does.art); },
+    loop: function (d) { return figLoop(d.does.art); },
+    borders: function (d) { return figBorders(d.does.art); }
+  };
+
   function render(d, thesis) {
     var h = '';
     /* hero */
@@ -148,12 +628,12 @@
       }).join('') + '</ol></div></section>';
     /* I */
     h += '<section class="tlp-sec has-rule" id="tlp-1"><div class="tlp-in"><div class="tlp-rule"></div><div class="tlp-ch-grid">' + head(0) +
-      '<div class="tlp-ch-fig tlp-rv">' + figCompound(d.when.compound) + '</div>' +
+      '<div class="tlp-ch-fig tlp-rv">' + FIG1[d.when.figure](d) + '</div>' +
       '<div class="tlp-ch-body tlp-rv"><ol class="tlp-list">' + d.when.items.map(function (i) { return '<li><div>' + bi(i[0], i[1]) + '</div></li>'; }).join('') + '</ol></div>' +
       '</div></div></section>';
     /* II */
     h += '<section class="tlp-sec is-dark" id="tlp-2"><div class="tlp-in"><div class="tlp-ch-grid">' + head(1) +
-      '<div class="tlp-ch-fig tlp-rv">' + figTopology(d.does.topology) + '</div>' +
+      '<div class="tlp-ch-fig tlp-rv">' + FIG2[d.does.figure](d) + '</div>' +
       '<div class="tlp-ch-body tlp-rv"><ol class="tlp-steps">' + d.does.steps.map(function (s, i) {
         return '<li><button type="button" class="tlp-step" data-step="' + (i + 1) + '" aria-pressed="' + (i === 0) + '"><b>0' + (i + 1) + '</b><span><strong>' + s[0] + '<i>' + s[1] + '</i></strong>' +
           '<span class="more"><span><span class="tlp-en" style="display:block">' + s[2] + '</span><span class="tlp-kr" style="display:block">' + s[3] + '</span></span></span></span></button></li>';
@@ -264,13 +744,109 @@
     onView(list, function () { visible = true; tick(); }, function () { visible = false; clearInterval(timer); });
   }
 
+  /* a figure driven by one slider */
+  function dial(fig, c) {
+    var range = fig.querySelector('.tlp-range'), stage = fig.querySelector('[data-stage]'), meter = fig.querySelector('.tlp-meter span');
+    var last = -1, touched = false, raf = 0;
+    function set(p) {
+      p = Math.max(0, Math.min(1, p));
+      fig.style.setProperty('--p', p.toFixed(3));
+      var i = 0, m = p, open = 0;
+      while (i < c.cuts.length && p >= c.cuts[i]) i++;
+      if (i !== last) { last = i; stage.innerHTML = c.stages[i][0] + '<i>' + c.stages[i][1] + '</i>'; range.setAttribute('aria-valuetext', c.stages[i][0]); }
+      if (c.closes) { c.closes.forEach(function (t) { if (p < t) open++; }); m = open / c.closes.length; }
+      meter.style.width = (m * 100).toFixed(1) + '%';
+    }
+    function user() { touched = true; if (raf) cancelAnimationFrame(raf); }
+    range.addEventListener('input', function () { user(); set(range.value / 100); });
+    range.addEventListener('pointerdown', user);
+    range.addEventListener('keydown', user);
+    set(c.demo[0]);
+    var shown = false;
+    onView(fig, function () {
+      if (shown) return; shown = true;
+      fig.classList.add('is-in');
+      if (CALM) { range.value = Math.round(c.demo[1] * 100); set(c.demo[1]); return; }
+      setTimeout(function () {
+        if (touched) return;
+        var t0 = 0, A = c.demo[0], B = c.demo[1], D = 3200;
+        (function step(t) {
+          if (touched) return;
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / D), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, p = A + (B - A) * e;
+          range.value = Math.round(p * 100); set(p);
+          if (k < 1) raf = requestAnimationFrame(step);
+        })(performance.now());
+      }, 1200);
+    });
+  }
+
+  /* a beam on four pillars */
+  function load(fig, c) {
+    var beam = fig.querySelector('.lbm'), pil = [].slice.call(fig.querySelectorAll('.lpv')), base = [].slice.call(fig.querySelectorAll('.lpb')), btns = [].slice.call(fig.querySelectorAll('.tlp-tog-b'));
+    var stage = fig.querySelector('[data-stage]'), meter = fig.querySelector('.tlp-meter span');
+    var on = [1, 1, 1, 1], s = [0, 0, 0, 0], raf = 0, touched = false, xs = [110, 210, 310, 410], Y = 80, SAG = 40;
+    function draw() {
+      var P = [[52, Y + SAG * s[0] * 0.55]], d, i, n;
+      xs.forEach(function (x, k) { P.push([x, Y + SAG * s[k]]); });
+      P.push([468, Y + SAG * s[3] * 0.55]);
+      n = P.length; d = 'M' + P[0][0] + ' ' + f1(P[0][1]);
+      for (i = 0; i < n - 1; i++) {
+        var p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n - 1, i + 2)];
+        d += 'C' + f1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + f1(p2[1]);
+      }
+      beam.setAttribute('d', d);
+      pil.forEach(function (g, k) {
+        g.setAttribute('d', 'M' + xs[k] + ' ' + f1(Y + SAG * s[k] + 2) + 'V206');
+        g.style.opacity = base[k].style.opacity = (1 - 0.88 * s[k]).toFixed(3);
+      });
+    }
+    function tick() {
+      var moving = false;
+      s = s.map(function (v, k) { var t = on[k] ? 0 : 1, nv = v + (t - v) * 0.16; if (Math.abs(t - nv) < 0.004) nv = t; else moving = true; return nv; });
+      draw();
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    }
+    function state() {
+      var n = on[0] + on[1] + on[2] + on[3];
+      stage.innerHTML = n + ' / 4 · ' + c.states[n][0] + '<i>' + c.states[n][1] + '</i>';
+      meter.style.width = (n * 25) + '%';
+      if (n === 4) fig.classList.add('is-whole'); else fig.classList.remove('is-whole');
+      btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(!!on[k])); });
+      if (CALM) { s = on.map(function (v) { return v ? 0 : 1; }); draw(); } else if (!raf) raf = requestAnimationFrame(tick);
+    }
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { touched = true; on[k] = on[k] ? 0 : 1; state(); }); });
+    draw(); state();
+    var shown = false;
+    onView(fig, function () {
+      if (shown) return; shown = true;
+      fig.classList.add('is-in');
+      if (CALM) return;
+      setTimeout(function () {
+        if (touched) return;
+        on[2] = 0; state();
+        setTimeout(function () { if (touched) return; on[2] = 1; state(); }, 2600);
+      }, 1400);
+    });
+  }
+
+  /* three views of one drawing */
+  function views(fig) {
+    var tabs = [].slice.call(fig.querySelectorAll('.tlp-seg-b')), cur = 1, timer = 0, touched = false, visible = false;
+    function go(n) { cur = n; fig.setAttribute('data-view', n); tabs.forEach(function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-view') === n)); }); }
+    function tick() { clearInterval(timer); if (CALM || touched || !visible) return; timer = setInterval(function () { go(cur % tabs.length + 1); }, 4400); }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { touched = true; clearInterval(timer); go(+b.getAttribute('data-view')); }); });
+    onView(fig, function () { fig.classList.add('is-in'); visible = true; tick(); }, function () { visible = false; clearInterval(timer); });
+  }
+
   function enhance(root, d) {
     var rv = [].slice.call(root.querySelectorAll('.tlp-rv'));
     if ('IntersectionObserver' in window && !CALM) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       rv.forEach(function (e) { io.observe(e); });
     } else rv.forEach(function (e) { e.classList.add('is-in'); });
-    var c = root.querySelector('[data-fig="compound"]'); if (c) compound(c, d.when.compound);
+    var c = root.querySelector('#tlp-1 [data-fig]'), kind = c && c.getAttribute('data-fig');
+    if (kind === 'compound') compound(c, d.when.compound); else if (kind === 'dial') dial(c, d.when.dial); else if (kind === 'load') load(c, d.when.load); else if (kind === 'views') views(c);
     var t = root.querySelector('#tlp-2'); if (t && t.querySelector('.tlp-topo')) topology(t);
     var i = root.querySelector('#tlp-3'); if (i && i.querySelector('.tlp-ins')) instruments(i);
     [].forEach.call(root.querySelectorAll('.tlp-toc a'), function (a) {

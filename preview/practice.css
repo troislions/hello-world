@@ -244,3 +244,155 @@
   .tlp-root .tlp-topo .inf,.tlp-root .tlp-topo .pulse,.tlp-root .tlp-topo .far,.tlp-root .tlp-gl .mv{animation:none !important}
   .tlp-root .tlp-topo .pulse{opacity:0}
 }
+
+/* ── added for the other five practices ── */
+
+/* labels placed over a drawing on light ground */
+.tlp-root .tlp-art{position:relative}
+.tlp-root .tlp-art .lb{position:absolute;margin:0;transform:translate(-50%,0);text-align:center;white-space:nowrap;pointer-events:none;font:400 .6rem/1.45 'Jost',sans-serif;letter-spacing:.06em;color:var(--text)}
+.tlp-root .tlp-art .lb i{display:block;font:300 .58rem/1.5 'Noto Serif KR',serif;font-style:normal;letter-spacing:0;color:var(--mute)}
+.tlp-root .tlp-art .lb.l{transform:none;text-align:left}
+.tlp-root .tlp-art .lb.r{transform:translate(-100%,0);text-align:right}
+.tlp-root .tlp-art .lb.g{color:var(--gold)}
+.tlp-root .tlp-art .lb.q,.tlp-root .tlp-art .lb.q i{color:var(--faint)}
+.tlp-root .tlp-art .lb.bgc{padding:0 .5em;background:var(--cream)}
+.tlp-root .tlp-art .lb.bgc.l{margin-left:-.5em}
+.tlp-root .tlp-art .lb.bgc.r{margin-left:.5em}
+.tlp-root .tlp-art .lb.t,.tlp-root .tlp-topo .lb.t{transform:translate(-50%,-100%)}
+.tlp-root .tlp-art .lb.t.l,.tlp-root .tlp-topo .lb.t.l{transform:translate(0,-100%)}
+.tlp-root .tlp-art .lb.t.r,.tlp-root .tlp-topo .lb.t.r{transform:translate(-100%,-100%)}
+.tlp-root .tlp-art .lb.n{transform:translate(-50%,-50%);font:300 1.2rem/1 'Cormorant Garamond',serif;letter-spacing:0;color:var(--gold)}
+
+/* I · figures driven by one slider */
+.tlp-root .tlp-dial .tlp-art{margin:0 0 .2rem}
+.tlp-root .d-order .od{fill:var(--ink);transform:translate(calc((1 - var(--p)) * var(--dx)),calc((1 - var(--p)) * var(--dy)))}
+.tlp-root .d-order .ol{opacity:clamp(0,calc((var(--p) - .42) * 2.6),1)}
+.tlp-root .d-order .ol path{fill:none;stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .d-order .of{opacity:clamp(0,calc((var(--p) - .72) * 4),1)}
+.tlp-root .d-order .of path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-dasharray:3 7;vector-effect:non-scaling-stroke;animation:tlp-march 2.6s linear infinite}
+.tlp-root .d-terrain .tg{opacity:.75}
+.tlp-root .d-terrain .tg path,.tlp-root .d-terrain .tg rect{fill:none;stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .d-terrain .tf{opacity:clamp(0,calc((var(--p) - var(--t)) * 5),1);transform-box:fill-box;transform-origin:center;transform:scale(clamp(.74,calc(.74 + (var(--p) - var(--t)) * 1.3),1))}
+.tlp-root .d-terrain .tf path{fill:var(--cream);stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .d-terrain .tf path.in{stroke:var(--gold)}
+.tlp-root .d-terrain .tn{opacity:clamp(0,calc((var(--p) - var(--t)) * 5),1)}
+.tlp-root .d-fan .fbr{opacity:clamp(.13,calc((var(--t) - var(--p)) * 12 + .13),1)}
+.tlp-root .d-fan .fb{fill:none;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.tlp-root .d-fan .fe{fill:var(--ink)}
+.tlp-root .d-fan .fg{fill:none;stroke:var(--gold);stroke-width:1.7;vector-effect:non-scaling-stroke;opacity:clamp(0,calc((var(--p) - .7) * 5),1)}
+.tlp-root .d-fan .fm{stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke;transform:translateX(calc(var(--p) * 440px))}
+.tlp-root .d-fan .fo{fill:var(--cream);stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+
+/* a numbered list beside a figure */
+.tlp-root .tlp-leg{list-style:none;margin:1.6rem 0 0;padding:0}
+.tlp-root .tlp-leg li{display:grid;grid-template-columns:2rem minmax(0,1fr);margin:0;padding:.7rem 0;border-top:1px solid var(--line);opacity:clamp(.3,calc((var(--p) - var(--t)) * 6 + .3),1)}
+.tlp-root .tlp-leg li:last-child{border-bottom:1px solid var(--line)}
+.tlp-root .tlp-leg b{font:300 1rem/1.7 'Cormorant Garamond',serif;color:var(--gold)}
+.tlp-root .tlp-leg .tlp-en{font-size:.8rem;line-height:1.75}
+.tlp-root .tlp-leg .tlp-kr{font-size:.76rem;line-height:1.85}
+.tlp-root .tlp-leg.is-plain li{opacity:1}
+
+/* I · 05 a beam on four pillars */
+.tlp-root .tlp-load .lw path{fill:none;stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-load .lg{stroke:var(--faint);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-load .lpv,.tlp-root .tlp-load .lpb{fill:none;stroke:var(--ink);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-load .lbm{fill:none;stroke:var(--ink);stroke-width:1.7;vector-effect:non-scaling-stroke;transition:stroke .6s}
+.tlp-root .tlp-load.is-whole .lbm{stroke:var(--gold)}
+.tlp-root .tlp-tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;list-style:none;margin:1.2rem 0 0;padding:0}
+.tlp-root .tlp-tog li{margin:0;padding:0;border-top:1px solid var(--line)}
+.tlp-root .tlp-tog-b{display:grid;grid-template-columns:1.9rem minmax(0,1fr);width:100%;margin:0;padding:.8rem 0;border:0;border-radius:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;font:inherit;letter-spacing:0;text-transform:none}
+.tlp-root .tlp-tog-b b{font:300 .8rem/1.9 'Cormorant Garamond',serif;color:var(--gold);transition:color .4s}
+.tlp-root .tlp-tog-b span{display:block;font:300 .82rem/1.7 'Jost',sans-serif;color:var(--text);transition:color .4s}
+.tlp-root .tlp-tog-b span i{display:block;font:300 .74rem/1.8 'Noto Serif KR',serif;font-style:normal;color:var(--mute);transition:color .4s;word-break:keep-all}
+.tlp-root .tlp-tog-b[aria-pressed="false"] b,.tlp-root .tlp-tog-b[aria-pressed="false"] span,.tlp-root .tlp-tog-b[aria-pressed="false"] span i{color:var(--faint)}
+.tlp-root .tlp-tog-b[aria-pressed="false"] span{text-decoration:line-through;text-decoration-color:var(--faint)}
+.tlp-root .tlp-tog-b:focus{outline:none}
+.tlp-root .tlp-tog-b:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.tlp-root .tlp-hint{margin:.9rem 0 0;font:300 .72rem/1.7 'Jost',sans-serif;color:var(--mute)}
+.tlp-root .tlp-hint i{display:block;font:300 .7rem/1.8 'Noto Serif KR',serif;font-style:normal}
+
+/* I · 06 three views of one drawing */
+.tlp-root .tlp-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.6rem;border-bottom:1px solid var(--line)}
+.tlp-root .tlp-seg-b{margin:0 0 -1px;padding:.2rem .6rem .9rem 0;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;font:400 .56rem/1.9 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);transition:color .4s,border-color .4s}
+.tlp-root .tlp-seg-b i{display:block;font:300 .76rem/1.7 'Noto Serif KR',serif;font-style:normal;letter-spacing:0;text-transform:none}
+.tlp-root .tlp-seg-b[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tlp-root .tlp-seg-b:focus{outline:none}
+.tlp-root .tlp-seg-b:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.tlp-root .tlp-views .vb{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-views .vn{fill:var(--ink)}
+.tlp-root .tlp-views .vn.h{fill:var(--cream);stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-views .vl,.tlp-root .tlp-views .vt{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-views .vd{stroke-dasharray:3 5}
+.tlp-root .tlp-views .vg{fill:none;stroke:var(--gold);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-views .vm{stroke-dasharray:2 7;animation:tlp-march 2.8s linear infinite}
+.tlp-root .tlp-views .vf{fill:var(--cream);stroke:var(--gold);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-views .vfill{fill:var(--gold)}
+.tlp-root .tlp-views .v1,.tlp-root .tlp-views .v2,.tlp-root .tlp-views .v3{opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.tlp-root .tlp-views[data-view="1"] .v1,.tlp-root .tlp-views[data-view="2"] .v2,.tlp-root .tlp-views[data-view="3"] .v3{opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+.tlp-root .tlp-vpts{display:grid;margin:1.4rem 0 0}
+.tlp-root .tlp-vpts .tlp-leg{grid-area:1/1;margin:0}
+
+/* II · staged figures: f2 to f4 appear from that step on, o1 to o4 at that step only */
+.tlp-root .tlp-topo .f2,.tlp-root .tlp-topo .f3,.tlp-root .tlp-topo .f4,.tlp-root .tlp-topo .o1,.tlp-root .tlp-topo .o2,.tlp-root .tlp-topo .o3,.tlp-root .tlp-topo .o4{opacity:0;transition:opacity .9s ease}
+.tlp-root .tlp-topo[data-step="2"] .f2,.tlp-root .tlp-topo[data-step="3"] .f2,.tlp-root .tlp-topo[data-step="4"] .f2,.tlp-root .tlp-topo[data-step="3"] .f3,.tlp-root .tlp-topo[data-step="4"] .f3,.tlp-root .tlp-topo[data-step="4"] .f4{opacity:1}
+.tlp-root .tlp-topo[data-step="1"] .o1,.tlp-root .tlp-topo[data-step="2"] .o2,.tlp-root .tlp-topo[data-step="3"] .o3,.tlp-root .tlp-topo[data-step="4"] .o4{opacity:1}
+.tlp-root .tlp-topo .u2{transition:opacity .9s ease}
+.tlp-root .tlp-topo[data-step="3"] .u2,.tlp-root .tlp-topo[data-step="4"] .u2{opacity:0}
+.tlp-root .tlp-topo .k{fill:none;stroke:rgba(247,245,242,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-topo .kf{fill:none;stroke:rgba(247,245,242,.18);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-topo .kd{stroke-dasharray:3 5}
+.tlp-root .tlp-topo .kg{fill:none;stroke:var(--gold);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-topo .km{stroke-dasharray:2 6;animation:tlp-march 3.2s linear infinite}
+.tlp-root .tlp-topo .dn{fill:var(--on);stroke:none}
+.tlp-root .tlp-topo .dh{fill:var(--ink);stroke:rgba(247,245,242,.5);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-topo .dg{fill:var(--gold);stroke:none}
+.tlp-root .tlp-topo .rg{fill:none;stroke:var(--gold);stroke-width:1;vector-effect:non-scaling-stroke}
+.tlp-root .tlp-topo .ar{fill:rgba(247,245,242,.035);stroke:none}
+.tlp-root .tlp-topo .ar.f3{fill:rgba(184,164,126,.13)}
+.tlp-root .tlp-topo .bd{fill:rgba(247,245,242,.62);transition:opacity .9s ease}
+.tlp-root .tlp-topo[data-step="3"] .out,.tlp-root .tlp-topo[data-step="4"] .out{opacity:.16}
+.tlp-root .tlp-topo .pl{transform-box:fill-box;transform-origin:center;animation:tlp-halo 2.6s ease-out infinite}
+.tlp-root .tlp-topo .dw{vector-effect:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s ease,opacity .9s ease}
+.tlp-root .tlp-topo .k.dw{stroke-width:1.15}
+.tlp-root .tlp-topo .kg.dw{stroke-width:1.7}
+.tlp-root .tlp-topo.is-in .dw.f1,.tlp-root .tlp-topo[data-step="2"] .dw.f2,.tlp-root .tlp-topo[data-step="3"] .dw.f2,.tlp-root .tlp-topo[data-step="4"] .dw.f2,.tlp-root .tlp-topo[data-step="3"] .dw.f3,.tlp-root .tlp-topo[data-step="4"] .dw.f3,.tlp-root .tlp-topo[data-step="4"] .dw.f4{stroke-dashoffset:0}
+.tlp-root .tlp-topo .lb.l{transform:none;text-align:left}
+.tlp-root .tlp-topo .lb.q{color:rgba(247,245,242,.42)}
+.tlp-root .tlp-topo .lb.q i{color:rgba(247,245,242,.26)}
+
+/* III · further glyphs */
+.tlp-root .g7 .mv{vector-effect:none;stroke-dasharray:10 200;stroke-dashoffset:10;animation-name:tlp-run;animation-timing-function:linear;animation-duration:2.8s}
+.tlp-root .g8 .mv{animation-name:tlp-pass;animation-duration:3.2s}
+.tlp-root .g9 .mv{animation-name:tlp-tilt}
+.tlp-root .g10 .mv{animation-name:tlp-out;animation-duration:2.6s}
+.tlp-root .g11 .mv{animation-name:tlp-halo;animation-timing-function:ease-out;animation-duration:2.6s}
+.tlp-root .g12 .mv{stroke-width:1.6;transform-box:view-box;transform-origin:50% 50%;animation-name:tlp-spin;animation-timing-function:linear;animation-duration:7s}
+.tlp-root .g13 .mv{animation-name:tlp-climb;animation-timing-function:steps(1,end);animation-duration:3.6s}
+.tlp-root .g14 .mv{animation-name:tlp-scan;animation-duration:3.4s}
+@keyframes tlp-run{from{stroke-dashoffset:10}to{stroke-dashoffset:-80}}
+@keyframes tlp-pass{0%,8%{transform:translateX(0)}92%,100%{transform:translateX(40px)}}
+@keyframes tlp-tilt{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes tlp-out{0%,100%{transform:translateX(-6px)}50%{transform:translateX(3px)}}
+@keyframes tlp-spin{to{transform:rotate(360deg)}}
+@keyframes tlp-climb{0%{transform:translate(0,0)}33%{transform:translate(14px,-12px)}66%,100%{transform:translate(28px,-24px)}}
+@keyframes tlp-scan{0%,100%{transform:translateX(0)}50%{transform:translateX(32px)}}
+
+@media (max-width:900px){
+  .tlp-root .tlp-seg-b{letter-spacing:.12em;padding-right:.5rem}
+  .tlp-root .tlp-ends{letter-spacing:.18em}
+  .tlp-root .tlp-tog{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .tlp-root .tlp-hero .tlp-label{letter-spacing:.24em}
+}
+@media (max-width:380px){
+  .tlp-root .tlp-hero .tlp-label{align-items:flex-start;white-space:normal;line-height:1.9}
+  .tlp-root .tlp-hero .tlp-label::before{margin-top:.95em}
+  .tlp-root .tlp-art .lb{font-size:.54rem}
+  .tlp-root .tlp-art .lb i{font-size:.52rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .tlp-root .tlp-topo .dw{transition:none}
+  .tlp-root .tlp-topo .km,.tlp-root .tlp-topo .pl,.tlp-root .d-order .of path,.tlp-root .tlp-views .vm{animation:none !important}
+  .tlp-root .tlp-topo .pl{opacity:0}
+}
