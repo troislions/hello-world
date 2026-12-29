@@ -166,6 +166,15 @@
   .tlh-root .tlh-px-fig{max-width:340px}
   .tlh-root .tlh-geo{grid-template-columns:minmax(0,1fr)}
 }
+/* single column: the map stays in view while the regions are chosen below it */
+@media (max-width:1000px) and (min-height:600px){
+  .tlh-root .tlh-geo-map{position:sticky;top:0;z-index:1;margin:0 -2rem;padding:1rem 2rem .8rem;background:var(--cream);box-shadow:0 1px 0 var(--line)}
+  .tlh-root .tlh-cap{min-height:3.5em;margin-top:1rem}
+  .tlh-root .tlh-cap .tlh-en{display:none}
+}
+@media (max-width:480px) and (min-height:600px){
+  .tlh-root .tlh-geo-map{margin:0 -1.5rem;padding-left:1.5rem;padding-right:1.5rem}
+}
 @media (max-width:900px){
   .tlh-root .tlh-in{padding:4.5rem 2rem}
   .tlh-root .tlh-rule{margin-bottom:4.5rem}
@@ -203,5 +212,6 @@
 
 /* ── the page around the new sections ── */
 html.tlh-on .tlh-hide{display:none!important}
+html.tlh-on #footer-sections .sqs-row{margin-left:0!important;margin-right:0!important}   /* the footer row was 17px wider than the page on each side */
 @media (max-width:767px){html.tlh-on .fluid-engine>.fe-block{grid-column:1/-1!important}}
 :root{--tlh-css:1}

@@ -36,6 +36,7 @@
 
   /* ── small helpers ── */
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nb(s) { return esc(s).replace(/ /g, '\u00a0'); }      /* a name stays on one line; lists break at the separators */
   function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
   function all(sel, root) { return [].slice.call((root || D).querySelectorAll(sel)); }
   /* text of an element as lines: <br> and block-level children are line boundaries; `skip` leaves a child out */
@@ -228,13 +229,13 @@
     var hk = -1; t.regions.forEach(function (r, k) { if (r.list.indexOf(HOME) >= 0) hk = k; });
     var s = '<section class="tlh-sec has-rule tlh-theatres" id="tl-theatres"><div class="tlh-in"><div class="tlh-rule"></div>' + label(t.label[0], t.label[1]);
     s += '<div class="tlh-rv">' + (t.en.length ? '<h2 class="tlh-h">' + t.en.join('<br>') + '</h2>' : '') + (t.kr.length ? '<p class="tlh-hk">' + t.kr.join('<br>') + '</p>' : '') + '</div>';
-    s += '<div class="tlh-geo tlh-rv"><div><figure class="tlh-fig tlh-map" aria-label="Map of the theatres · 활동 지역 지도"><svg viewBox="0 0 ' + MW + ' ' + MH + '" aria-hidden="true"><path class="land" d="' + dots + '"/>' + arcs + nodes +
+    s += '<div class="tlh-geo tlh-rv"><div class="tlh-geo-map"><figure class="tlh-fig tlh-map" aria-label="Map of the theatres · 활동 지역 지도"><svg viewBox="0 0 ' + MW + ' ' + MH + '" aria-hidden="true"><path class="land" d="' + dots + '"/>' + arcs + nodes +
       '<circle class="home-r" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="8"/><circle class="home nd0" data-k="' + hk + '" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="4.4"/>' + hits +
       '<circle class="hit" data-k="' + hk + '" data-en="Seoul · ' + esc(HOME) + '" data-kr="서울 · ' + PLACE[HOME][0] + '" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="11"/></svg>' +
       '<span class="tlh-lb seoul" style="left:' + (hx / MW * 100).toFixed(2) + '%;top:' + ((hy + 15) / MH * 100).toFixed(2) + '%">Seoul</span><span class="tlh-tip" role="status"></span></figure>' +
       '<div class="tlh-cap" aria-live="polite"></div></div>';
     s += '<div class="tlh-regions" role="group" aria-label="Regions · 권역">' + t.regions.map(function (r, k) {
-      return '<button type="button" class="tlh-rg" data-k="' + k + '" aria-pressed="false"><b>' + esc(r.name) + '</b>' + (REGION_KR[r.name] ? '<i>' + REGION_KR[r.name] + '</i>' : '') + '<em>' + r.list.map(esc).join(' · ') + '</em></button>';
+      return '<button type="button" class="tlh-rg" data-k="' + k + '" aria-pressed="false"><b>' + esc(r.name) + '</b>' + (REGION_KR[r.name] ? '<i>' + REGION_KR[r.name] + '</i>' : '') + '<em>' + r.list.map(nb).join(' · ') + '</em></button>';
     }).join('') + '</div></div>';
     return s + '</div></section>';
   }
@@ -343,8 +344,8 @@
     var cur = -1, timer = 0, touched = false, visible = false;
     function caption(k) {
       if (k < 0) { cap.innerHTML = '<p class="tlh-en">Select a region to see its countries.</p><p class="tlh-kr">권역을 선택하면 해당 국가가 표시됩니다.</p>'; return; }
-      var r = regions[k], kr = r.list.map(function (c) { return PLACE[c] ? PLACE[c][0] : c; }).join(' · ');
-      cap.innerHTML = '<p class="tlh-en"><b>' + esc(r.name) + '</b> — ' + r.list.map(esc).join(' · ') + '</p><p class="tlh-kr"><b>' + (REGION_KR[r.name] || esc(r.name)) + '</b> — ' + esc(kr) + '</p>';
+      var r = regions[k], kr = r.list.map(function (c) { return nb(PLACE[c] ? PLACE[c][0] : c); }).join(' · ');
+      cap.innerHTML = '<p class="tlh-en"><b>' + nb(r.name) + '</b> — ' + r.list.map(nb).join(' · ') + '</p><p class="tlh-kr"><b>' + nb(REGION_KR[r.name] || r.name) + '</b> — ' + kr + '</p>';
     }
     function select(k) {
       cur = k;
