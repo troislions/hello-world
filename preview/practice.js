@@ -508,7 +508,7 @@
       '<g class="v2"><path class="vl" d="M72 126H448"/><path class="vl" d="M60 131V246H246M460 131V246H274"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
       '<g class="v3"><path class="vl" d="M60 131V246H246M460 131V246H274M260 131V232"/><path class="vg vm" d="M60 131V246H246"/><path class="vg vm" d="M460 131V246H274"/><circle class="vn" cx="260" cy="126" r="5"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
       '<circle class="vn" cx="60" cy="126" r="5"/><circle class="vn h" cx="460" cy="126" r="5"/></g></svg>';
-    lb += L(c.border, 260, 2, 'q');
+    lb += L(c.border, 260, 4, 'q one');
     c.v.forEach(function (v, i) {
       var k = 'v' + (i + 1);
       lb += L(v.l, 8, 160, 'l bgc ' + k) + L(v.r, 512, 160, 'r bgc ' + k) + L(v.top, 260, 126, 't bgc ' + k);
@@ -563,15 +563,15 @@
   function figTable(a) {
     var H = 480, l = a.labels, s =
       '<path class="k" d="M40 220H480"/>' +
-      '<path class="k dw f1" pathLength="1" d="M50 262H200"/><path class="k dw f1" pathLength="1" style="transition-delay:.3s" d="M50 318H200"/><path class="k dw f1" pathLength="1" style="transition-delay:.6s" d="M50 374H200"/>' +
-      '<g class="f2"><path class="k kd" d="M320 262H470M320 318H470M320 374H470"/><path class="kf" d="M350 220V374M395 220V374M440 220V374"/></g>' +
+      '<path class="k dw f1" pathLength="1" d="M50 262H176"/><path class="k dw f1" pathLength="1" style="transition-delay:.3s" d="M50 322H176"/><path class="k dw f1" pathLength="1" style="transition-delay:.6s" d="M50 382H176"/>' +
+      '<g class="f2"><path class="k kd" d="M344 262H470M344 322H470M344 382H470"/><path class="kf" d="M362 220V382M407 220V382M452 220V382"/></g>' +
       '<g class="f3"><path class="k kd" d="M142 150H248"/><path class="k kd" d="M136 140Q176 72 250 66"/><path class="kf kd" d="M270 66Q344 72 384 140"/><circle class="dh" cx="260" cy="66" r="5"/><circle class="rg" cx="130" cy="150" r="12"/><circle class="dh" cx="260" cy="150" r="5"/></g>' +
       '<g class="f4"><path class="k dw f4" pathLength="1" d="M142 150H254"/><path class="k dw f4" pathLength="1" d="M378 150H266"/><circle class="dg" cx="260" cy="150" r="5"/><circle class="rg pl" cx="260" cy="150" r="6"/><path class="kg km" d="M130 224C150 330 370 330 390 224"/></g>' +
       '<circle class="dn" cx="130" cy="150" r="5"/><circle class="dh" cx="390" cy="150" r="5"/>';
     return stg('table', H, a.alt, s,
       SL(l.a, 128, 132, H, 'r t') + SL(l.b, 392, 132, H, 'l t') + SL(l.tab, 260, 212, H, 't q u2') +
-      SL(l.s1, 50, 268, H, 'l') + SL(l.s2, 50, 324, H, 'l') + SL(l.s3, 50, 380, H, 'l') +
-      SL(l.land, 395, 384, H, 'f2') + SL(l.lit, 260, 52, H, 't f3') + SL(l.lev, 130, 166, H, 'g f3') + SL(l.set, 260, 162, H, 'f3') + SL(l.inf, 260, 316, H, 'g f4'));
+      SL(l.s1, 50, 268, H, 'l') + SL(l.s2, 50, 328, H, 'l') + SL(l.s3, 50, 388, H, 'l') +
+      SL(l.land, 407, 392, H, 'f2') + SL(l.lit, 260, 52, H, 't f3') + SL(l.lev, 112, 152, H, 'r g f3') + SL(l.set, 260, 162, H, 'f3') + SL(l.inf, 260, 232, H, 'g f4'));
   }
 
   /* 05 · the cycle of review, audit, remediation and scrutiny */
