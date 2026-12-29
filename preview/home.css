@@ -168,9 +168,13 @@
 }
 /* single column: the map stays in view while the regions are chosen below it */
 @media (max-width:1000px) and (min-height:600px){
-  .tlh-root .tlh-geo-map{position:sticky;top:0;z-index:1;margin:0 -2rem;padding:1rem 2rem .8rem;background:var(--cream);box-shadow:0 1px 0 var(--line)}
+  .tlh-root .tlh-geo{margin-top:.4rem}
+  .tlh-root .tlh-geo-map{position:sticky;top:0;z-index:1;margin:0 -2rem;padding:calc(env(safe-area-inset-top,0px) + 4.4rem) 2rem .8rem;background:var(--cream);box-shadow:0 1px 0 var(--line)}   /* the top padding keeps the map clear of the fixed Menu button */
   .tlh-root .tlh-cap{min-height:3.5em;margin-top:1rem}
   .tlh-root .tlh-cap .tlh-en{display:none}
+}
+@media (max-width:1000px) and (max-height:599px){
+  .tlh-root .tlh-geo{margin-top:3.2rem}
 }
 @media (max-width:480px) and (min-height:600px){
   .tlh-root .tlh-geo-map{margin:0 -1.5rem;padding-left:1.5rem;padding-right:1.5rem}
@@ -188,7 +192,6 @@
   .tlh-root .tlh-pr+.tlh-pr{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .tlh-root .tlh-pr+.tlh-pr::after{left:0}
   .tlh-root .tlh-pr-fig{max-width:210px;margin:0 0 1.5rem}
-  .tlh-root .tlh-geo{margin-top:3.2rem}
 }
 @media (max-width:480px){
   .tlh-root .tlh-in{padding:4rem 1.5rem}
