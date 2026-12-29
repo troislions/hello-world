@@ -898,5 +898,17 @@
       var tag = document.createElement('div'); tag.className = 'tlp-preview'; tag.textContent = 'Preview'; document.body.appendChild(tag);
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function show() { var h = document.documentElement; h.className = h.className.replace(/(^|\s)tlp-wait(?=\s|$)/g, ''); }
+  function start() {
+    var n = 0;
+    (function go() {
+      var ok = false;
+      if (window.TLP_OFF) return;
+      try { ok = getComputedStyle(document.documentElement).getPropertyValue('--tlp-css').trim() === '1'; } catch (e) {}
+      if (ok) { try { init(); } finally { show(); } return; }
+      if (++n > 70) { show(); return; }
+      setTimeout(go, 50);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -396,3 +396,5 @@
   .tlp-root .tlp-topo .km,.tlp-root .tlp-topo .pl,.tlp-root .d-order .of path,.tlp-root .tlp-views .vm{animation:none !important}
   .tlp-root .tlp-topo .pl{opacity:0}
 }
+/* 스크립트가 이 값을 보고 스타일 적용 여부를 판단한다 */
+:root{--tlp-css:1}
