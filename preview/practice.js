@@ -391,8 +391,8 @@
       '<g class="l4"><rect class="frame" x="236" y="238" width="48" height="48"/><path class="way" pathLength="1" d="M414 190Q332 404 150 378Q92 318 92 204"/></g>';
     ['B', 'R', 'X', 'L'].forEach(function (k) { s += '<circle class="nd" cx="' + p[k][0] + '" cy="' + p[k][1] + '" r="4"/>'; });
     s += '<circle class="hub" cx="260" cy="262" r="9"/><circle class="hub-dot" cx="260" cy="262" r="2.6"/></svg>';
-    var L = [['hub', 260, 294, ''], ['B', 246, 82, ' r'], ['R', 414, 203, ''], ['X', 398, 379, ''], ['L', 150, 391, ''],
-      ['S', 92, 217, ' g l2'], ['M', 502, 70, ' r g l2'], ['P', 266, 459, ' g l2'], ['J', 118, 133, ' l3']];
+    var L = [['hub', 260, 294, ''], ['B', 246, 82, ' r'], ['R', 416, 204, ' l'], ['X', 392, 380, ' l'], ['L', 146, 392, ' r'],
+      ['S', 106, 194, ' l g l2'], ['M', 504, 98, ' r t g l2'], ['P', 266, 459, ' g l2'], ['J', 118, 133, ' l3']];
     L.forEach(function (l) {
       s += '<p class="lb' + l[3] + '" style="left:' + (l[1] / 5.2).toFixed(2) + '%;top:' + (l[2] / 5.2).toFixed(2) + '%">' + t.labels[l[0]][0] + '<i>' + t.labels[l[0]][1] + '</i></p>';
     });
@@ -498,22 +498,22 @@
 
   /* 06 · two parties on either side of a border; three transaction types */
   function figViews(c) {
-    var W = 520, H = 320, s, lb = '';
+    var W = 520, H = 356, s, lb = '';
     function L(t, x, y, cls) { return '<p class="lb ' + cls + '" style="left:' + (x / W * 100).toFixed(2) + '%;top:' + (y / H * 100).toFixed(2) + '%">' + t[0] + '<i>' + t[1] + '</i></p>'; }
     s = '<figure class="tlp-chart tlp-views" data-fig="views" data-view="1"><div class="tlp-seg" role="tablist">';
     c.tabs.forEach(function (t, i) { s += '<button type="button" role="tab" class="tlp-seg-b" data-view="' + (i + 1) + '" aria-selected="' + (i === 0) + '">' + t[0] + '<i>' + t[1] + '</i></button>'; });
     s += '</div><div class="tlp-art"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + c.alt + '">' +
-      '<path class="vb" d="M260 56V312"/>' +
+      '<path class="vb" d="M260 58V348"/><g transform="translate(0 20)">' +
       '<g class="v1"><path class="vl" d="M72 126H448"/><path class="vt" d="M160 120V132M360 120V132"/><path class="vg vm" d="M72 126H448"/><rect class="vf" x="247" y="113" width="26" height="26"/><path class="vl vd" d="M460 131V236H60V131"/></g>' +
       '<g class="v2"><path class="vl" d="M72 126H448"/><path class="vl" d="M60 131V246H246M460 131V246H274"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
       '<g class="v3"><path class="vl" d="M60 131V246H246M460 131V246H274M260 131V232"/><path class="vg vm" d="M60 131V246H246"/><path class="vg vm" d="M460 131V246H274"/><circle class="vn" cx="260" cy="126" r="5"/><rect class="vf vfill" x="247" y="233" width="26" height="26"/></g>' +
-      '<circle class="vn" cx="60" cy="126" r="5"/><circle class="vn h" cx="460" cy="126" r="5"/></svg>';
+      '<circle class="vn" cx="60" cy="126" r="5"/><circle class="vn h" cx="460" cy="126" r="5"/></g></svg>';
     lb += L(c.border, 260, 2, 'q');
     c.v.forEach(function (v, i) {
       var k = 'v' + (i + 1);
-      lb += L(v.l, 8, 140, 'l bgc ' + k) + L(v.r, 512, 140, 'r bgc ' + k) + L(v.top, 260, 106, 't bgc ' + k);
-      if (v.low) lb += L(v.low, 260, 244, 'bgc ' + k);
-      if (v.c) lb += L(v.c, 260, 268, 'bgc g ' + k) + L(v.ll, 150, 254, k) + L(v.rl, 370, 254, k);
+      lb += L(v.l, 8, 160, 'l bgc ' + k) + L(v.r, 512, 160, 'r bgc ' + k) + L(v.top, 260, 126, 't bgc ' + k);
+      if (v.low) lb += L(v.low, 260, 264, 'bgc ' + k);
+      if (v.c) lb += L(v.c, 260, 288, 'bgc g ' + k) + L(v.ll, 188, 274, 'r ' + k) + L(v.rl, 332, 274, 'l ' + k);
     });
     s += lb + '</div><div class="tlp-vpts">' + c.v.map(function (v, i) { return legend(v.pts, 'is-plain v' + (i + 1)); }).join('') + '</div>' +
       '<figcaption class="tlp-cap">' + bi(c.caption[0], c.caption[1]) + note() + '</figcaption></figure>';
@@ -547,10 +547,12 @@
   /* 03 · three structural constraints and the region they enclose */
   function figBounds(a) {
     var H = 520, l = a.labels, A = [150, 128], B = [424, 206], Cc = [226, 410], R = rng(23), s = '', i, x, y;
+    /* 이름표가 놓이는 자리(휴대폰 폭 기준으로 넉넉히)에는 점을 찍지 않는다 */
+    var NO = [[204, 320, 234, 312], [286, 418, 96, 156], [396, 520, 292, 354], [0, 142, 236, 306], [126, 326, 450, 512]];
     function side(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); }
     function inside(pt) { var d1 = side(A, B, pt), d2 = side(B, Cc, pt), d3 = side(Cc, A, pt); return (d1 > 0 && d2 > 0 && d3 > 0) || (d1 < 0 && d2 < 0 && d3 < 0); }
     function ext(p, q, k) { var dx = q[0] - p[0], dy = q[1] - p[1]; return 'M' + f1(p[0] - dx * k) + ' ' + f1(p[1] - dy * k) + 'L' + f1(q[0] + dx * k) + ' ' + f1(q[1] + dy * k); }
-    for (i = 0; i < 34; i++) { x = Math.round(50 + R() * 420); y = Math.round(72 + R() * 396); s += '<circle class="bd' + (inside([x, y]) ? '' : ' out') + '" cx="' + x + '" cy="' + y + '" r="2.4"/>'; }
+    for (i = 0; i < 34; i++) { x = Math.round(50 + R() * 420); y = Math.round(72 + R() * 396); if (NO.some(function (b) { return x > b[0] && x < b[1] && y > b[2] && y < b[3]; })) continue; s += '<circle class="bd' + (inside([x, y]) ? '' : ' out') + '" cx="' + x + '" cy="' + y + '" r="2.4"/>'; }
     s += '<path class="k dw f2" pathLength="1" d="' + ext(A, B, 0.14) + '"/><path class="k dw f2" pathLength="1" style="transition-delay:.35s" d="' + ext(B, Cc, 0.14) + '"/><path class="k dw f2" pathLength="1" style="transition-delay:.7s" d="' + ext(Cc, A, 0.14) + '"/>' +
       '<path class="ar f3" d="M' + A + 'L' + B + 'L' + Cc + 'Z"/><path class="kg dw f3" pathLength="1" d="M' + A + 'L' + B + 'L' + Cc + 'Z"/>' +
       '<g class="f4"><circle class="rg pl" cx="262" cy="250" r="6"/><circle class="dg" cx="262" cy="250" r="5"/></g>';
@@ -865,7 +867,24 @@
     if (!en || !kr) return;
     var h2e = en.querySelector('h2'), h2k = kr.querySelector('h2');
     if (!h2e || !h2k) return;
-    var lines = function (el) { return el.innerHTML.split(/<br\s*\/?>/i).map(function (s) { var t = document.createElement('i'); t.innerHTML = s; return t.textContent.trim(); }).filter(Boolean).map(function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join('<br>'); };
+    var lines = function (el) {
+      var out = [''];
+      var brk = function () { if (out[out.length - 1].trim()) out.push(''); };
+      (function walk(n) {
+        for (var c = n.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3) { out[out.length - 1] += c.nodeValue.replace(/\s+/g, ' '); continue; }
+          if (c.nodeType !== 1) continue;
+          if (c.tagName === 'BR') { brk(); continue; }
+          var disp = getComputedStyle(c).display;
+          if (disp === 'none') continue;
+          var blk = !/^(inline|contents|ruby)/.test(disp);
+          if (blk) brk();
+          walk(c);
+          if (blk) brk();
+        }
+      })(el);
+      return out.map(function (s) { return s.replace(/\s+/g, ' ').trim(); }).filter(Boolean).map(function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join('<br>');
+    };
     var root = document.createElement('div');
     root.className = 'tlp-root';
     root.innerHTML = render(d, [lines(h2e), lines(h2k)]);
