@@ -398,3 +398,134 @@
 }
 /* 스크립트가 이 값을 보고 스타일 적용 여부를 판단한다 */
 :root{--tlp-css:1}
+
+/* ═══ 글자 가독성 (2026-12-30) ═══
+   글자색을 진하게(본문 보조색·라벨색·금색 글자), 굵기를 한 단계 위로(200·300 → 400, 라벨 400 → 500), 작은 글자를 크게.
+   선과 도형의 색(--faint, --gold, --line)은 그대로 두고 글자에만 --faint-t, --gold-t 를 쓴다. */
+.tlp-root{--text:#211e1b;--mute:#514a43;--faint-t:#756d63;--gold-t:#7f6a3a;--on-mute:rgba(247,245,242,.76);--on-faint:rgba(247,245,242,.62);word-break:keep-all;overflow-wrap:break-word}
+
+/* 라벨 */
+.tlp-root .tlp-label{font:500 .68rem/3.2 'Jost',sans-serif;letter-spacing:.3em;color:var(--faint-t)}
+.tlp-root .tlp-label b{font:500 1.15rem/1 'Cormorant Garamond',serif;letter-spacing:.14em;color:var(--gold-t)}
+.tlp-root .tlp-label i{font:400 .76rem/1 'Noto Serif KR',serif;letter-spacing:.16em}
+.tlp-root .is-dark .tlp-label{color:var(--on-faint)}
+.tlp-root .is-dark .tlp-label b{color:var(--gold)}
+
+/* 본문 */
+.tlp-root .tlp-en{font:400 .94rem/1.85 'Jost',sans-serif}
+.tlp-root .tlp-kr{font:400 .9rem/1.9 'Noto Serif KR',serif}
+.tlp-root .is-dark .tlp-en{color:rgba(247,245,242,.95)}
+.tlp-root .tlp-h{font:500 1.9rem/1.4 'Cormorant Garamond',serif}
+.tlp-root .tlp-hk{font:400 1.2rem/1.6 'Noto Serif KR',serif}
+.tlp-root .tlp-thesis{font:500 2.14rem/1.45 'Cormorant Garamond',serif}
+.tlp-root .tlp-thesis-k{font:400 1.66rem/1.6 'Noto Serif KR',serif}
+.tlp-root .tlp-lead .tlp-kr{font-size:.92rem}
+
+/* 목차 */
+.tlp-root .tlp-toc b{font:500 1.05rem/1.6 'Cormorant Garamond',serif;color:var(--gold-t)}
+.tlp-root .tlp-toc span{font:500 .68rem/2 'Jost',sans-serif;letter-spacing:.22em}
+.tlp-root .tlp-toc i{font:400 .8rem/1.8 'Noto Serif KR',serif}
+.tlp-root .tlp-toc a:hover span{color:var(--gold-t)}
+
+/* 목록 */
+.tlp-root .tlp-list li::before{font:400 .9rem/1.93 'Cormorant Garamond',serif;color:var(--faint-t)}
+.tlp-root .tlp-list .tlp-kr{font-size:.88rem}
+
+/* 도해 주변 글자 */
+.tlp-root .tlp-axis,.tlp-root .tlp-ends,.tlp-root .tlp-read small{font:500 .64rem/2 'Jost',sans-serif;letter-spacing:.2em;color:var(--faint-t)}
+.tlp-root .tlp-axis i{display:inline-block;white-space:nowrap;font:400 .74rem/1.6 'Noto Serif KR',serif;letter-spacing:.08em}
+.tlp-root .tlp-read small i{font:400 .74rem/1.9 'Noto Serif KR',serif;letter-spacing:.08em}
+.tlp-root .tlp-read strong{font:500 1.34rem/1.4 'Cormorant Garamond',serif}
+.tlp-root .tlp-read strong i{font:400 .88rem/1.8 'Noto Serif KR',serif}
+.tlp-root .tlp-note{font:500 .62rem/2 'Jost',sans-serif;letter-spacing:.22em;color:var(--faint-t)}
+.tlp-root .tlp-note i{font:400 .7rem/1 'Noto Serif KR',serif;letter-spacing:.1em}
+
+/* 어두운 도해의 이름표 */
+.tlp-root .tlp-topo .lb{font:500 .64rem/1.45 'Jost',sans-serif;color:rgba(247,245,242,.97)}
+.tlp-root .tlp-topo .lb i{font:400 .62rem/1.5 'Noto Serif KR',serif;color:rgba(247,245,242,.72)}
+.tlp-root .tlp-topo .lb.g{color:#cdb98f}
+.tlp-root .tlp-topo .lb.n{font:500 1.1rem/1 'Cormorant Garamond',serif;color:#cdb98f}
+.tlp-root .tlp-topo .lb.q{color:rgba(247,245,242,.7)}
+.tlp-root .tlp-topo .lb.q i{color:rgba(247,245,242,.52)}
+
+/* 수행 절차 단계 */
+.tlp-root .tlp-step>b{font:400 .9rem/2.05 'Cormorant Garamond',serif;color:rgba(247,245,242,.55)}
+.tlp-root .tlp-step strong{font:500 1.16rem/1.6 'Cormorant Garamond',serif;color:rgba(247,245,242,.86)}
+.tlp-root .tlp-step strong i{font:400 .84rem/1.8 'Noto Serif KR',serif;color:rgba(247,245,242,.64)}
+.tlp-root .tlp-step[aria-pressed="true"] strong i{color:#cdb98f}
+.tlp-root .tlp-step[aria-pressed="true"]>b{color:#cdb98f}
+.tlp-root .tlp-step[aria-pressed="true"] strong{color:var(--on)}
+
+/* 산출물 */
+.tlp-root .tlp-in-b .top b{font:400 .88rem/1 'Cormorant Garamond',serif;color:var(--faint-t)}
+.tlp-root .tlp-in-b strong{font:500 1.18rem/1.5 'Cormorant Garamond',serif}
+.tlp-root .tlp-in-b em{font:400 .84rem/1.8 'Noto Serif KR',serif}
+.tlp-root .tlp-in-b .tlp-en{font-size:.88rem}
+.tlp-root .tlp-in-b .tlp-kr{font-size:.84rem}
+
+/* 수행 원칙 · 문의 */
+.tlp-root .tlp-ways strong{font:500 1.2rem/1.5 'Cormorant Garamond',serif}
+.tlp-root .tlp-ways em{font:400 .86rem/1.8 'Noto Serif KR',serif;color:#cdb98f}
+.tlp-root .tlp-enq small{font:500 .66rem/2 'Jost',sans-serif;letter-spacing:.26em;color:var(--on-faint)}
+.tlp-root .tlp-enq small i{font:400 .74rem/1 'Noto Serif KR',serif;letter-spacing:.14em}
+.tlp-root .tlp-enq a{font:400 1.5rem/1.4 'Cormorant Garamond',serif}
+.tlp-root .tlp-enq span{font:400 .84rem/2 'Jost',sans-serif}
+
+/* 업무 소개 */
+.tlp-root .tlp-st .tlp-st-en p{font:400 .94rem/1.85 'Jost',sans-serif}
+.tlp-root .tlp-st .tlp-st-kr p{font:400 .92rem/1.95 'Noto Serif KR',serif}
+
+/* 밝은 도해의 이름표 */
+.tlp-root .tlp-art .lb{font:500 .62rem/1.45 'Jost',sans-serif;color:var(--ink)}
+.tlp-root .tlp-art .lb i{font:400 .6rem/1.5 'Noto Serif KR',serif;color:var(--mute)}
+.tlp-root .tlp-art .lb.g{color:var(--gold-t)}
+.tlp-root .tlp-art .lb.q,.tlp-root .tlp-art .lb.q i{color:var(--faint-t)}
+.tlp-root .tlp-art .lb.n{font:500 1.2rem/1 'Cormorant Garamond',serif;color:var(--gold-t)}
+.tlp-root .tlp-art .lb.one i{display:inline;margin-left:.5em}
+
+/* 범례 · 선택 단추 · 안내문 · 탭 */
+.tlp-root .tlp-leg b{font:500 1.05rem/1.7 'Cormorant Garamond',serif;color:var(--gold-t)}
+.tlp-root .tlp-leg .tlp-en{font-size:.88rem}
+.tlp-root .tlp-leg .tlp-kr{font-size:.84rem}
+.tlp-root .tlp-tog-b b{font:400 .9rem/1.9 'Cormorant Garamond',serif;color:var(--gold-t)}
+.tlp-root .tlp-tog-b span{font:400 .9rem/1.7 'Jost',sans-serif}
+.tlp-root .tlp-tog-b span i{font:400 .84rem/1.8 'Noto Serif KR',serif}
+.tlp-root .tlp-tog-b[aria-pressed="false"] b,.tlp-root .tlp-tog-b[aria-pressed="false"] span,.tlp-root .tlp-tog-b[aria-pressed="false"] span i{color:var(--faint-t)}
+.tlp-root .tlp-hint{font:400 .8rem/1.7 'Jost',sans-serif}
+.tlp-root .tlp-hint i{font:400 .8rem/1.8 'Noto Serif KR',serif}
+.tlp-root .tlp-seg-b{font:500 .64rem/1.9 'Jost',sans-serif;letter-spacing:.14em;color:var(--faint-t)}
+.tlp-root .tlp-seg-b i{font:400 .84rem/1.7 'Noto Serif KR',serif;white-space:nowrap}
+.tlp-root .tlp-seg-b[aria-selected="true"]{color:var(--ink)}
+
+@media (max-width:900px){
+  .tlp-root .tlp-thesis{font-size:1.82rem}
+  .tlp-root .tlp-thesis-k{font-size:1.38rem}
+  .tlp-root .tlp-h{font-size:1.66rem}
+  .tlp-root .tlp-hk{font-size:1.1rem}
+  .tlp-root .tlp-enq a{font-size:1.3rem}
+  .tlp-root .tlp-seg{grid-template-columns:repeat(3,auto)}
+  .tlp-root .tlp-seg-b{font-size:.62rem;letter-spacing:.06em}
+  .tlp-root .tlp-ends{letter-spacing:.12em}
+}
+@media (max-width:480px){
+  .tlp-root .tlp-hero .tlp-label{align-items:flex-start;gap:1rem;white-space:normal;line-height:1.9;letter-spacing:.14em}
+  .tlp-root .tlp-hero .tlp-label::before{margin-top:.9em}
+}
+@media (max-width:380px){
+  .tlp-root .tlp-topo .lb{font-size:.58rem}
+  .tlp-root .tlp-topo .lb i{font-size:.56rem}
+  .tlp-root .tlp-art .lb{font-size:.56rem}
+  .tlp-root .tlp-art .lb i{font-size:.54rem}
+  .tlp-root .tlp-ends{letter-spacing:.1em}
+  .tlp-root .tlp-seg-b{font-size:.56rem;letter-spacing:.03em;padding-right:.35rem}
+  .tlp-root .tlp-seg-b i{font-size:.78rem}
+}
+
+/* 페이지 아래 '영역' 목록(사이트 기존 구성): 이 여섯 페이지에서만 같은 기준으로 진하게 */
+.tl-practice-nav .tl-practice-nav-label{color:rgba(247,245,242,.62);font-weight:500}
+.tl-practice-nav .tl-practice-nav-item .tl-pn-num{color:rgba(247,245,242,.52);font-weight:400}
+.tl-practice-nav .tl-practice-nav-item.current .tl-pn-num{color:rgba(205,185,143,.9)}
+.tl-practice-nav .tl-practice-nav-item h4{font-weight:500}
+.tl-practice-nav .tl-practice-nav-item.current h4{color:#cdb98f}
+.tl-practice-nav .tl-practice-nav-item .kr-sub{color:rgba(247,245,242,.72);font-weight:400}
+.tl-practice-nav .tl-practice-nav-item p{color:rgba(247,245,242,.78);font-weight:400}

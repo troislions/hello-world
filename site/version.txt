@@ -1,2 +1,2 @@
-practice 2026-12-30a
-css 33938 bytes, js 78003 bytes
+practice 2026-12-30b (legibility)
+css 41697 bytes, js 78009 bytes
