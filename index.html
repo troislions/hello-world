@@ -155,7 +155,7 @@ html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
     <li><time>2026. 12. 22.</time><span>개정 법률 공포</span></li>
     <li><time>2027. 6. 30.</time><span>종전 규정 적용 종료</span></li>
     <li class="key"><time>2027. 7. 1.</time><span>개정 규정 시행</span></li>
-    <li><time>2028 ~ 2030</time><span>제3자 승계 과세특례</span></li>
+    <li><time>2028 ~ 2030</time><span>제3자 사업승계 과세특례</span></li>
   </ol>
   <p class="src">상속세 및 증여세법(법률 제22150호)과 2026년 12월 2일 국회에서 의결된 조세특례제한법 개정 내용 기준.</p>
 </section>
@@ -1330,8 +1330,8 @@ function diagnose(a, today) {
       else if (a.age === 'u50') lines.push('연령 요건(60세 이상)은 특례 적용기간 안에 충족하기 어렵습니다.');
       if (offList) lines.push('가업상속공제 대상 업종이어야 한다는 요건도 함께 적용됩니다.');
     }
-    card('check', '승계', '제3자 승계 과세특례(2028~2030년)',
-      '20년 이상 경영한 60세 이상 최대주주가 2028년 1월 1일부터 2030년 12월 31일 사이에 가업을 양도하면 양도소득세의 20%가 감면됩니다(한도: 가업영위기간 1년당 5천만 원). 인수자는 같은 업종을 10년 이상 경영한 내국인 또는 5년 이상 재직한 임직원이어야 합니다.' +
+    card('check', '승계', '제3자 사업승계 과세특례(2028~2030년)',
+      '20년 이상 경영한 60세 이상 최대주주가 2028년 1월 1일부터 2030년 12월 31일 사이에 가업을 양도하면 양도소득세의 20%가 감면됩니다(한도: 매도자의 경영연수 1년당 5천만 원). 매수자는 같은 업종을 10년 이상 경영한 내국인 또는 5년 이상 재직한 임직원이어야 합니다.' +
       (lines.length ? ' ' + lines.join(' ') : ''));
   }
   if (a.plan === 'family' && !large && !offList) {
@@ -1376,7 +1376,7 @@ function diagnose(a, today) {
   if (corp && gift === 'normal') asks.push('과거 증여 지분이 상속세 산정에 미치는 영향');
   if (timing) asks.push('2027년 6월 30일까지 증여세 과세특례를 적용해 증여하는 안과 증여하지 않는 안의 세액 비교');
   if (!large && N !== null && N >= 20) asks.push('공제 한도 초과분의 세액과 사후관리 위반 시 추징 범위');
-  if (a.plan === 'third' || a.plan === 'nosucc') asks.push('제3자 승계 과세특례의 요건 충족 여부(양도 지분, 인수자 자격)');
+  if (a.plan === 'third' || a.plan === 'nosucc') asks.push('제3자 사업승계 과세특례의 요건 충족 여부(양도 지분, 매수자 요건)');
   if (fundOpen) asks.push('예상 세액, 납부 기한, 연부연납 조건');
 
   /* 준비 서류 */
