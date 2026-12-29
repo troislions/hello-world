@@ -41,8 +41,62 @@ body :is(.mast-date b,.now,.line time,.qn,.num input,.all summary span,.fig b,.m
 .sec>h2{font-size:clamp(24px,6.6vw,30px);line-height:1.5;font-weight:300;letter-spacing:.01em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* 사이트 이동: 본 사이트(www.troislions.com)와 같은 MENU */
+.tlx-menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10000;display:none;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:92px;padding:0 18px;margin:0;border:1px solid rgba(255,255,255,.28);border-radius:0;background:rgba(0,0,0,.88);color:#fff !important;font-family:'Jost',sans-serif !important;font-size:10.5px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:.32em !important;text-indent:.32em;text-transform:uppercase !important;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .3s,border-color .3s}
+.tlx-menu-btn.is-on{display:inline-flex}
+.tlx-menu-btn:hover,.tlx-menu-btn:focus-visible{background:#000;border-color:rgba(255,255,255,.7);outline:none}
+.tlx-menu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400000;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 78px) 28px calc(env(safe-area-inset-bottom,0px) + 34px);background:#000 !important;color:#f7f5f2;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s ease}
+.tlx-menu[hidden]{display:none !important}
+.tlx-menu.is-open{opacity:1}
+.tlx-menu .tlx-menu-btn{display:inline-flex;position:absolute;background:transparent}
+.tlx-menu-nav{display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto}
+.tlx-m-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(247,245,242,.1);background:transparent !important;text-decoration:none !important;color:#f7f5f2 !important}
+.tlx-m-item span{font-family:'Cormorant Garamond',serif !important;font-size:25px !important;font-weight:300 !important;line-height:1.2 !important;letter-spacing:.02em !important;text-transform:none !important;transition:color .3s}
+.tlx-m-item i{font-family:'Noto Serif KR',serif !important;font-style:normal !important;font-size:12px !important;font-weight:300 !important;letter-spacing:.04em !important;text-transform:none !important;color:rgba(247,245,242,.42);white-space:nowrap}
+.tlx-m-item:hover span,.tlx-m-item.is-current span{color:#b8a47e}
+.tlx-m-sub{display:flex;flex-direction:column;padding:7px 0 10px;border-bottom:1px solid rgba(247,245,242,.1)}
+.tlx-m-sub a{display:flex;align-items:baseline;gap:14px;padding:7px 0;background:transparent !important;text-decoration:none !important;color:rgba(247,245,242,.64) !important;font-family:'Jost',sans-serif !important;font-size:13.5px !important;font-weight:300 !important;line-height:1.4 !important;letter-spacing:.06em !important;text-transform:none !important;transition:color .3s}
+.tlx-m-sub a b{flex:none;width:22px;font-family:'Cormorant Garamond',serif !important;font-size:13px !important;font-weight:300 !important;color:rgba(247,245,242,.3)}
+.tlx-m-sub a i{margin-left:auto;padding-left:12px;font-family:'Noto Serif KR',serif !important;font-style:normal !important;font-size:11.5px !important;font-weight:300 !important;color:rgba(247,245,242,.36);white-space:nowrap}
+.tlx-m-sub a:hover,.tlx-m-sub a.is-current{color:#b8a47e !important}
+.tlx-menu-motto{margin:auto auto 0 !important;padding:34px 0 0 !important;font-family:'Cormorant Garamond',serif !important;font-size:13px !important;font-style:italic;font-weight:300 !important;letter-spacing:.2em !important;text-transform:none !important;text-align:center;color:rgba(184,164,126,.5) !important}
+html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
+@media (max-width:688px){.tlx-menu-btn{right:24px}}
+@media print{.tlx-menu-btn,.tlx-menu{display:none !important}}
+.mast-top span{max-width:calc(100% - 116px)}
+.mast-top i{font-style:normal}
+@media (max-width:560px){.mast-top i{display:none}}
+.mast-home{display:block;width:min(68vw,264px);margin:30px auto 0}
+.mast-home .wordmark{width:100%;margin:0}
+.foot-home{display:block;width:min(56vw,200px)}
+.foot-home .foot-mark{width:100%}
+</style>
 </head>
 <body>
+<button type="button" class="tlx-menu-btn is-on" id="tlxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlxMenu">Menu</button>
+<div class="tlx-menu" id="tlxMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button type="button" class="tlx-menu-btn" id="tlxClose">Close</button>
+  <nav class="tlx-menu-nav">
+    <a class="tlx-m-item" href="https://www.troislions.com/"><span>Home</span></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-about"><span>About</span><i>소개</i></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-practice"><span>Practice</span><i>영역</i></a>
+    <div class="tlx-m-sub">
+      <a href="https://www.troislions.com/strategic-advisory"><b>01</b>Strategic Advisory<i>전략 자문</i></a>
+      <a href="https://www.troislions.com/investment-attraction"><b>02</b>Investment Attraction<i>투자 유치</i></a>
+      <a href="https://www.troislions.com/political-economy"><b>03</b>Political Economy<i>정치경제 분석</i></a>
+      <a href="https://www.troislions.com/dispute-negotiation"><b>04</b>Dispute &amp; Negotiation<i>분쟁·협상</i></a>
+      <a href="https://www.troislions.com/esg-governance"><b>05</b>ESG &amp; Governance<i>ESG·거버넌스</i></a>
+      <a href="https://www.troislions.com/cross-border-transactions"><b>06</b>Cross-Border Transactions<i>국경 간 거래</i></a>
+    </div>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-approach"><span>Approach</span><i>접근</i></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-theatres"><span>Theatres</span><i>활동 지역</i></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/reports"><span>Reports</span></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/press-release"><span>Press Release</span></a>
+    <a class="tlx-m-item is-current" href="/" aria-current="page"><span>Diagnostic</span><i>가업승계 진단</i></a>
+  </nav>
+  <p class="tlx-menu-motto">ex silentio potentia</p>
+</div>
 
 <style>
 .mast{background:var(--black);color:var(--onblack);padding:20px 0 84px;text-align:center}
@@ -58,9 +112,9 @@ body :is(.mast-date b,.now,.line time,.qn,.num input,.all summary span,.fig b,.m
 </style>
 <header class="mast">
   <div class="wrap">
-    <div class="mast-top"><span>Succession Diagnostic · 가업승계 진단</span></div>
+    <div class="mast-top"><span>Succession Diagnostic<i> · 가업승계 진단</i></span></div>
     <img class="crest" src="crest.webp" width="1005" height="1126" alt="트로아리옹 문장, ex silentio potentia">
-    <img class="wordmark" src="wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie">
+    <a class="mast-home" href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img class="wordmark" src="wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie"></a>
     <h1>가업승계 진단</h1>
     <p class="mast-lead">가업상속공제의 기준이 바뀝니다. 8개 항목으로 귀사의 위치를 확인하십시오.</p>
     <div class="mast-date"><b>2027. 7. 1.</b><span id="dday">새 기준 시행</span></div>
@@ -401,9 +455,10 @@ form{display:flex;flex-direction:column}
 </section>
 <footer class="foot">
   <div class="wrap">
-    <img class="foot-mark" src="wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie" loading="lazy">
+    <a class="foot-home" href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img class="foot-mark" src="wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie" loading="lazy"></a>
     <dl>
       <dt>Seoul</dt><dd>서울특별시, Republic of Korea</dd>
+      <dt>Website</dt><dd><a href="https://www.troislions.com/">www.troislions.com</a></dd>
       <dt>Enquiries</dt><dd><a href="mailto:consult@troislions.com">consult@troislions.com</a></dd>
       <dt>Languages</dt><dd>한국어 · English · Français</dd>
     </dl>
@@ -1638,6 +1693,42 @@ function diagnose(a, today) {
     byId('result').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   });
   render();
+})();
+</script>
+<script id="nav">
+/* MENU: 열고 닫기. 지금 보고 있는 Diagnostic을 누르면 닫고 맨 위로 올라간다. */
+(function() {
+  var btn = document.getElementById('tlxBtn'), menu = document.getElementById('tlxMenu'), closeBtn = document.getElementById('tlxClose');
+  if (!btn || !menu || !closeBtn) return;
+  var timer = null;
+  function openMenu() {
+    clearTimeout(timer);
+    menu.hidden = false;
+    void menu.offsetWidth;
+    menu.classList.add('is-open');
+    document.documentElement.classList.add('tlx-lock');
+    btn.setAttribute('aria-expanded', 'true');
+    closeBtn.focus();
+  }
+  function closeMenu() {
+    menu.classList.remove('is-open');
+    document.documentElement.classList.remove('tlx-lock');
+    btn.setAttribute('aria-expanded', 'false');
+    timer = setTimeout(function() { menu.hidden = true; }, 360);
+  }
+  btn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', function() { closeMenu(); btn.focus(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+  });
+  menu.addEventListener('click', function(e) {
+    var a = e.target.closest ? e.target.closest('a.is-current') : null;
+    if (!a) return;
+    e.preventDefault();
+    closeMenu();
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  });
 })();
 </script>
 </body>
