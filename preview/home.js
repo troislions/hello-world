@@ -24,15 +24,16 @@
   };
   var HOME = 'Republic of Korea';
   /* the three principles in Korean (draft wording, to be confirmed) */
-  /* removed from the first principle on 2026-12-30; the page's own block still carries the two sentences, so they are dropped when it is read */
+  /* removed from the first principle on 2026-12-30; dropped when the page is read, in case the page's own block still carries the two sentences */
   var PILLAR_DROP = ' There are no junior analysts. There are no associates.';
   var PILLAR_KR = [
     ['책임자 직접 수행', '모든 업무는 계약상 권한을 가진 책임자가 직접 수행합니다.'],
     ['현장 정보', '4개 대륙 7개 활동 지역에 걸쳐 분쟁 지역, 정부·국가기관과의 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
     ['결과 중심', '업무의 성과는 실제로 달라진 결과로 측정합니다.']
   ];
-  /* About copy confirmed on 2026-12-30. It stands in for the page's own About text only while the page still carries the
-     text it replaces (`was`, compared after whitespace is collapsed). Once the page's code block is edited, the page's text shows. */
+  /* About copy confirmed on 2026-12-30. It stands in for the page's own About text while the page still carries the
+     text it replaces (`was`, compared after whitespace is collapsed). Once the page's code block is edited, the page's text shows;
+     a heading that reads the same as the confirmed one keeps the confirmed line breaks. */
   var ABOUT_NEW = {
     was: {
       h: 'We do not explain what we do. Those who require us already know.',
@@ -180,7 +181,14 @@
     d.about = { label: splitLabel(a.querySelector('.tl-label'), 'About', '소개'), en: lines(h, hk), kr: hk ? lines(hk) : [],
       pen: all('.tl-about-text p', a).filter(function (x) { return !/\bkr-text\b/.test(x.className); }).map(txt).filter(Boolean),
       pkr: all('.tl-about-text p.kr-text', a).map(txt).filter(Boolean) };
-    if (d.about.en.join(' ') === ABOUT_NEW.was.h) { d.about.en = ABOUT_NEW.en.map(esc); d.about.kr = ABOUT_NEW.kr.map(esc); }
+    /* the heading: the page's block holds either the text that was replaced or, once the block itself has been edited, the confirmed text.
+       Either way the confirmed lines are used, because their non-breaking spaces keep each phrase on one line (reading the page collapses them). */
+    var flat = function (a) { return a.join(' ').replace(/\s+/g, ' ').trim(); };
+    if (flat(d.about.en) === ABOUT_NEW.was.h) { d.about.en = ABOUT_NEW.en.map(esc); d.about.kr = ABOUT_NEW.kr.map(esc); }
+    else {
+      if (flat(d.about.en) === flat(ABOUT_NEW.en)) d.about.en = ABOUT_NEW.en.map(esc);
+      if (flat(d.about.kr) === flat(ABOUT_NEW.kr)) d.about.kr = ABOUT_NEW.kr.map(esc);
+    }
     if (d.about.pen.join(' ') === ABOUT_NEW.was.p) { d.about.pen = ABOUT_NEW.pen.slice(); d.about.pkr = ABOUT_NEW.pkr.slice(); }
     d.practice ={ label: splitLabel(p.querySelector('.tl-label'), 'Practice', '영역'), items: all('a.tl-practice-item', p).map(function (x) {
       return { href: x.getAttribute('href') || '#', n: txt(x.querySelector('.tl-practice-num')), en: txt(x.querySelector('h3')), kr: txt(x.querySelector('.kr-title')), p: txt(x.querySelector('p')) };

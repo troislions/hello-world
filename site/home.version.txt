@@ -1,1 +1,1 @@
-home 2026-12-30e (About: Korean heading replaced; lead columns at 1001-1099px)
+home 2026-12-31a (About: the confirmed heading keeps its line breaks when the page block itself holds the confirmed text)
