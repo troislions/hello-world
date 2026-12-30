@@ -532,6 +532,9 @@
 
 /* ── phones: the page's own block reaches both edges of the screen, as it does on wide screens ──
    On narrow screens Squarespace sets the block inside side gutters, which left a white strip on either side.
-   Applied only once the new sections are in place (html.tlp-on), so the original page is left as it was. */
-@media (max-width:767px){html.tlp-on .fluid-engine>.fe-block{grid-column:1/-1!important}}
-html.tlp-on #footer-sections .sqs-row{margin-left:0!important;margin-right:0!important}   /* the footer row was wider than the page on each side */
+   Applied only once the new sections are in place (html.tlp-on), so the original page is left as it was.
+   Wide screens are not touched: both rules sit inside the phone-width query. */
+@media (max-width:767px){
+html.tlp-on .fluid-engine>.fe-block{grid-column:1/-1!important}
+html.tlp-on #footer-sections .sqs-row{margin-left:0!important;margin-right:0!important}   /* the footer row stood 17px outside the text margin on each side */
+}
