@@ -1,2 +1,1 @@
-home 2026-12-30c (public, About copy)
-css 19094 bytes, js 36041 bytes
+home 2026-12-30d (public: Engagement band, nav item)

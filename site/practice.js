@@ -912,3 +912,28 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* MENU: the site's own menu script (in the page footer) does not list Engagement yet. Until it does, the item is added here,
+   once, to the overlay menu. When the menu script lists it itself, nothing is added. */
+(function () {
+  var D = document, PRE = /[?&]preview=1(&|$)/.test(location.search);
+  var URL = 'https://diagnostic.troislions.com/' + (PRE ? 'preview/' : '') + 'engagement/';
+  function menuItem() {
+    var nav = D.querySelector('#tlxMenu .tlx-menu-nav');
+    if (!nav) return false;
+    if (nav.querySelector('a[href*="/engagement"]')) return true;
+    var a = D.createElement('a'), s = D.createElement('span'), k = D.createElement('i');
+    a.className = 'tlx-m-item'; a.setAttribute('href', URL);
+    s.textContent = 'Engagement'; k.textContent = '수임 형태';
+    a.appendChild(s); a.appendChild(k);
+    var sub = nav.querySelector('.tlx-m-sub');
+    nav.insertBefore(a, (sub ? sub.nextSibling : nav.querySelector('a[href$="#tl-approach"]')) || null);
+    return true;
+  }
+  try {
+    if (menuItem()) return;
+    var go = function () { [0, 300, 1200, 3000].forEach(function (t) { setTimeout(menuItem, t); }); };
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+    window.addEventListener('load', menuItem);
+  } catch (e) {}
+})();

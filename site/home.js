@@ -49,6 +49,18 @@
       '이러한 업무는 분쟁 지역, 신흥국, 다자 무대에서 직접 축적한 경험에 바탕을 두고 있습니다. 우리는 한낱 보고서를 생산하지 않습니다. 성과를 창출합니다.'
     ]
   };
+  /* forms of engagement (structure agreed on 2026-12-30). The page's own code blocks hold no such block, so the text lives here. */
+  var PRE = /[?&]preview=1(&|$)/.test(location.search);
+  var ENGAGE = {
+    url: 'https://diagnostic.troislions.com/engagement/', preview: 'https://diagnostic.troislions.com/preview/engagement/',
+    en: ['The standard is\u00a0singular.', 'The forms of engagement are\u00a0three.'],
+    kr: ['기준은\u00a0하나이며,', '수임 형태는\u00a0셋입니다.'],
+    forms: [
+      ['I', 'Mandate', '건별 수임', 'Enterprises and institutions', '기업·기관', 'A defined matter is entrusted to the firm and carried to its conclusion, with all six practices at its disposal.', '특정 사안을 수임하여 6개 업무 영역 전체를 투입해 종결 시까지 수행합니다.', 'mandate'],
+      ['II', 'Retainer', '정기 자문', 'Small and medium-sized enterprises', '중소기업·소상공인', 'Standing counsel upon a monthly subscription, with a partner\u2019s hours reserved in advance.', '월 구독 방식의 정기 자문이며, 파트너의 자문 시간을 매월 사전에 확보합니다.', 'retainer'],
+      ['III', 'Private Counsel', '개인 자문', 'Individuals', '개인', 'Counsel for the individual principal upon a monthly subscription, extending, where required, to agency.', '개인 고객을 위한 월 구독 자문이며, 필요한 경우 에이전시 계약으로 확대합니다.', 'private']
+    ]
+  };
   /* land mask: Natural Earth (public domain), sampled on a 2.5-degree grid */
   var LAND = { step: 2.5, lon0: -20, lat1: 60, cols: 68, rows: '001e3fffffffffff8,0214fffffffffffe0,0d1fffffffffffff0,03ffffffffffffff0,01ffffffffffffff0,01fff5f7fffffffe0,01ebe0effffffffcc,0f86e6f7fffffff00,0f009ff3fffffe208,00f007ffffffff130,07f003ffffffff040,0ffeebffffffff800,0fffffefffffff800,3ffffdf1ffffff000,3ffffdfe1ffffe800,7ffffeff0fe7e8000,3ffffefe07c3c0000,7fffff780701e0800,7fffffe00301f0000,3fffff90030160400,1ffffff0000000200,0fbffff0000082000,000fffe0000186000,000fffc000008e000,000fff800000ce840,000fff0000004087c,0007ff0000000001e,0007ff00000000008,0007ff00000000000,0007ff100000000e4,0007ff300000007e4,0007fc300000007fe,0007fc60000003fff,0003fc60000007fff,0003f800000003fff,0001f800000003fff,0001f000000003fff,0001c00000000383f,0000000000000000f'.split(',') };
   var U = 8 / LAND.step;                         /* map units per degree: one dot every 8 units */
@@ -217,6 +229,16 @@
       s += '<button type="button" class="tlh-px-row' + (i ? '' : ' is-on') + '" role="tab" id="tlh-px-t' + i + '" aria-controls="tlh-px-panel" aria-selected="' + (i ? 'false' : 'true') + '" tabindex="' + (i ? -1 : 0) + '" data-i="' + i + '"><b>' + esc(it.n || ('0' + (i + 1))) + '</b><span>' + esc(it.en) + '</span><i>' + esc(it.kr) + '</i></button>';
     });
     return s + '</div><div class="tlh-px-stage" id="tlh-px-panel" role="tabpanel" aria-labelledby="tlh-px-t0">' + stage(p.items[0]) + '</div></div></div></section>';
+  }
+  function secEngage() {
+    var e = ENGAGE, href = PRE ? e.preview : e.url;
+    var s = '<section class="tlh-sec is-dark tlh-engage" id="tl-engagement"><div class="tlh-in"><div class="tlh-eg-rule"></div>' + label('Engagement', '수임 형태');
+    s += '<div class="tlh-rv"><h2 class="tlh-h">' + stack(e.en.map(esc)) + '</h2><p class="tlh-hk">' + stack(e.kr.map(esc)) + '</p></div>';
+    s += '<div class="tlh-eg-grid tlh-rv">' + e.forms.map(function (f) {
+      return '<a class="tlh-eg" href="' + href + '#' + f[7] + '"><span class="tlh-eg-n">' + f[0] + '</span><h3>' + f[1] + '<i>' + f[2] + '</i></h3><p class="tlh-eg-for">' + f[3] + '<i>' + f[4] + '</i></p><p class="tlh-en">' + esc(f[5]) + '</p><p class="tlh-kr">' + esc(f[6]) + '</p></a>';
+    }).join('') + '</div>';
+    s += '<a class="tlh-more tlh-eg-more tlh-rv" href="' + href + '">Forms of engagement<span><i>수임 형태 및 자문료</i><svg viewBox="0 0 30 9" aria-hidden="true"><path d="M0 4.5H29M24.5 .5L29 4.5L24.5 8.5"/></svg></span></a>';
+    return s + '</div></section>';
   }
   function secApproach(d) {
     var a = d.approach, s = '<section class="tlh-sec tlh-approach" id="tl-approach"><div class="tlh-in">' + label(a.label[0], a.label[1]);
@@ -400,6 +422,41 @@
     onView(fig, function () { visible = true; if (cur < 0 && !touched && !CALM) setTimeout(function () { if (!touched && visible) { select(0); tick(); } }, 1800); else tick(); }, function () { visible = false; clearInterval(timer); }, 0.35);
   }
 
+  /* ── navigation to the band and to the Engagement page ──
+     The site's own menu script (in the page footer) does not list Engagement yet. Until it does, the item is added here:
+     once to the row of links under the hero (to the band on this page) and once to the overlay menu (to the Engagement page).
+     When the menu script lists it itself, nothing is added. */
+  function navRow() {
+    var list = null;
+    all('ul').forEach(function (u) { if (!list && u.querySelector('a[href$="/press-release"]') && u.querySelector('a[href$="/reports"]')) list = u; });
+    if (!list || list.querySelector('a[href$="#tl-engagement"]') || list.querySelector('a[href*="/engagement"]')) return;
+    var p = list.querySelector('a[href$="#tl-practice"]'), li = p && p.parentNode;
+    if (!li || li.tagName !== 'LI' || li.parentNode !== list) return;
+    var item = li.cloneNode(true), a = item.querySelector('a');
+    if (!a) return;
+    a.setAttribute('href', '#tl-engagement'); a.textContent = 'Engagement'; item.removeAttribute('id');
+    list.insertBefore(item, li.nextSibling);
+    undoList.push(function () { if (item.parentNode) item.parentNode.removeChild(item); });
+  }
+  function menuItem() {
+    var nav = D.querySelector('#tlxMenu .tlx-menu-nav');
+    if (!nav) return false;
+    if (nav.querySelector('a[href*="/engagement"]')) return true;
+    var a = D.createElement('a'), s = D.createElement('span'), k = D.createElement('i');
+    a.className = 'tlx-m-item'; a.setAttribute('href', PRE ? ENGAGE.preview : ENGAGE.url);
+    s.textContent = 'Engagement'; k.textContent = '수임 형태';
+    a.appendChild(s); a.appendChild(k);
+    var sub = nav.querySelector('.tlx-m-sub');
+    nav.insertBefore(a, (sub ? sub.nextSibling : nav.querySelector('a[href$="#tl-approach"]')) || null);
+    return true;
+  }
+  function menuWhenReady() {
+    if (menuItem()) return;
+    var go = function () { [0, 300, 1200, 3000].forEach(function (t) { setTimeout(menuItem, t); }); };
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+    window.addEventListener('load', menuItem);
+  }
+
   /* ── put it on the page ── */
   var undoList = [];
   function undo() {
@@ -413,7 +470,7 @@
     var first = d.el[0], host = first.parentNode;
     var root = D.createElement('div');
     root.className = 'tlh-root';
-    root.innerHTML = secAbout(d) + secPractice(d) + secApproach(d) + secTheatres(d);
+    root.innerHTML = secAbout(d) + secPractice(d) + secEngage() + secApproach(d) + secTheatres(d);
     /* the old blocks give their ids to the new sections and are hidden; the three later page sections are hidden whole */
     d.el.forEach(function (el, i) {
       el.removeAttribute('id'); el.setAttribute('data-tlh-id', IDS[i]);
@@ -428,10 +485,11 @@
     undoList.push(function () { if (root.parentNode) root.parentNode.removeChild(root); });
     H.classList.add('tlh-on');
     window.__tlhBuilt = true;
+    try { navRow(); } catch (e) {}
     reveal(root); facts(root); turn(root); practice(root, d.practice.items); principles(root); map(root, d.theatres.regions);
     /* arriving with an address that points into the page (from the menu on another page) */
     var hash = (location.hash || '').slice(1);
-    if (IDS.indexOf(hash) >= 0) setTimeout(function () { var t = D.getElementById(hash); if (t) t.scrollIntoView(); }, 60);
+    if (IDS.indexOf(hash) >= 0 || hash === 'tl-engagement') setTimeout(function () { var t = D.getElementById(hash); if (t) t.scrollIntoView(); }, 60);
   }
   function show() { H.className = H.className.replace(/(^|\s)tlh-wait(?=\s|$)/g, ''); }
   function run() {
@@ -449,4 +507,5 @@
     })();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
+  try { menuWhenReady(); } catch (e) {}
 })();
