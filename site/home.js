@@ -26,9 +26,29 @@
   /* the three principles in Korean (draft wording, to be confirmed) */
   var PILLAR_KR = [
     ['책임자 직접 수행', '모든 업무는 계약상 권한을 가진 책임자가 직접 수행합니다. 주니어 애널리스트와 어소시에이트를 두지 않습니다.'],
-    ['현장 정보', '4개 대륙 7개 활동 지역에 걸쳐 분쟁 지역, 주권 기관과의 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
+    ['현장 정보', '4개 대륙 7개 활동 지역에 걸쳐 분쟁 지역, 정부·국가기관과의 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
     ['결과 중심', '업무의 성과는 실제로 달라진 결과로 측정합니다.']
   ];
+  /* About copy confirmed on 2026-12-30. It stands in for the page's own About text only while the page still carries the
+     text it replaces (`was`, compared after whitespace is collapsed). Once the page's code block is edited, the page's text shows. */
+  var ABOUT_NEW = {
+    was: {
+      h: 'We do not explain what we do. Those who require us already know.',
+      p: 'Trois Lions is a strategic consultancy headquartered in Seoul, operating across political economy, cross-border transactions, investment structuring, and complex dispute resolution. The firm serves principals, sovereign entities, and enterprises at inflection points where the cost of poor counsel is irreversible. Our practice is built on direct experience across conflict-affected theatres, emerging economies, and multilateral environments. We do not produce reports. We produce outcomes.'
+    },
+    /* \u00a0 keeps a phrase on one line, so a narrow column breaks only between phrases:
+       "There are / irreversible decisions." · "It is for these / that we are retained." · "트로아리옹은 그러한 결정의 / 자문사로 선임됩니다." */
+    en: ['There are irreversible\u00a0decisions.', 'It is for these that\u00a0we\u00a0are\u00a0retained.'],
+    kr: ['불가역적 결정이\u00a0있습니다.', '트로아리옹은\u00a0그러한\u00a0결정의 자문사로\u00a0선임됩니다.'],
+    pen: [
+      'Trois Lions is a strategic consultancy headquartered in Seoul. Our practice spans political economy, cross-border transactions, investment structuring, and the resolution of complex disputes. We advise principals, sovereign entities, and enterprises at inflection points where the cost of poor counsel is irrecoverable.',
+      'That practice is founded upon first-hand experience of conflict-affected theatres, emerging economies, and multilateral environments. We do not produce mere reports. We create outcomes.'
+    ],
+    pkr: [
+      '트로아리옹은 서울에 본사를 둔 전략 자문사입니다. 업무 영역은 정치경제, 국경 간 거래, 투자 구조 설계, 복합 분쟁 해결에 걸쳐 있습니다. 부실한 자문이 초래하는 손실을 회복할 수 없는 전환점에서 의사결정권자, 정부·국가기관, 기업에 자문을 제공합니다.',
+      '이러한 업무는 분쟁 지역, 신흥국, 다자 무대에서 직접 축적한 경험에 바탕을 두고 있습니다. 우리는 한낱 보고서를 생산하지 않습니다. 성과를 창출합니다.'
+    ]
+  };
   /* land mask: Natural Earth (public domain), sampled on a 2.5-degree grid */
   var LAND = { step: 2.5, lon0: -20, lat1: 60, cols: 68, rows: '001e3fffffffffff8,0214fffffffffffe0,0d1fffffffffffff0,03ffffffffffffff0,01ffffffffffffff0,01fff5f7fffffffe0,01ebe0effffffffcc,0f86e6f7fffffff00,0f009ff3fffffe208,00f007ffffffff130,07f003ffffffff040,0ffeebffffffff800,0fffffefffffff800,3ffffdf1ffffff000,3ffffdfe1ffffe800,7ffffeff0fe7e8000,3ffffefe07c3c0000,7fffff780701e0800,7fffffe00301f0000,3fffff90030160400,1ffffff0000000200,0fbffff0000082000,000fffe0000186000,000fffc000008e000,000fff800000ce840,000fff0000004087c,0007ff0000000001e,0007ff00000000008,0007ff00000000000,0007ff100000000e4,0007ff300000007e4,0007fc300000007fe,0007fc60000003fff,0003fc60000007fff,0003f800000003fff,0001f800000003fff,0001f000000003fff,0001c00000000383f,0000000000000000f'.split(',') };
   var U = 8 / LAND.step;                         /* map units per degree: one dot every 8 units */
@@ -64,6 +84,7 @@
       es.forEach(function (e) { if (e.isIntersecting) enter(); else if (leave) leave(); });
     }, { threshold: th == null ? 0.3 : th }).observe(el);
   }
+  function stack(ls) { return ls.map(function (l) { return '<span class="tlh-l">' + l + '</span>'; }).join(' '); }   /* one block per line of a statement */
   function label(en, kr) { return '<p class="tlh-label tlh-rv">' + esc(en) + (kr ? ' <s>·</s> <i>' + esc(kr) + '</i>' : '') + '</p>'; }
   function splitLabel(el, en, kr) { var t = txt(el), i = t.indexOf('·'); return i < 0 ? [t || en, kr] : [t.slice(0, i).trim() || en, t.slice(i + 1).trim() || kr]; }
   var P = function (d, cls, delay) { return '<path' + (cls ? ' class="' + cls + '"' : '') + (/\bdr\b/.test(cls || '') ? ' pathLength="1"' : '') + (delay ? ' style="--d:' + delay + 's"' : '') + ' d="' + d + '"/>'; };
@@ -145,7 +166,9 @@
     d.about = { label: splitLabel(a.querySelector('.tl-label'), 'About', '소개'), en: lines(h, hk), kr: hk ? lines(hk) : [],
       pen: all('.tl-about-text p', a).filter(function (x) { return !/\bkr-text\b/.test(x.className); }).map(txt).filter(Boolean),
       pkr: all('.tl-about-text p.kr-text', a).map(txt).filter(Boolean) };
-    d.practice = { label: splitLabel(p.querySelector('.tl-label'), 'Practice', '영역'), items: all('a.tl-practice-item', p).map(function (x) {
+    if (d.about.en.join(' ') === ABOUT_NEW.was.h) { d.about.en = ABOUT_NEW.en.map(esc); d.about.kr = ABOUT_NEW.kr.map(esc); }
+    if (d.about.pen.join(' ') === ABOUT_NEW.was.p) { d.about.pen = ABOUT_NEW.pen.slice(); d.about.pkr = ABOUT_NEW.pkr.slice(); }
+    d.practice ={ label: splitLabel(p.querySelector('.tl-label'), 'Practice', '영역'), items: all('a.tl-practice-item', p).map(function (x) {
       return { href: x.getAttribute('href') || '#', n: txt(x.querySelector('.tl-practice-num')), en: txt(x.querySelector('h3')), kr: txt(x.querySelector('.kr-title')), p: txt(x.querySelector('p')) };
     }).filter(function (x) { return x.en; }) };
     var q = ap.querySelector('.tl-approach-quote'), qk = q && q.querySelector('.kr-quote');
@@ -170,12 +193,12 @@
   function secAbout(d) {
     var a = d.about, countries = 0;
     d.theatres.regions.forEach(function (r) { r.list.forEach(function (c) { if (!PLACE[c] || PLACE[c][3]) countries++; }); });
-    var who = [['Principals', '의사결정권자'], ['Sovereign entities', '주권 기관'], ['Enterprises', '기업']];
+    var who = [['Principals', '의사결정권자'], ['Sovereign entities', '정부·국가기관'], ['Enterprises', '기업']];
     var facts = [['Seoul', 'Headquarters', '본사', 'contact', 0], [d.practice.items.length, 'Practice areas', '업무 영역', 'tl-practice', 1], [countries, 'Countries', '활동 국가', 'tl-theatres', 1]];
     if (d.langs) facts.push([d.langs, 'Languages', '사용 언어', 'contact', 1]);
     var s = '<section class="tlh-sec tlh-about" id="tl-about"><div class="tlh-in">' + label(a.label[0], a.label[1]);
-    s += '<div class="tlh-lead"><div class="tlh-rv"><h2 class="tlh-h">' + a.en.join('<br>') + '</h2>' + (a.kr.length ? '<p class="tlh-hk">' + a.kr.join('<br>') + '</p>' : '') + '</div>';
-    s += '<figure class="tlh-fig tlh-turn tlh-rv" aria-label="Principals, sovereign entities and enterprises at an inflection point · 전환점에 선 의사결정권자, 주권 기관, 기업">' + figTurn(who) + '</figure></div>';
+    s += '<div class="tlh-lead"><div class="tlh-rv"><h2 class="tlh-h">' + stack(a.en) + '</h2>' + (a.kr.length ? '<p class="tlh-hk">' + stack(a.kr) + '</p>' : '') + '</div>';
+    s += '<figure class="tlh-fig tlh-turn tlh-rv" aria-label="Principals, sovereign entities and enterprises at an inflection point · 전환점에 선 의사결정권자, 정부·국가기관, 기업">' + figTurn(who) + '</figure></div>';
     s += '<div class="tlh-facts tlh-rv">' + facts.map(function (f) {
       return '<a class="tlh-fact" href="#' + (f[3] === 'contact' ? 'footer-sections' : f[3]) + '" data-go="' + f[3] + '"><b' + (f[4] ? ' data-n="' + f[0] + '"' : '') + '>' + esc(f[0]) + '</b><span>' + f[1] + '</span><i>' + f[2] + '</i></a>';
     }).join('') + '</div>';
@@ -228,7 +251,7 @@
     });
     var hk = -1; t.regions.forEach(function (r, k) { if (r.list.indexOf(HOME) >= 0) hk = k; });
     var s = '<section class="tlh-sec has-rule tlh-theatres" id="tl-theatres"><div class="tlh-in"><div class="tlh-rule"></div>' + label(t.label[0], t.label[1]);
-    s += '<div class="tlh-rv">' + (t.en.length ? '<h2 class="tlh-h">' + t.en.join('<br>') + '</h2>' : '') + (t.kr.length ? '<p class="tlh-hk">' + t.kr.join('<br>') + '</p>' : '') + '</div>';
+    s += '<div class="tlh-rv">' + (t.en.length ? '<h2 class="tlh-h">' + stack(t.en) + '</h2>' : '') + (t.kr.length ? '<p class="tlh-hk">' + stack(t.kr) + '</p>' : '') + '</div>';
     s += '<div class="tlh-geo tlh-rv"><div class="tlh-geo-map"><figure class="tlh-fig tlh-map" aria-label="Map of the theatres · 활동 지역 지도"><svg viewBox="0 0 ' + MW + ' ' + MH + '" aria-hidden="true"><path class="land" d="' + dots + '"/>' + arcs + nodes +
       '<circle class="home-r" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="8"/><circle class="home nd0" data-k="' + hk + '" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="4.4"/>' + hits +
       '<circle class="hit" data-k="' + hk + '" data-en="Seoul · ' + esc(HOME) + '" data-kr="서울 · ' + PLACE[HOME][0] + '" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="11"/></svg>' +

@@ -18,6 +18,7 @@
 .tlh-root .is-dark .tlh-label{color:var(--on-faint)}
 .tlh-root .tlh-h{margin:0;padding:0;max-width:17em;font:500 clamp(1.75rem,1.2rem + 2vw,2.5rem)/1.32 'Cormorant Garamond',serif;letter-spacing:.01em;text-transform:none;color:var(--ink)}
 .tlh-root .tlh-hk{margin:1.5rem 0 0;padding:0;font:400 clamp(1.18rem,1rem + .8vw,1.5rem)/1.7 'Noto Serif KR',serif;letter-spacing:.01em;text-transform:none;color:var(--text)}
+.tlh-root .tlh-l{display:block;text-wrap:balance}
 .tlh-root .tlh-en{margin:0;padding:0;font:400 .94rem/1.85 'Jost',sans-serif;letter-spacing:0;text-transform:none;color:var(--text)}
 .tlh-root .tlh-kr{margin:0;padding:0;font:400 .9rem/1.95 'Noto Serif KR',serif;letter-spacing:0;text-transform:none;color:var(--mute)}
 .tlh-root .tlh-rv{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
@@ -206,6 +207,10 @@
   .tlh-root .tlh-quote{padding-left:1.4rem}
   .tlh-root .tlh-lb{font-size:.6rem;letter-spacing:.16em}
   .tlh-root .tlh-lb i{font-size:.72rem}
+}
+@media (max-width:350px){
+  .tlh-root .tlh-turn{gap:.55rem .7rem}
+  .tlh-root .tlh-turn .tlh-lb.c{letter-spacing:.08em}
 }
 @media (prefers-reduced-motion:reduce){
   .tlh-root .tlh-rv{opacity:1;transform:none;transition:none}
