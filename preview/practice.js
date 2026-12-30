@@ -905,7 +905,7 @@
       var ok = false;
       if (window.TLP_OFF) return;
       try { ok = getComputedStyle(document.documentElement).getPropertyValue('--tlp-css').trim() === '1'; } catch (e) {}
-      if (ok) { try { init(); } finally { show(); } return; }
+      if (ok) { try { init(); if (document.querySelector('.tlp-root')) document.documentElement.classList.add('tlp-on'); } finally { show(); } return; }
       if (++n > 70) { show(); return; }
       setTimeout(go, 50);
     })();
