@@ -11,8 +11,8 @@
   /* ── shared: principles (from the Approach section of the home page) ── */
   var WAYS = [
     ['Principal-led', '파트너 직접 수행',
-      'Every engagement is conducted directly by a principal with contractual authority. There are no junior analysts. There are no associates.',
-      '모든 자문은 계약상 권한을 가진 파트너가 직접 수행합니다. 주니어 애널리스트와 어소시에이트는 두지 않습니다.'],
+      'Every engagement is conducted directly by a principal with contractual authority.',
+      '모든 자문은 계약상 권한을 가진 파트너가 직접 수행합니다.'],
     ['Field intelligence', '현장 중심',
       'Our counsel draws on direct presence in conflict zones, sovereign negotiations, and high-consequence environments across four continents and seven theatres.',
       '분쟁 지역, 대정부 협상 등 고위험 현장에서 직접 활동한 경험을 바탕으로 자문합니다. 활동 범위는 4개 대륙, 7개 지역입니다.'],

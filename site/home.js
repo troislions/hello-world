@@ -24,8 +24,10 @@
   };
   var HOME = 'Republic of Korea';
   /* the three principles in Korean (draft wording, to be confirmed) */
+  /* removed from the first principle on 2026-12-30; the page's own block still carries the two sentences, so they are dropped when it is read */
+  var PILLAR_DROP = ' There are no junior analysts. There are no associates.';
   var PILLAR_KR = [
-    ['책임자 직접 수행', '모든 업무는 계약상 권한을 가진 책임자가 직접 수행합니다. 주니어 애널리스트와 어소시에이트를 두지 않습니다.'],
+    ['책임자 직접 수행', '모든 업무는 계약상 권한을 가진 책임자가 직접 수행합니다.'],
     ['현장 정보', '4개 대륙 7개 활동 지역에 걸쳐 분쟁 지역, 정부·국가기관과의 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
     ['결과 중심', '업무의 성과는 실제로 달라진 결과로 측정합니다.']
   ];
@@ -185,7 +187,7 @@
     }).filter(function (x) { return x.en; }) };
     var q = ap.querySelector('.tl-approach-quote'), qk = q && q.querySelector('.kr-quote');
     d.approach = { label: splitLabel(ap.querySelector('.tl-label'), 'Approach', '접근'), en: q ? lines(q, qk) : [], kr: qk ? lines(qk) : [],
-      pillars: all('.tl-pillar', ap).map(function (x) { return { n: txt(x.querySelector('.tl-pillar-num')), t: txt(x.querySelector('h4')), p: txt(x.querySelector('p')) }; }).filter(function (x) { return x.t; }) };
+      pillars: all('.tl-pillar', ap).map(function (x) { return { n: txt(x.querySelector('.tl-pillar-num')), t: txt(x.querySelector('h4')), p: txt(x.querySelector('p')).replace(PILLAR_DROP, '') }; }).filter(function (x) { return x.t; }) };
     var th2 = th.querySelector('h2'), th2k = th2 && th2.querySelector('.kr'), regions = [];
     all('.tl-theatre-item', th).forEach(function (x) {
       var name = txt(x.querySelector('.tl-theatre-name')), list = txt(x.querySelector('.tl-theatre-detail')).split('·').map(function (s) { return s.trim(); }).filter(Boolean);
