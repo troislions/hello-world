@@ -26,7 +26,7 @@
   /* the three principles in Korean (draft wording, to be confirmed) */
   var PILLAR_KR = [
     ['책임자 직접 수행', '모든 업무는 계약상 권한을 가진 책임자가 직접 수행합니다. 주니어 애널리스트와 어소시에이트를 두지 않습니다.'],
-    ['현장 정보', '4개 대륙 7개 활동 지역의 분쟁 지역, 주권 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
+    ['현장 정보', '4개 대륙 7개 활동 지역에 걸쳐 분쟁 지역, 주권 기관과의 협상, 중대한 결과가 따르는 현장에서 직접 얻은 경험을 근거로 자문합니다.'],
     ['결과 중심', '업무의 성과는 실제로 달라진 결과로 측정합니다.']
   ];
   /* land mask: Natural Earth (public domain), sampled on a 2.5-degree grid */
@@ -235,7 +235,7 @@
       '<span class="tlh-lb seoul" style="left:' + (hx / MW * 100).toFixed(2) + '%;top:' + ((hy + 15) / MH * 100).toFixed(2) + '%">Seoul</span><span class="tlh-tip" role="status"></span></figure>' +
       '<div class="tlh-cap" aria-live="polite"></div></div>';
     s += '<div class="tlh-regions" role="group" aria-label="Regions · 권역">' + t.regions.map(function (r, k) {
-      return '<button type="button" class="tlh-rg" data-k="' + k + '" aria-pressed="false"><b>' + esc(r.name) + '</b>' + (REGION_KR[r.name] ? '<i>' + REGION_KR[r.name] + '</i>' : '') + '<em>' + r.list.map(nb).join(' · ') + '</em></button>';
+      return '<button type="button" class="tlh-rg" data-k="' + k + '" aria-pressed="false"><b>' + esc(r.name) + '</b>' + (REGION_KR[r.name] ? ' <i>' + REGION_KR[r.name] + '</i>' : '') + ' <em>' + r.list.map(nb).join(' · ') + '</em></button>';
     }).join('') + '</div></div>';
     return s + '</div></section>';
   }
