@@ -422,6 +422,41 @@
     onView(fig, function () { visible = true; if (cur < 0 && !touched && !CALM) setTimeout(function () { if (!touched && visible) { select(0); tick(); } }, 1800); else tick(); }, function () { visible = false; clearInterval(timer); }, 0.35);
   }
 
+  /* ── navigation to the band and to the Engagement page ──
+     The site's own menu script (in the page footer) does not list Engagement yet. Until it does, the item is added here:
+     once to the row of links under the hero (to the band on this page) and once to the overlay menu (to the Engagement page).
+     When the menu script lists it itself, nothing is added. */
+  function navRow() {
+    var list = null;
+    all('ul').forEach(function (u) { if (!list && u.querySelector('a[href$="/press-release"]') && u.querySelector('a[href$="/reports"]')) list = u; });
+    if (!list || list.querySelector('a[href$="#tl-engagement"]') || list.querySelector('a[href*="/engagement"]')) return;
+    var p = list.querySelector('a[href$="#tl-practice"]'), li = p && p.parentNode;
+    if (!li || li.tagName !== 'LI' || li.parentNode !== list) return;
+    var item = li.cloneNode(true), a = item.querySelector('a');
+    if (!a) return;
+    a.setAttribute('href', '#tl-engagement'); a.textContent = 'Engagement'; item.removeAttribute('id');
+    list.insertBefore(item, li.nextSibling);
+    undoList.push(function () { if (item.parentNode) item.parentNode.removeChild(item); });
+  }
+  function menuItem() {
+    var nav = D.querySelector('#tlxMenu .tlx-menu-nav');
+    if (!nav) return false;
+    if (nav.querySelector('a[href*="/engagement"]')) return true;
+    var a = D.createElement('a'), s = D.createElement('span'), k = D.createElement('i');
+    a.className = 'tlx-m-item'; a.setAttribute('href', PRE ? ENGAGE.preview : ENGAGE.url);
+    s.textContent = 'Engagement'; k.textContent = '수임 형태';
+    a.appendChild(s); a.appendChild(k);
+    var sub = nav.querySelector('.tlx-m-sub');
+    nav.insertBefore(a, (sub ? sub.nextSibling : nav.querySelector('a[href$="#tl-approach"]')) || null);
+    return true;
+  }
+  function menuWhenReady() {
+    if (menuItem()) return;
+    var go = function () { [0, 300, 1200, 3000].forEach(function (t) { setTimeout(menuItem, t); }); };
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
+    window.addEventListener('load', menuItem);
+  }
+
   /* ── put it on the page ── */
   var undoList = [];
   function undo() {
@@ -450,6 +485,7 @@
     undoList.push(function () { if (root.parentNode) root.parentNode.removeChild(root); });
     H.classList.add('tlh-on');
     window.__tlhBuilt = true;
+    try { navRow(); } catch (e) {}
     reveal(root); facts(root); turn(root); practice(root, d.practice.items); principles(root); map(root, d.theatres.regions);
     /* arriving with an address that points into the page (from the menu on another page) */
     var hash = (location.hash || '').slice(1);
@@ -471,4 +507,5 @@
     })();
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
+  try { menuWhenReady(); } catch (e) {}
 })();
