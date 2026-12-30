@@ -181,6 +181,10 @@
 .tlh-root .tlh-eg .tlh-kr{margin-top:.8rem;font-size:.86rem;line-height:1.9;color:var(--on-faint)}
 .tlh-root .tlh-eg-more{margin-top:3.4rem;flex-wrap:wrap;row-gap:.8rem;white-space:nowrap}
 .tlh-root .tlh-eg-more span{display:inline-flex;align-items:center;gap:.9rem}
+/* 1001–1099px: the two-column lead is at its narrowest; the figure column and the gap give way so that each sentence of the Korean heading keeps to one line */
+@media (min-width:1001px) and (max-width:1099px){
+  .tlh-root .tlh-lead{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:3rem 3rem}
+}
 @media (max-width:1000px){
   .tlh-root .tlh-lead{grid-template-columns:minmax(0,1fr);gap:3.5rem}
   .tlh-root .tlh-turn{max-width:470px}

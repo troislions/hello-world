@@ -39,9 +39,9 @@
       p: 'Trois Lions is a strategic consultancy headquartered in Seoul, operating across political economy, cross-border transactions, investment structuring, and complex dispute resolution. The firm serves principals, sovereign entities, and enterprises at inflection points where the cost of poor counsel is irreversible. Our practice is built on direct experience across conflict-affected theatres, emerging economies, and multilateral environments. We do not produce reports. We produce outcomes.'
     },
     /* \u00a0 keeps a phrase on one line, so a narrow column breaks only between phrases:
-       "There are / irreversible decisions." · "It is for these / that we are retained." · "트로아리옹은 그러한 결정의 / 자문사로 선임됩니다." */
+       "There are / irreversible decisions." · "It is for these / that we are retained." · "번복할 수 없는 / 결정이 있습니다." · "트로아리옹을 / 선임하는 이유입니다." */
     en: ['There are irreversible\u00a0decisions.', 'It is for these that\u00a0we\u00a0are\u00a0retained.'],
-    kr: ['불가역적 결정이\u00a0있습니다.', '트로아리옹은\u00a0그러한\u00a0결정의 자문사로\u00a0선임됩니다.'],
+    kr: ['번복할\u00a0수\u00a0없는 결정이\u00a0있습니다.', '트로아리옹을 선임하는\u00a0이유입니다.'],
     pen: [
       'Trois Lions is a strategic consultancy headquartered in Seoul. Our practice spans political economy, cross-border transactions, investment structuring, and the resolution of complex disputes. We advise principals, sovereign entities, and enterprises at inflection points where the cost of poor counsel is irrecoverable.',
       'That practice is founded upon first-hand experience of conflict-affected theatres, emerging economies, and multilateral environments. We do not produce mere reports. We create outcomes.'

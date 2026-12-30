@@ -1,1 +1,1 @@
-home 2026-12-30d (public: Engagement band, nav item)
+home 2026-12-30e (About: Korean heading replaced; lead columns at 1001-1099px)
