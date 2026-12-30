@@ -1,2 +1,2 @@
-home preview 2026-12-30f
-css 18922 bytes, js 33115 bytes
+home preview 2026-12-30g (About copy)
+css 19094 bytes, js 36041 bytes
