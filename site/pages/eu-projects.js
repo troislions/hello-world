@@ -1,5 +1,5 @@
 /*! Trois Lions · EU Projects · EU 공모·입찰 사업 — https://www.troislions.com/eu-projects
-   본 사이트(Squarespace) 페이지의 본문. 원본: tl-site/www/build_www.py 가 만든 파일(2027-01-01a, cad1bbe9). 직접 고치지 말 것. */
+   본 사이트(Squarespace) 페이지의 본문. 원본: tl-site/www/build_www.py 가 만든 파일(2027-01-01b, cad1bbe9). 직접 고치지 말 것. */
 (function () {
   var w = window, d = document, T = w.__tlDoc = w.__tlDoc || {};
   if (T.mounted || T.off) return;
@@ -237,7 +237,7 @@
     if (T.mounted || T.off) return;
     if (!d.body || !d.body.attachShadow) { if (T.fail) T.fail(); return; }
     T.mounted = true;
-    T.version = "2027-01-01a cad1bbe9";
+    T.version = "2027-01-01b cad1bbe9";
     var host = d.createElement('div');
     host.id = 'tl-doc';
     host.setAttribute('data-tl-page', SLUG);
@@ -246,6 +246,15 @@
     d.body.insertBefore(host, d.body.firstChild);
     d.documentElement.classList.add('tl-doc');
     T.host = host;
+    /* Squarespace 의 쿠키 동의 띠(.cookie-banner-mount-point)와 'Cookie Preferences' 단추(.cookie-banner-manager)는 #siteWrapper 안에 있다.
+       불러오기 코드는 #siteWrapper 를 통째로 감추므로, 본문이 뜬 뒤에는 그 둘만 다시 보이게 한다. 사이트의 다른 페이지와 같은 자리에 같은 모습으로 뜬다.
+       #siteWrapper 자체는 높이 없이 본문 뒤에 놓인다(띠는 화면 아래에 고정, 단추는 페이지 끝의 왼쪽 아래). */
+    var site = d.createElement('style');
+    site.id = 'tl-doc-site';
+    site.textContent = 'html.tl-doc.tl-doc-on #siteWrapper{display:block !important;position:static !important;height:auto !important;min-height:0 !important;max-height:none !important;width:auto !important;margin:0 !important;padding:0 !important;border:0 !important;overflow:visible !important;background:none !important;outline:0 !important;box-shadow:none !important;transform:none !important;filter:none !important;contain:none !important}'
+      + 'html.tl-doc.tl-doc-on #siteWrapper>:not(.cookie-banner-mount-point):not(.cookie-banner-manager){display:none !important}'
+      + 'html.tl-doc.tl-doc-on #siteWrapper::before,html.tl-doc.tl-doc-on #siteWrapper::after{content:none !important;display:none !important}';
+    (d.head || d.documentElement).appendChild(site);
     if (T.done) T.done(); else d.documentElement.classList.add('tl-doc-on');
 
     /* 주소의 # 표시: 구역 안의 요소는 브라우저가 찾아가지 못하므로 같은 일을 여기서 한다(그 자리로 옮기고, :target 대신 is-target 을 붙인다).
