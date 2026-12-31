@@ -55,7 +55,7 @@
   /* forms of engagement (structure agreed on 2026-12-30). The page's own code blocks hold no such block, so the text lives here. */
   var PRE = /[?&]preview=1(&|$)/.test(location.search);
   var ENGAGE = {
-    url: 'https://diagnostic.troislions.com/engagement/', preview: 'https://diagnostic.troislions.com/preview/engagement/',
+    url: '/engagement', preview: '/engagement?preview=1',   /* 2027-01-01: 이 사이트 안의 주소 (전에는 별도 호스팅의 주소) */
     en: ['The standard is\u00a0singular.', 'The forms of engagement are\u00a0three.'],
     kr: ['기준은\u00a0하나이며,', '수임 형태는\u00a0셋입니다.'],
     forms: [

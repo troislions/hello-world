@@ -917,7 +917,7 @@
    once, to the overlay menu. When the menu script lists it itself, nothing is added. */
 (function () {
   var D = document, PRE = /[?&]preview=1(&|$)/.test(location.search);
-  var URL = 'https://diagnostic.troislions.com/' + (PRE ? 'preview/' : '') + 'engagement/';
+  var URL = '/engagement' + (PRE ? '?preview=1' : '');   /* 2027-01-01: 이 사이트 안의 주소 */
   function menuItem() {
     var nav = D.querySelector('#tlxMenu .tlx-menu-nav');
     if (!nav) return false;

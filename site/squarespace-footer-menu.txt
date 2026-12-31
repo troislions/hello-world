@@ -39,13 +39,13 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
 @media (max-width:767px){.tlx-menu-btn{right:calc(6vw + 10px)}}
 </style>
 <script>
-/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·EU Projects·Engagement를 더하고 Press Release 자리에 Resources(자료실)를 놓으며, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓고 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. */
+/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·EU Projects·Engagement를 더하고 Press Release 자리에 Resources(자료실)를 놓으며, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓고 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. EU Projects·Engagement·Resources 는 이 사이트 안의 주소다(2027-01-01). */
 (function() {
   if (window.tlxMenuReady) return;
   window.tlxMenuReady = true;
-  var RESOURCES = 'https://diagnostic.troislions.com/resources/';
-  var ENGAGEMENT = 'https://diagnostic.troislions.com/engagement/';
-  var EUPROJECTS = 'https://diagnostic.troislions.com/eu-projects/';
+  var RESOURCES = '/resources';
+  var ENGAGEMENT = '/engagement';
+  var EUPROJECTS = '/eu-projects';
   var LOGO = 'https://static1.squarespace.com/static/5bc60bb99b8fe84458d0fff2/t/69df6e7a373790329b1315e5/1776250492661/ex+silentio+potentia_trois+lions_v2.png';
   var PRACTICE = [
     ['/strategic-advisory', 'Strategic Advisory', '전략 자문'],
@@ -279,7 +279,13 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     window.addEventListener('load', refresh);
     refresh();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function start() {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+  /* 본문이 자기 머리와 MENU 를 싣고 오는 페이지(EU Projects, Engagement, Resources, Artist Management Agency)에서는 아무것도 세우지 않는다. 본문을 받지 못했을 때만 그 페이지가 이 함수를 부른다 */
+  var doc = window.__tlDoc;
+  if (doc && !doc.off) { doc.menu = start; return; }
+  start();
 })();
 </script>
