@@ -1,0 +1,278 @@
+
+<!-- MENU: 페이지 사이 이동 (모든 페이지 공통) -->
+<style>
+/* ═══ MENU: 모든 페이지 공통 (2026-12) ═══ */
+.tlx-menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10000;display:none;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:92px;padding:0 18px;margin:0;border:1px solid rgba(255,255,255,.28);border-radius:0;background:rgba(0,0,0,.88);color:#fff !important;font-family:'Jost',sans-serif !important;font-size:10.5px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:.32em !important;text-indent:.32em;text-transform:uppercase !important;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .3s,border-color .3s}
+.tlx-menu-btn.is-on{display:inline-flex}
+.tlx-menu-btn:hover,.tlx-menu-btn:focus-visible{background:#000;border-color:rgba(255,255,255,.7);outline:none}
+.tlx-menu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400000;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 78px) 28px calc(env(safe-area-inset-bottom,0px) + 34px);background:#000 !important;color:#f7f5f2;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s ease}
+.tlx-menu[hidden]{display:none !important}
+.tlx-menu.is-open{opacity:1}
+.tlx-menu .tlx-menu-btn{display:inline-flex;position:absolute;background:transparent}
+.tlx-menu-nav{display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto}
+.tlx-m-item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(247,245,242,.1);background:transparent !important;text-decoration:none !important;color:#f7f5f2 !important}
+.tlx-m-item span{font-family:'Cormorant Garamond',serif !important;font-size:25px !important;font-weight:300 !important;line-height:1.2 !important;letter-spacing:.02em !important;text-transform:none !important;transition:color .3s}
+.tlx-m-item i{font-family:'Noto Serif KR',serif !important;font-style:normal !important;font-size:12px !important;font-weight:300 !important;letter-spacing:.04em !important;text-transform:none !important;color:rgba(247,245,242,.42);white-space:nowrap}
+.tlx-m-item:hover span,.tlx-m-item.is-current span{color:#b8a47e}
+.tlx-m-sub{display:flex;flex-direction:column;padding:7px 0 10px;border-bottom:1px solid rgba(247,245,242,.1)}
+.tlx-m-sub a{display:flex;align-items:baseline;gap:14px;padding:7px 0;background:transparent !important;text-decoration:none !important;color:rgba(247,245,242,.64) !important;font-family:'Jost',sans-serif !important;font-size:13.5px !important;font-weight:300 !important;line-height:1.4 !important;letter-spacing:.06em !important;text-transform:none !important;transition:color .3s}
+.tlx-m-sub a b{flex:none;width:22px;font-family:'Cormorant Garamond',serif !important;font-size:13px !important;font-weight:300 !important;color:rgba(247,245,242,.3)}
+.tlx-m-sub a i{margin-left:auto;padding-left:12px;font-family:'Noto Serif KR',serif !important;font-style:normal !important;font-size:11.5px !important;font-weight:300 !important;color:rgba(247,245,242,.36);white-space:nowrap}
+.tlx-m-sub a:hover,.tlx-m-sub a.is-current{color:#b8a47e !important}
+.tlx-menu-motto{margin:auto auto 0 !important;padding:34px 0 0 !important;font-family:'Cormorant Garamond',serif !important;font-size:13px !important;font-style:italic;font-weight:300 !important;letter-spacing:.2em !important;text-transform:none !important;text-align:center;color:rgba(184,164,126,.5) !important}
+html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
+.tlx-bar{box-sizing:border-box;width:100%;margin:0;padding:env(safe-area-inset-top,0px) 0 0;background:#000 !important;color:#f7f5f2}
+.tlx-bar .tl-page-crest{padding:1.5rem 4rem calc(1.5rem + 12.2px);text-align:left;background:#000 !important}
+.tlx-bar .tl-page-crest a{display:block;width:100%;max-width:120px;opacity:0;animation:tlxCrestIn 2s ease .3s forwards}
+.tlx-bar .tl-page-crest img{display:block;width:100%;height:auto;object-fit:contain}
+@keyframes tlxCrestIn{from{opacity:0}to{opacity:1}}
+.tlx-row{display:flex;align-items:flex-start;justify-content:flex-end;box-sizing:border-box;height:calc(2.4rem + 37.7px);padding:calc(1.2rem + 11px) 6rem 0;background:#000}
+.tlx-row ul{display:flex;margin:0 !important;padding:0 !important;list-style:none !important}
+.tlx-row li{margin:0 !important;padding:0 !important;list-style:none !important;font-size:1rem !important;line-height:1 !important}
+.tlx-row li::before{content:none !important}
+.tlx-row li a{display:block;font-family:'Jost',sans-serif !important;font-size:.68rem !important;font-weight:500 !important;line-height:1rem !important;letter-spacing:.2em !important;text-transform:uppercase !important;text-decoration:none !important;white-space:nowrap;color:rgba(255,255,255,.86) !important;transition:color .3s}
+html .tlx-bar .tlx-row li a:hover{color:#fff !important}
+.tlx-navlist{gap:clamp(1.75rem,calc((100vw - 1011px) / 9),2.5rem) !important}
+html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hover,html .tlx-navlist li a.is-current:hover{color:#cdb98f !important}
+@media (max-width:1280px){.tlx-navlist{display:none !important}.tlx-row{height:2.4rem;padding-top:0}}
+@media (max-width:900px){.tlx-bar .tl-page-crest{padding:3rem 2rem calc(2rem + 12.2px)}.tlx-bar .tl-page-crest a{max-width:300px}}
+@media (max-width:767px){.tlx-menu-btn{right:calc(6vw + 10px)}}
+</style>
+<script>
+/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·EU Projects·Engagement·Diagnostic을 더하고, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓으며 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. */
+(function() {
+  if (window.tlxMenuReady) return;
+  window.tlxMenuReady = true;
+  var DIAGNOSTIC = 'https://diagnostic.troislions.com/';
+  var ENGAGEMENT = 'https://diagnostic.troislions.com/engagement/';
+  var EUPROJECTS = 'https://diagnostic.troislions.com/eu-projects/';
+  var LOGO = 'https://static1.squarespace.com/static/5bc60bb99b8fe84458d0fff2/t/69df6e7a373790329b1315e5/1776250492661/ex+silentio+potentia_trois+lions_v2.png';
+  var PRACTICE = [
+    ['/strategic-advisory', 'Strategic Advisory', '전략 자문'],
+    ['/investment-attraction', 'Investment Attraction', '투자 유치'],
+    ['/political-economy', 'Political Economy', '정치경제 분석'],
+    ['/dispute-negotiation', 'Dispute & Negotiation', '분쟁·협상'],
+    ['/esg-governance', 'ESG & Governance', 'ESG·거버넌스'],
+    ['/cross-border-transactions', 'Cross-Border Transactions', '국경 간 거래']
+  ];
+  function make(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function init() {
+    var isHome = !!document.getElementById('tl-about');
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    function isCurrent(href) {
+      if (href === '/') return isHome;
+      if (href.charAt(0) !== '/' || href.indexOf('#') > -1) return false;
+      return path === href || path.indexOf(href + '/') === 0;
+    }
+
+    /* 1. 페이지 안의 메뉴 줄 */
+    var lists = [];
+    Array.prototype.forEach.call(document.querySelectorAll('ul'), function(list) {
+      if (!list.querySelector('a[href$="/press-release"]') || !list.querySelector('a[href$="/reports"]')) return;
+      lists.push(list);
+      list.classList.add('tlx-navlist');
+      var item, link;
+      if (!list.querySelector('a[data-tl-diagnostic]')) {
+        item = list.lastElementChild.cloneNode(true);
+        link = item.querySelector('a');
+        if (link) {
+          link.setAttribute('href', DIAGNOSTIC);
+          link.textContent = 'Diagnostic';
+          link.setAttribute('data-tl-diagnostic', '');
+          item.removeAttribute('id');
+          list.appendChild(item);
+        }
+      }
+      if (!isHome && !list.querySelector('a[data-tl-home]')) {
+        item = list.firstElementChild.cloneNode(true);
+        link = item.querySelector('a');
+        if (link) {
+          link.setAttribute('href', '/');
+          link.textContent = 'Home';
+          link.setAttribute('data-tl-home', '');
+          item.removeAttribute('id');
+          list.insertBefore(item, list.firstElementChild);
+        }
+      }
+      /* EU Projects 와 Engagement 는 Practice 다음에 차례로 놓는다. 홈의 Engagement(이 페이지의 띠로 가는 링크)는 홈 스크립트가 넣는다 */
+      var pr = list.querySelector('a[href$="#tl-practice"]');
+      var prItem = pr ? pr.parentNode : null;
+      if (prItem && prItem.parentNode === list) {
+        if (!list.querySelector('a[data-tl-eu]')) {
+          item = prItem.cloneNode(true);
+          link = item.querySelector('a');
+          link.setAttribute('href', EUPROJECTS);
+          link.textContent = 'EU Projects';
+          link.setAttribute('data-tl-eu', '');
+          item.removeAttribute('id');
+          list.insertBefore(item, prItem.nextSibling);
+        }
+        var euItem = list.querySelector('a[data-tl-eu]').parentNode;
+        if (!isHome && !list.querySelector('a[href*="/engagement"]') && !list.querySelector('a[href$="#tl-engagement"]')) {
+          item = prItem.cloneNode(true);
+          link = item.querySelector('a');
+          link.setAttribute('href', ENGAGEMENT);
+          link.textContent = 'Engagement';
+          link.setAttribute('data-tl-engagement', '');
+          item.removeAttribute('id');
+          list.insertBefore(item, euItem.nextSibling);
+        }
+        /* 다른 스크립트가 나중에 Practice 바로 뒤에 항목을 끼워 넣어도 EU Projects 가 Practice 바로 다음에 오게 한다 */
+        if (window.MutationObserver) {
+          new MutationObserver(function() {
+            if (prItem.parentNode === list && euItem.parentNode === list && prItem.nextSibling !== euItem) list.insertBefore(euItem, prItem.nextSibling);
+          }).observe(list, { childList: true });
+        }
+      }
+      Array.prototype.forEach.call(list.querySelectorAll('a'), function(a) {
+        var h = a.getAttribute('href');
+        if (h && h !== '/' && isCurrent(h)) a.classList.add('is-current');
+      });
+    });
+
+    /* 메뉴 줄이 없는 페이지(Reports·Press Release의 글 본문 등)에는 다른 페이지와 같은 머리를 놓는다: 문장 로고(홈으로) 아래에 메뉴 줄 */
+    if (!lists.length) {
+      var bar = make('div', 'tlx-bar');
+      var crest = make('div', 'tl-page-crest');
+      var home = make('a');
+      home.setAttribute('href', '/');
+      var logo = make('img');
+      logo.setAttribute('src', LOGO);
+      logo.setAttribute('alt', 'Trois Lions');
+      home.appendChild(logo);
+      crest.appendChild(home);
+      var barNav = make('nav', 'tlx-row');
+      barNav.setAttribute('aria-label', 'Site');
+      var row = make('ul', 'tlx-navlist');
+      [['/', 'Home'], ['/#tl-about', 'About'], ['/#tl-practice', 'Practice'], [EUPROJECTS, 'EU Projects'], [ENGAGEMENT, 'Engagement'], ['/#tl-approach', 'Approach'], ['/#tl-theatres', 'Theatres'], ['/reports', 'Reports'], ['/press-release', 'Press Release'], [DIAGNOSTIC, 'Diagnostic']].forEach(function(l) {
+        var li = make('li');
+        var a = make('a', isCurrent(l[0]) ? 'is-current' : '', l[1]);
+        a.setAttribute('href', l[0]);
+        li.appendChild(a);
+        row.appendChild(li);
+      });
+      barNav.appendChild(row);
+      bar.appendChild(crest);
+      bar.appendChild(barNav);
+      document.body.insertBefore(bar, document.body.firstChild);
+      lists.push(row);
+    }
+
+    /* 2. 이 페이지에 없는 구역(#tl-…)을 가리키는 링크는 홈의 그 구역으로 */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="#tl-"]'), function(a) {
+      var hash = a.getAttribute('href');
+      if (document.getElementById(hash.slice(1))) return;
+      var copy = a.cloneNode(true);
+      copy.setAttribute('href', '/' + hash);
+      a.parentNode.replaceChild(copy, a);
+    });
+
+    /* 3. Menu 단추와 펼침 메뉴 */
+    var btn = make('button', 'tlx-menu-btn', 'Menu');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    var menu = make('div', 'tlx-menu');
+    menu.id = 'tlxMenu';
+    menu.hidden = true;
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-modal', 'true');
+    menu.setAttribute('aria-label', 'Menu');
+    var closeBtn = make('button', 'tlx-menu-btn', 'Close');
+    closeBtn.type = 'button';
+    var nav = make('nav', 'tlx-menu-nav');
+    function entry(href, label, kr) {
+      var a = make('a', 'tlx-m-item');
+      a.setAttribute('href', href);
+      a.appendChild(make('span', '', label));
+      if (kr) a.appendChild(make('i', '', kr));
+      if (isCurrent(href)) a.className += ' is-current';
+      nav.appendChild(a);
+    }
+    entry('/', 'Home');
+    entry('/#tl-about', 'About', '소개');
+    entry('/#tl-practice', 'Practice', '영역');
+    var sub = make('div', 'tlx-m-sub');
+    PRACTICE.forEach(function(p, n) {
+      var a = make('a');
+      a.setAttribute('href', p[0]);
+      a.appendChild(make('b', '', '0' + (n + 1)));
+      a.appendChild(document.createTextNode(p[1]));
+      a.appendChild(make('i', '', p[2]));
+      if (isCurrent(p[0])) a.className = 'is-current';
+      sub.appendChild(a);
+    });
+    nav.appendChild(sub);
+    entry(EUPROJECTS, 'EU Projects', 'EU 공모·입찰 사업');
+    entry(ENGAGEMENT, 'Engagement', '수임 형태');
+    entry('/#tl-approach', 'Approach', '접근');
+    entry('/#tl-theatres', 'Theatres', '활동 지역');
+    entry('/reports', 'Reports');
+    entry('/press-release', 'Press Release');
+    entry(DIAGNOSTIC, 'Diagnostic', '가업승계 진단');
+    menu.appendChild(closeBtn);
+    menu.appendChild(nav);
+    menu.appendChild(make('p', 'tlx-menu-motto', 'ex silentio potentia'));
+    document.body.appendChild(btn);
+    document.body.appendChild(menu);
+
+    var timer = null;
+    function openMenu() {
+      clearTimeout(timer);
+      menu.hidden = false;
+      void menu.offsetWidth;
+      menu.classList.add('is-open');
+      document.documentElement.classList.add('tlx-lock');
+      btn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    }
+    function closeMenu() {
+      menu.classList.remove('is-open');
+      document.documentElement.classList.remove('tlx-lock');
+      btn.setAttribute('aria-expanded', 'false');
+      timer = setTimeout(function() { menu.hidden = true; }, 360);
+    }
+    btn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', function() { closeMenu(); btn.focus(); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !menu.hidden) { closeMenu(); btn.focus(); }
+    });
+    menu.addEventListener('click', function(e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var href = a.getAttribute('href');
+      var target = null;
+      if (href === '/' && isHome) target = document.body;
+      else if (href.indexOf('/#') === 0) target = document.getElementById(href.slice(2));
+      if (!target) return;
+      e.preventDefault();
+      closeMenu();
+      if (target === document.body) window.scrollTo({ top: 0, behavior: 'smooth' });
+      else target.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* 단추는 좁은 화면이거나, 메뉴 줄을 지나쳐 내려가 더는 보이지 않을 때 띄운다 */
+    var narrow = window.matchMedia ? window.matchMedia('(max-width: 1280px)') : null;
+    function refresh() {
+      var ahead = lists.filter(function(l) {
+        var r = l.getBoundingClientRect();
+        return (r.width || r.height) && r.bottom > 0;
+      }).length;
+      var on = (narrow && narrow.matches) || !ahead;
+      var cls = 'tlx-menu-btn' + (on ? ' is-on' : '');
+      if (btn.className !== cls) btn.className = cls;
+    }
+    window.addEventListener('scroll', refresh, { passive: true });
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', refresh);
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
