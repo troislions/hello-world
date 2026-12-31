@@ -8,7 +8,7 @@ html.tl-doc{font-size:100% !important;-webkit-text-size-adjust:100%;text-size-ad
 html.tl-doc body{margin:0 !important;padding:0 !important;background:#000 !important}
 html.tl-doc.tl-doc-on,html.tl-doc.tl-doc-on body{background:#f7f5f2 !important}
 html.tl-doc:not(.tlx-lock),html.tl-doc:not(.tlx-lock) body{overflow:visible !important}
-html.tl-doc #siteWrapper,html.tl-doc .header-skip-link{display:none !important}
+html.tl-doc #siteWrapper,html.tl-doc .header-skip-link,html.tl-doc body>.tlx-bar,html.tl-doc body>.tlx-menu-btn,html.tl-doc body>.tlx-menu{display:none !important}
 html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
 </style>
 <script>
