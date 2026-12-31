@@ -64,13 +64,10 @@ html *{font-variant-numeric:lining-nums !important}
 /* head */
 .mast{background:var(--black);color:var(--on)}
 .mast .in{padding-top:0;padding-bottom:7.5rem}
-.mast-bar{display:flex;align-items:center;min-height:72px;padding-right:118px}
-.mast-home{display:block;width:min(52vw,228px)}
-.mast-home img{display:block;width:100%;height:auto}
-.pv{margin:1.1rem 0 0;font:500 .62rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-on)}
+.pv{margin:0;padding-top:1.6rem;font:500 .62rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold-on)}
 .pv i{margin-left:.9em;font:400 .76rem/1.7 var(--kr);letter-spacing:.08em;text-transform:none}
-.mast .label{margin-top:6.5rem;color:var(--on-faint)}
-.mast .pv+.label{margin-top:4.6rem}
+.mast .label{margin-top:0;padding-top:4.4rem;color:var(--on-faint)}
+.mast .pv+.label{padding-top:2.6rem}
 .mast-h{max-width:19em;font:500 clamp(2rem,1.25rem + 2.9vw,3.25rem)/1.24 var(--serif);letter-spacing:.005em;color:var(--on);text-wrap:balance}
 .mast-hk{max-width:32em;margin-top:1.9rem;font:400 clamp(1.1rem,.98rem + .7vw,1.45rem)/1.75 var(--kr);color:var(--on-mute);text-wrap:balance}
 
@@ -257,8 +254,6 @@ html:not(.js) .cal-next>*{display:none}
 .foot .in{padding-top:0;padding-bottom:3.6rem}
 .foot .in::before{content:"";display:block;height:1px;margin:0 0 4.2rem;background:var(--on-line)}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.6rem 4rem;align-items:start}
-.foot-home{display:block;width:min(56vw,200px)}
-.foot-home img{display:block;width:100%;height:auto}
 .foot dl{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:.7rem 0;font-size:.875rem;line-height:1.8}
 .foot dt{font:500 .68rem/2.3 var(--sans);letter-spacing:.22em;text-transform:uppercase}
 .foot dd{color:#d9d9d9;font-family:var(--sans)}
@@ -277,8 +272,8 @@ html:not(.js) .cal-next>*{display:none}
   .in{padding:4.5rem 2rem}
   .sec+.sec>.in::before{margin-bottom:4.5rem}
   .mast .in{padding-bottom:5.5rem}
-  .mast .label{margin-top:5rem}
-  .mast .pv+.label{margin-top:3.6rem}
+  .mast .label{padding-top:2.2rem}
+  .mast .pv+.label{padding-top:2rem}
   .lead,.note{grid-template-columns:minmax(0,1fr)}
   .cols.c2{grid-template-columns:minmax(0,1fr)}
   .col{padding:2rem 0 2.1rem}
@@ -309,7 +304,6 @@ html:not(.js) .cal-next>*{display:none}
   .in{padding:4rem 1.5rem}
   .sec+.sec>.in::before{margin-bottom:4rem}
   .label{margin-bottom:2.6rem;gap:1rem;letter-spacing:.26em}
-  .mast-bar{padding-right:104px}
   .tab{font-size:.64rem;letter-spacing:.13em}
   .tab i{font-size:.95rem}
   .fact{grid-template-columns:minmax(0,1fr);gap:.4rem}
@@ -375,10 +369,27 @@ html .tlx-m-sub a b{font-weight:400 !important;color:rgba(247,245,242,.55)}
 html .tlx-m-sub a i{font-size:12.5px !important;font-weight:400 !important;color:rgba(247,245,242,.68)}
 html .tlx-m-sub a:hover,html .tlx-m-sub a.is-current{color:#cdb98f !important}
 html .tlx-menu-motto{font-size:14px !important;font-weight:400 !important;color:#cdb98f !important}
+/* 머리: 본 사이트의 다른 페이지와 같은 문장 로고(홈으로)와 메뉴 줄 */
+.tl-page-crest{padding:25.5px 68px 37.7px;text-align:left;background:#000}
+.tl-page-crest a{display:block;width:100%;max-width:120px;opacity:0;animation:tlxCrestIn 2s ease .3s forwards}
+.tl-page-crest img{display:block;width:100%;height:auto}
+@keyframes tlxCrestIn{from{opacity:0}to{opacity:1}}
+.tlx-row{display:flex;align-items:flex-start;justify-content:flex-end;box-sizing:border-box;height:78.5px;padding:31.4px 102px 0;background:#000}
+.tlx-row ul{display:flex;gap:clamp(29.75px,calc((100vw - 1011px) / 9),42.5px);margin:0;padding:0;list-style:none}
+.tlx-row li{margin:0;padding:0;line-height:17px}
+.tlx-row li a{display:block;font:500 11.56px/17px 'Jost',sans-serif;letter-spacing:2.312px;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:rgba(255,255,255,.86);transition:color .3s}
+.tlx-row li a:hover,.tlx-row li a:focus-visible{color:#fff}
+.tlx-row li a.is-current,.tlx-row li a.is-current:hover{color:#cdb98f}
+.foot-crest{display:block;width:120px;max-width:100%;margin-left:-10.7px}
+.foot-crest img{display:block;width:100%;height:auto}
+@media (max-width:1280px){.tlx-row{height:40.8px;padding-top:0}.tlx-navlist{display:none !important}.tlx-menu-btn{display:inline-flex}}
+@media (max-width:900px){.tl-page-crest{padding:51px 34px 46.2px}.tl-page-crest a{max-width:300px}}
+@media (prefers-reduced-motion:reduce){.tl-page-crest a{opacity:1;animation:none}}
+@media print{.tl-page-crest a{opacity:1;animation:none}.tlx-row{display:none}}
 </style>
 </head>
 <body>
-<button type="button" class="tlx-menu-btn is-on" id="tlxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlxMenu">Menu</button>
+<button type="button" class="tlx-menu-btn" id="tlxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlxMenu">Menu</button>
 <div class="tlx-menu" id="tlxMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <button type="button" class="tlx-menu-btn" id="tlxClose">Close</button>
   <nav class="tlx-menu-nav">
@@ -403,7 +414,9 @@ html .tlx-menu-motto{font-size:14px !important;font-weight:400 !important;color:
   </nav>
   <p class="tlx-menu-motto">ex silentio potentia</p>
 </div>
-<header class="mast"><div class="in"><div class="mast-bar"><a class="mast-home" href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img src="/wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie"></a></div><p class="label"><span lang="en">EU Projects</span><s>·</s><i>EU 공모·입찰 사업</i></p><h1 class="mast-h" lang="en">The European Union awards its funds and contracts by competition. We&nbsp;counsel those who intend to&nbsp;prevail.</h1><p class="mast-hk">EU의 재정지원과 계약은 공모와&nbsp;입찰로 결정됩니다. 트로아리옹은 그&nbsp;경쟁에 참여하는 기업과&nbsp;기관을 자문합니다.</p></div></header>
+<header class="mast"><div class="tl-page-crest"><a href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img src="/home-logo.webp" width="600" height="665" alt="Trois Lions, L'AGENCE de stratégie"></a></div>
+<nav class="tlx-row" aria-label="Site"><ul class="tlx-navlist"><li><a href="https://www.troislions.com/">Home</a></li><li><a href="https://www.troislions.com/#tl-about">About</a></li><li><a href="https://www.troislions.com/#tl-practice">Practice</a></li><li><a href="./" class="is-current" aria-current="page">EU Projects</a></li><li><a href="/engagement/">Engagement</a></li><li><a href="https://www.troislions.com/#tl-approach">Approach</a></li><li><a href="https://www.troislions.com/#tl-theatres">Theatres</a></li><li><a href="https://www.troislions.com/reports">Reports</a></li><li><a href="https://www.troislions.com/press-release">Press Release</a></li><li><a href="/">Diagnostic</a></li></ul></nav>
+<div class="in"><p class="label"><span lang="en">EU Projects</span><s>·</s><i>EU 공모·입찰 사업</i></p><h1 class="mast-h" lang="en">The European Union awards its funds and contracts by competition. We&nbsp;counsel those who intend to&nbsp;prevail.</h1><p class="mast-hk">EU의 재정지원과 계약은 공모와&nbsp;입찰로 결정됩니다. 트로아리옹은 그&nbsp;경쟁에 참여하는 기업과&nbsp;기관을 자문합니다.</p></div></header>
 <main>
 <section class="sec" id="premise"><div class="in"><div class="lead rv"><div><p class="en" lang="en">Since 2025 Korean institutions have taken part in Pillar&nbsp;II of Horizon Europe on terms nearly equal to those of the Member States.<sup class="fn"><a href="#src-1" aria-label="근거 자료 1">1</a></sup> Eligibility is only the threshold. Collaborative projects are awarded to consortia, and the experience and standing of a consortium bear upon the result.<sup class="fn"><a href="#src-2" aria-label="근거 자료 2">2</a>, <a href="#src-3" aria-label="근거 자료 3">3</a></sup></p><p class="en" lang="en">Trois Lions is counsel to those who compete. We formulate the strategy of participation, constitute the consortium, identify the Korean enterprise suited to the undertaking, and sustain the effort until the award.</p></div><div><p class="kr">한국 기관은 2025년부터 EU 회원국 기관과 거의 같은 조건으로 호라이즌 유럽 필라&nbsp;2에 참여합니다.<sup class="fn"><a href="#src-1" aria-label="근거 자료 1">1</a></sup> 참여 자격은 출발점입니다. 공동연구 과제는 컨소시엄 단위로 선정되며, 컨소시엄의 참여 경험과 평판이 선정 결과에 영향을 미칩니다.<sup class="fn"><a href="#src-2" aria-label="근거 자료 2">2</a>, <a href="#src-3" aria-label="근거 자료 3">3</a></sup></p><p class="kr">트로아리옹은 공모·입찰에 참여하는 기관의 자문사입니다. 참여 전략을 수립하고, 컨소시엄을 구성하며, 사업에 적합한 한국 기업을 발굴하여 선정 시까지 전략적으로 지원합니다.</p></div></div></div></section>
 <section class="sec" id="instruments"><div class="in"><p class="label rv"><span lang="en">Instruments</span><s>·</s><i>사업 유형</i></p><div class="rv"><h2 class="h" lang="en"><span class="l">The Union awards by two&nbsp;instruments.</span></h2><p class="hk"><span class="l">EU는 공모와&nbsp;입찰, 두&nbsp;방식으로 수행기관을&nbsp;선정합니다.</span></p></div><div class="cols c2 rv"><div class="col"><h3 class="col-t"><span lang="en">Calls for proposals</span><i>공모</i></h3><dl class="facts"><div class="fact"><dt class="cap"><span lang="en">Award</span><i>선정 결과</i></dt><dd><p class="en" lang="en">A grant, under a grant agreement</p><p class="kr">보조금 (연구비 협약 체결)</p></dd></div><div class="fact"><dt class="cap"><span lang="en">Applicant</span><i>신청 단위</i></dt><dd><p class="en" lang="en">A consortium of at least three independent entities from different Member States or associated countries, one at least from a Member State<sup class="fn"><a href="#src-4" aria-label="근거 자료 4">4</a></sup></p><p class="kr">서로 다른 EU 회원국·준회원국의 독립 기관 3곳 이상으로 구성한 컨소시엄 (1곳 이상은 회원국 기관)<sup class="fn"><a href="#src-4" aria-label="근거 자료 4">4</a></sup></p></dd></div><div class="fact"><dt class="cap"><span lang="en">Principal programme</span><i>대표 사업</i></dt><dd><p class="en" lang="en">Horizon Europe, Pillar&nbsp;II</p><p class="kr">호라이즌 유럽 필라&nbsp;2</p></dd></div></dl></div><div class="col"><h3 class="col-t"><span lang="en">Calls for tenders</span><i>입찰</i></h3><dl class="facts"><div class="fact"><dt class="cap"><span lang="en">Award</span><i>선정 결과</i></dt><dd><p class="en" lang="en">A contract for services, supplies, or works</p><p class="kr">용역·물품·공사 계약</p></dd></div><div class="fact"><dt class="cap"><span lang="en">Tenderer</span><i>참가 단위</i></dt><dd><p class="en" lang="en">A single firm, or a consortium of firms</p><p class="kr">단독 또는 컨소시엄</p></dd></div><div class="fact"><dt class="cap"><span lang="en">Principal field</span><i>대표 사업</i></dt><dd><p class="en" lang="en">The external action of the Union, under the Commission&rsquo;s practical guide (PRAG)<sup class="fn"><a href="#src-5" aria-label="근거 자료 5">5</a></sup></p><p class="kr">EU 대외협력·개발협력 사업 (EU 집행위원회 계약 절차 지침 PRAG 적용)<sup class="fn"><a href="#src-5" aria-label="근거 자료 5">5</a></sup></p></dd></div></dl></div></div><div class="note rv"><p class="en" lang="en">Both are published on the EU Funding &amp; Tenders Portal.<sup class="fn"><a href="#src-6" aria-label="근거 자료 6">6</a></sup> Eligibility varies with the programme and with the call; its review is where counsel begins.</p><p class="kr">공모와 입찰은 모두 EU Funding &amp; Tenders Portal에 공고됩니다.<sup class="fn"><a href="#src-6" aria-label="근거 자료 6">6</a></sup> 참여 자격은 사업과 공고에 따라 다르며, 자격 검토가 자문의 첫 단계입니다.</p></div></div></section>
@@ -415,7 +428,7 @@ html .tlx-menu-motto{font-size:14px !important;font-weight:400 !important;color:
 <section class="sec" id="sources"><div class="in"><p class="label rv"><span lang="en">Sources</span><s>·</s><i>근거 자료</i></p><ol class="src rv"><li id="src-1"><p lang="en">European Commission, Research and Innovation. <cite>Korea</cite>, in &ldquo;Association to Horizon Europe&rdquo;. <a href="https://research-and-innovation.ec.europa.eu/strategy/strategy-research-and-innovation/europe-world/international-cooperation/association-horizon-europe/korea_en" rel="noopener">research-and-innovation.ec.europa.eu</a></p></li><li id="src-2"><p lang="en">Wanzenb&ouml;ck, I., Lata, R. and Ince, D. (2020). &ldquo;Proposal success in Horizon 2020: A study of the influence of consortium characteristics&rdquo;. <cite>Quantitative Science Studies</cite>, 1(3), 1136&ndash;1158. <a href="https://doi.org/10.1162/qss_a_00067" rel="noopener">doi:10.1162/qss_a_00067</a></p></li><li id="src-3"><p lang="en">Enger, S. G. (2018). &ldquo;Closed clubs: Network centrality and participation in Horizon 2020&rdquo;. <cite>Science and Public Policy</cite>, 45(6), 884&ndash;896. <a href="https://doi.org/10.1093/scipol/scy029" rel="noopener">doi:10.1093/scipol/scy029</a></p></li><li id="src-4"><p lang="en">Regulation (EU) 2021/695 of the European Parliament and of the Council of 28 April 2021 establishing Horizon Europe, Article 22(2). <a href="https://eur-lex.europa.eu/eli/reg/2021/695/oj" rel="noopener">EUR&#8209;Lex</a>. <span class="k" lang="ko">한국연구재단, 『호라이즌 유럽 가이드 북』, 2026년 10월.</span></p></li><li id="src-5"><p lang="en">European Commission, Directorate-General for International Partnerships. <cite>Contract Procedures for European Union External Action: A Practical Guide</cite> (PRAG), version 2025.1.</p></li><li id="src-6"><p lang="en">European Commission. <cite>EU Funding &amp; Tenders Portal</cite>. <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" rel="noopener">ec.europa.eu/info/funding-tenders</a></p></li><li id="src-7"><p lang="en">European Commission. <cite>Horizon Europe Work Programme 2026&ndash;2027</cite>, parts 4 to 9. The dates were verified on 31 December 2026 against the call data of the EU Funding &amp; Tenders Portal.</p></li></ol></div></section>
 </main>
 <section class="enq" id="enquiries"><div class="in"><p class="label"><span lang="en">Enquiries</span><s>·</s><i>문의</i></p><h2 class="h" lang="en"><span class="l">Enquiries concerning EU projects are received at the address&nbsp;below.</span></h2><p class="hk"><span class="l">EU 공모·입찰 사업 문의는 아래 주소로&nbsp;접수합니다.</span></p><div class="enq-who"><span class="enq-name">이안</span><span class="enq-role" lang="en">Managing Partner, Trois Lions</span><a class="enq-mail" href="mailto:consult@troislions.com">consult@troislions.com</a></div><a class="btn" id="euMail" href="mailto:consult@troislions.com?subject=%5BEU%20%EA%B3%B5%EB%AA%A8%C2%B7%EC%9E%85%EC%B0%B0%20%EB%AC%B8%EC%9D%98%5D"><span lang="en">Write to the firm</span><i>이메일 문의</i><svg viewBox="0 0 30 9" aria-hidden="true"><path d="M0 4.5H29M24.5 .5L29 4.5L24.5 8.5"/></svg></a></div></section>
-<footer class="foot"><div class="in"><div class="foot-grid"><a class="foot-home" href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img src="/wordmark.webp" width="1503" height="150" alt="Trois Lions, L'AGENCE de stratégie" loading="lazy"></a><dl><dt>Seoul</dt><dd>서울특별시, Republic of Korea</dd><dt>Website</dt><dd><a href="https://www.troislions.com/">www.troislions.com</a></dd><dt>Enquiries</dt><dd><a href="mailto:consult@troislions.com">consult@troislions.com</a></dd><dt>Languages</dt><dd>한국어 · English · Français</dd></dl></div><p class="foot-legal"><span class="motto">ex silentio potentia</span><span>© 2026 Trois Lions. All rights reserved.</span></p></div></footer>
+<footer class="foot"><div class="in"><div class="foot-grid"><a class="foot-crest" href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img src="/home-logo.webp" width="600" height="665" alt="Trois Lions, L'AGENCE de stratégie" loading="lazy"></a><dl><dt>Seoul</dt><dd>서울특별시, Republic of Korea</dd><dt>Website</dt><dd><a href="https://www.troislions.com/">www.troislions.com</a></dd><dt>Enquiries</dt><dd><a href="mailto:consult@troislions.com">consult@troislions.com</a></dd><dt>Languages</dt><dd>한국어 · English · Français</dd></dl></div><p class="foot-legal"><span class="motto">ex silentio potentia</span><span>© 2026 Trois Lions. All rights reserved.</span></p></div></footer>
 <script>
 /* EU Projects: the selector of four undertakings with the figure that follows it, the calendar of 2027 reckoned on the Korean date, and the reveal on scroll. */
 (function () {
@@ -593,7 +606,7 @@ html .tlx-menu-motto{font-size:14px !important;font-weight:400 !important;color:
 })();
 </script>
 <script id="nav">
-/* MENU: 열고 닫기. 지금 보고 있는 Diagnostic을 누르면 닫고 맨 위로 올라간다. */
+/* MENU: 열고 닫기. 지금 보고 있는 페이지의 항목을 누르면 닫고 맨 위로 올라간다. 단추는 머리의 메뉴 줄이 보이지 않을 때만 띄운다. */
 (function() {
   var btn = document.getElementById('tlxBtn'), menu = document.getElementById('tlxMenu'), closeBtn = document.getElementById('tlxClose');
   if (!btn || !menu || !closeBtn) return;
@@ -626,6 +639,18 @@ html .tlx-menu-motto{font-size:14px !important;font-weight:400 !important;color:
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
   });
+  /* 단추는 좁은 화면이거나, 머리의 메뉴 줄을 지나쳐 내려가 더는 보이지 않을 때 띄운다 */
+  var row = document.querySelector('.tlx-row .tlx-navlist');
+  function refresh() {
+    var r = row ? row.getBoundingClientRect() : null;
+    var on = !(r && (r.width || r.height) && r.bottom > 0);
+    var cls = 'tlx-menu-btn' + (on ? ' is-on' : '');
+    if (btn.className !== cls) btn.className = cls;
+  }
+  window.addEventListener('scroll', refresh, { passive: true });
+  window.addEventListener('resize', refresh);
+  window.addEventListener('load', refresh);
+  refresh();
 })();
 </script>
 </body>
