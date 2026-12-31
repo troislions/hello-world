@@ -32,18 +32,18 @@ html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
 .tlx-row li::before{content:none !important}
 .tlx-row li a{display:block;font-family:'Jost',sans-serif !important;font-size:.68rem !important;font-weight:500 !important;line-height:1rem !important;letter-spacing:.2em !important;text-transform:uppercase !important;text-decoration:none !important;white-space:nowrap;color:rgba(255,255,255,.86) !important;transition:color .3s}
 html .tlx-bar .tlx-row li a:hover{color:#fff !important}
-.tlx-navlist{gap:clamp(1.75rem,calc((100vw - 1011px) / 9),2.5rem) !important}
+.tlx-navlist{gap:clamp(1.75rem,calc((100vw - 869px) / 8),2.5rem) !important}
 html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hover,html .tlx-navlist li a.is-current:hover{color:#cdb98f !important}
 @media (max-width:1280px){.tlx-navlist{display:none !important}.tlx-row{height:2.4rem;padding-top:0}}
 @media (max-width:900px){.tlx-bar .tl-page-crest{padding:3rem 2rem calc(2rem + 12.2px)}.tlx-bar .tl-page-crest a{max-width:300px}}
 @media (max-width:767px){.tlx-menu-btn{right:calc(6vw + 10px)}}
 </style>
 <script>
-/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·EU Projects·Engagement·Diagnostic을 더하고, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓으며 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. */
+/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·EU Projects·Engagement를 더하고 Press Release 자리에 Resources(자료실)를 놓으며, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓고 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. */
 (function() {
   if (window.tlxMenuReady) return;
   window.tlxMenuReady = true;
-  var DIAGNOSTIC = 'https://diagnostic.troislions.com/';
+  var RESOURCES = 'https://diagnostic.troislions.com/resources/';
   var ENGAGEMENT = 'https://diagnostic.troislions.com/engagement/';
   var EUPROJECTS = 'https://diagnostic.troislions.com/eu-projects/';
   var LOGO = 'https://static1.squarespace.com/static/5bc60bb99b8fe84458d0fff2/t/69df6e7a373790329b1315e5/1776250492661/ex+silentio+potentia_trois+lions_v2.png';
@@ -73,21 +73,29 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     /* 1. 페이지 안의 메뉴 줄 */
     var lists = [];
     Array.prototype.forEach.call(document.querySelectorAll('ul'), function(list) {
-      if (!list.querySelector('a[href$="/press-release"]') || !list.querySelector('a[href$="/reports"]')) return;
+      var press = list.querySelector('a[href$="/press-release"]');
+      if (!list.querySelector('a[href$="/reports"]') || !(press || list.querySelector('a[data-tl-resources]'))) return;
       lists.push(list);
       list.classList.add('tlx-navlist');
       var item, link;
-      if (!list.querySelector('a[data-tl-diagnostic]')) {
-        item = list.lastElementChild.cloneNode(true);
-        link = item.querySelector('a');
-        if (link) {
-          link.setAttribute('href', DIAGNOSTIC);
-          link.textContent = 'Diagnostic';
-          link.setAttribute('data-tl-diagnostic', '');
+      /* Press Release 구역은 없앴다(2026-12-31): 그 항목을 감추고 그 자리에 Resources(자료실)를 놓는다. 가업승계 진단은 Resources 안에 있다 */
+      var pressItem = press ? press.parentNode : null;
+      if (pressItem && pressItem.parentNode === list) {
+        if (!list.querySelector('a[data-tl-resources]')) {
+          item = pressItem.cloneNode(true);
+          link = item.querySelector('a');
+          link.setAttribute('href', RESOURCES);
+          link.textContent = 'Resources';
+          link.setAttribute('data-tl-resources', '');
           item.removeAttribute('id');
-          list.appendChild(item);
+          list.insertBefore(item, pressItem.nextSibling);
         }
+        pressItem.style.display = 'none';
+        pressItem.setAttribute('aria-hidden', 'true');
       }
+      /* 예전에 메뉴 줄 끝에 덧붙이던 Diagnostic 항목이 남아 있으면 걷는다 */
+      var old = list.querySelector('a[data-tl-diagnostic]');
+      if (old && old.parentNode && old.parentNode.parentNode === list) list.removeChild(old.parentNode);
       if (!isHome && !list.querySelector('a[data-tl-home]')) {
         item = list.firstElementChild.cloneNode(true);
         link = item.querySelector('a');
@@ -135,7 +143,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
       });
     });
 
-    /* 메뉴 줄이 없는 페이지(Reports·Press Release의 글 본문 등)에는 다른 페이지와 같은 머리를 놓는다: 문장 로고(홈으로) 아래에 메뉴 줄 */
+    /* 메뉴 줄이 없는 페이지(Reports의 글 본문 등)에는 다른 페이지와 같은 머리를 놓는다: 문장 로고(홈으로) 아래에 메뉴 줄 */
     if (!lists.length) {
       var bar = make('div', 'tlx-bar');
       var crest = make('div', 'tl-page-crest');
@@ -149,7 +157,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
       var barNav = make('nav', 'tlx-row');
       barNav.setAttribute('aria-label', 'Site');
       var row = make('ul', 'tlx-navlist');
-      [['/', 'Home'], ['/#tl-about', 'About'], ['/#tl-practice', 'Practice'], [EUPROJECTS, 'EU Projects'], [ENGAGEMENT, 'Engagement'], ['/#tl-approach', 'Approach'], ['/#tl-theatres', 'Theatres'], ['/reports', 'Reports'], ['/press-release', 'Press Release'], [DIAGNOSTIC, 'Diagnostic']].forEach(function(l) {
+      [['/', 'Home'], ['/#tl-about', 'About'], ['/#tl-practice', 'Practice'], [EUPROJECTS, 'EU Projects'], [ENGAGEMENT, 'Engagement'], ['/#tl-approach', 'Approach'], ['/#tl-theatres', 'Theatres'], ['/reports', 'Reports'], [RESOURCES, 'Resources']].forEach(function(l) {
         var li = make('li');
         var a = make('a', isCurrent(l[0]) ? 'is-current' : '', l[1]);
         a.setAttribute('href', l[0]);
@@ -213,8 +221,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     entry('/#tl-approach', 'Approach', '접근');
     entry('/#tl-theatres', 'Theatres', '활동 지역');
     entry('/reports', 'Reports');
-    entry('/press-release', 'Press Release');
-    entry(DIAGNOSTIC, 'Diagnostic', '가업승계 진단');
+    entry(RESOURCES, 'Resources', '자료실');
     menu.appendChild(closeBtn);
     menu.appendChild(nav);
     menu.appendChild(make('p', 'tlx-menu-motto', 'ex silentio potentia'));
