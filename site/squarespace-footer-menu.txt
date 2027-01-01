@@ -4,6 +4,10 @@
 /* ═══ MENU: 모든 페이지 공통 (2026-12) ═══ */
 .tlx-menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10000;display:none;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:92px;padding:0 18px;margin:0;border:1px solid rgba(255,255,255,.28);border-radius:0;background:rgba(0,0,0,.88);color:#fff !important;font-family:'Jost',sans-serif !important;font-size:10.5px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:.32em !important;text-indent:.32em;text-transform:uppercase !important;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .3s,border-color .3s}
 .tlx-menu-btn.is-on{display:inline-flex}
+/* 2027-01-01: 단추는 두 줄 (MENU / 메뉴, Close / 닫기) */
+.tlx-menu-btn{flex-direction:column;gap:5px}
+.tlx-menu-btn .tlx-b-en,.tlx-menu-btn .tlx-b-kr{display:block;line-height:1 !important}
+.tlx-menu-btn .tlx-b-kr{font-family:'Noto Serif KR',serif !important;font-size:10.5px !important;font-weight:500 !important;letter-spacing:.3em !important;text-indent:.3em;text-transform:none !important;opacity:.82}
 .tlx-menu-btn:hover,.tlx-menu-btn:focus-visible{background:#000;border-color:rgba(255,255,255,.7);outline:none}
 .tlx-menu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400000;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 78px) 28px calc(env(safe-area-inset-bottom,0px) + 34px);background:#000 !important;color:#f7f5f2;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s ease}
 .tlx-menu[hidden]{display:none !important}
@@ -64,8 +68,15 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     if (text) e.textContent = text;
     return e;
   }
-  /* 메뉴 줄의 한국어 이름. 홈의 구역 이름(소개·영역·접근·활동 지역), 각 페이지의 이름과 같다 */
-  var KR = { 'home': '홈', 'about': '소개', 'practice': '영역', 'european project': '유럽 프로젝트', 'engagement': '수임 형태', 'approach': '접근', 'theatres': '활동 지역', 'reports': '보고서', 'resources': '자료실' };
+  /* 메뉴 줄의 한국어 이름. 홈의 구역 이름(소개·업무 분야·수행 원칙·활동 지역), 각 페이지의 이름과 같다 (2027-01-01 검수: 영역 → 업무 분야, 접근 → 수행 원칙) */
+  var KR = { 'home': '홈', 'about': '소개', 'practice': '업무 분야', 'european project': '유럽 프로젝트', 'engagement': '수임 형태', 'approach': '수행 원칙', 'theatres': '활동 지역', 'reports': '보고서', 'resources': '자료실' };
+  /* 단추는 영문 아래에 국문 한 줄 (검수 C-9) */
+  function twoLine(el, en, kr) {
+    el.appendChild(make('span', 'tlx-b-en', en));
+    el.appendChild(make('span', 'tlx-b-kr', kr));
+    el.setAttribute('aria-label', en + ' · ' + kr);
+    return el;
+  }
   function withKr(a) {
     if (!a || a.querySelector('.tlx-kr')) return;
     var kr = KR[(a.textContent || '').replace(/\s+/g, ' ').replace(/^ | $/g, '').toLowerCase()];
@@ -204,7 +215,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     });
 
     /* 3. Menu 단추와 펼침 메뉴 */
-    var btn = make('button', 'tlx-menu-btn', 'Menu');
+    var btn = twoLine(make('button', 'tlx-menu-btn'), 'Menu', '메뉴');
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-expanded', 'false');
@@ -214,7 +225,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-modal', 'true');
     menu.setAttribute('aria-label', 'Menu');
-    var closeBtn = make('button', 'tlx-menu-btn', 'Close');
+    var closeBtn = twoLine(make('button', 'tlx-menu-btn'), 'Close', '닫기');
     closeBtn.type = 'button';
     var nav = make('nav', 'tlx-menu-nav');
     function entry(href, label, kr) {
@@ -227,7 +238,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     }
     entry('/', 'Home', '홈');
     entry('/#tl-about', 'About', '소개');
-    entry('/#tl-practice', 'Practice', '영역');
+    entry('/#tl-practice', 'Practice', '업무 분야');
     var sub = make('div', 'tlx-m-sub');
     PRACTICE.forEach(function(p, n) {
       var a = make('a');
@@ -241,7 +252,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     nav.appendChild(sub);
     entry(EUPROJECTS, 'European Project', '유럽 프로젝트');
     entry(ENGAGEMENT, 'Engagement', '수임 형태');
-    entry('/#tl-approach', 'Approach', '접근');
+    entry('/#tl-approach', 'Approach', '수행 원칙');
     entry('/#tl-theatres', 'Theatres', '활동 지역');
     entry('/reports', 'Reports', '보고서');
     entry(RESOURCES, 'Resources', '자료실');

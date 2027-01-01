@@ -95,6 +95,7 @@
 .tlh-root .tlh-px-stage{display:flex;flex-direction:column;gap:1.7rem;margin:0;padding:.4rem 0 0}
 .tlh-root .tlh-px-fig{width:100%;max-width:400px}
 .tlh-root .tlh-px-desc{max-width:31em;margin:0;padding:0;font:400 .96rem/1.85 'Jost',sans-serif;letter-spacing:0;text-transform:none;color:var(--on-mute)}
+.tlh-root .tlh-px-desc-kr{margin-top:.7rem;font:400 .88rem/1.95 'Noto Serif KR',serif;letter-spacing:0;word-break:keep-all}
 .tlh-root .tlh-more{display:inline-flex;align-items:center;gap:.9rem;align-self:flex-start;margin:0;padding:.5rem 0;border:0;background:none;font:500 .68rem/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--gold-on)}
 .tlh-root .tlh-more i{font:400 .82rem/1 'Noto Serif KR',serif;font-style:normal;letter-spacing:.06em;text-transform:none;color:var(--on-mute)}
 .tlh-root .tlh-more svg{flex:none;width:30px;height:9px;fill:none;stroke:currentColor;stroke-width:1;transition:transform .35s ease}
@@ -157,6 +158,7 @@
 .tlh-root .tlh-rg b{white-space:nowrap}
 .tlh-root .tlh-rg i{display:inline-block;margin-left:.5rem;white-space:nowrap;font:400 .82rem/1.4 'Noto Serif KR',serif;font-style:normal;letter-spacing:.02em;color:var(--mute)}
 .tlh-root .tlh-rg em{display:block;margin-top:.32rem;font:400 .82rem/1.6 'Jost',sans-serif;font-style:normal;letter-spacing:0;color:var(--mute);transition:color .35s}
+.tlh-root .tlh-rg em.k{margin-top:.14rem;font:400 .78rem/1.7 'Noto Serif KR',serif;font-style:normal;letter-spacing:.01em;word-break:keep-all}
 .tlh-root .tlh-rg.is-on::before{background:var(--gold);transform:scale(1.4)}
 .tlh-root .tlh-rg.is-on em{color:var(--text)}
 .tlh-root .tlh-rg:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
