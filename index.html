@@ -46,6 +46,9 @@ body :is(.mast-date b,.now,.line time,.qn,.num input,.all summary span,.fig b,.m
 /* 사이트 이동: 본 사이트(www.troislions.com)와 같은 MENU */
 .tlx-menu-btn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:10000;display:none;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:92px;padding:0 18px;margin:0;border:1px solid rgba(255,255,255,.28);border-radius:0;background:rgba(0,0,0,.88);color:#fff !important;font-family:'Jost',sans-serif !important;font-size:10.5px !important;font-weight:400 !important;line-height:1 !important;letter-spacing:.32em !important;text-indent:.32em;text-transform:uppercase !important;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .3s,border-color .3s}
 .tlx-menu-btn.is-on{display:inline-flex}
+.tlx-menu-btn{flex-direction:column;gap:5px}
+.tlx-menu-btn .tlx-b-en,.tlx-menu-btn .tlx-b-kr{display:block;line-height:1 !important}
+.tlx-menu-btn .tlx-b-kr{font-family:'Noto Serif KR',serif !important;font-size:10.5px !important;font-weight:500 !important;letter-spacing:.3em !important;text-indent:.3em;text-transform:none !important;opacity:.82}
 .tlx-menu-btn:hover,.tlx-menu-btn:focus-visible{background:#000;border-color:rgba(255,255,255,.7);outline:none}
 .tlx-menu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:400000;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 78px) 28px calc(env(safe-area-inset-bottom,0px) + 34px);background:#000 !important;color:#f7f5f2;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .35s ease}
 .tlx-menu[hidden]{display:none !important}
@@ -108,13 +111,13 @@ header.mast h1{margin-top:26px}
 </style>
 </head>
 <body>
-<button type="button" class="tlx-menu-btn" id="tlxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlxMenu">Menu</button>
+<button type="button" class="tlx-menu-btn" id="tlxBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="tlxMenu" aria-label="Menu · 메뉴"><span class="tlx-b-en">Menu</span><span class="tlx-b-kr">메뉴</span></button>
 <div class="tlx-menu" id="tlxMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <button type="button" class="tlx-menu-btn" id="tlxClose">Close</button>
+  <button type="button" class="tlx-menu-btn" id="tlxClose" aria-label="Close · 닫기"><span class="tlx-b-en">Close</span><span class="tlx-b-kr">닫기</span></button>
   <nav class="tlx-menu-nav">
     <a class="tlx-m-item" href="https://www.troislions.com/"><span>Home</span><i>홈</i></a>
     <a class="tlx-m-item" href="https://www.troislions.com/#tl-about"><span>About</span><i>소개</i></a>
-    <a class="tlx-m-item" href="https://www.troislions.com/#tl-practice"><span>Practice</span><i>영역</i></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-practice"><span>Practice</span><i>업무 분야</i></a>
     <div class="tlx-m-sub">
       <a href="https://www.troislions.com/strategic-advisory"><b>01</b>Strategic Advisory<i>전략 자문</i></a>
       <a href="https://www.troislions.com/investment-attraction"><b>02</b>Investment Attraction<i>투자 유치</i></a>
@@ -125,7 +128,7 @@ header.mast h1{margin-top:26px}
     </div>
     <a class="tlx-m-item" href="https://www.troislions.com/european-project"><span>European Project</span><i>유럽 프로젝트</i></a>
     <a class="tlx-m-item" href="https://www.troislions.com/engagement"><span>Engagement</span><i>수임 형태</i></a>
-    <a class="tlx-m-item" href="https://www.troislions.com/#tl-approach"><span>Approach</span><i>접근</i></a>
+    <a class="tlx-m-item" href="https://www.troislions.com/#tl-approach"><span>Approach</span><i>수행 원칙</i></a>
     <a class="tlx-m-item" href="https://www.troislions.com/#tl-theatres"><span>Theatres</span><i>활동 지역</i></a>
     <a class="tlx-m-item" href="https://www.troislions.com/reports"><span>Reports</span><i>보고서</i></a>
     <a class="tlx-m-item is-section" href="https://www.troislions.com/resources"><span>Resources</span><i>자료실</i></a>
@@ -147,7 +150,7 @@ header.mast h1{margin-top:26px}
 </style>
 <header class="mast">
 <div class="tl-page-crest"><a href="https://www.troislions.com/" aria-label="Trois Lions 홈페이지"><img src="/home-logo.webp" width="600" height="665" alt="Trois Lions, L'AGENCE de stratégie"></a></div>
-<nav class="tlx-row" aria-label="Site"><ul class="tlx-navlist"><li><a href="https://www.troislions.com/">Home <i class="tlx-kr" lang="ko">홈</i></a></li><li><a href="https://www.troislions.com/#tl-about">About <i class="tlx-kr" lang="ko">소개</i></a></li><li><a href="https://www.troislions.com/#tl-practice">Practice <i class="tlx-kr" lang="ko">영역</i></a></li><li><a href="https://www.troislions.com/european-project">European Project <i class="tlx-kr" lang="ko">유럽 프로젝트</i></a></li><li><a href="https://www.troislions.com/engagement">Engagement <i class="tlx-kr" lang="ko">수임 형태</i></a></li><li><a href="https://www.troislions.com/#tl-approach">Approach <i class="tlx-kr" lang="ko">접근</i></a></li><li><a href="https://www.troislions.com/#tl-theatres">Theatres <i class="tlx-kr" lang="ko">활동 지역</i></a></li><li><a href="https://www.troislions.com/reports">Reports <i class="tlx-kr" lang="ko">보고서</i></a></li><li><a href="https://www.troislions.com/resources" class="is-current">Resources <i class="tlx-kr" lang="ko">자료실</i></a></li></ul></nav>
+<nav class="tlx-row" aria-label="Site"><ul class="tlx-navlist"><li><a href="https://www.troislions.com/">Home <i class="tlx-kr" lang="ko">홈</i></a></li><li><a href="https://www.troislions.com/#tl-about">About <i class="tlx-kr" lang="ko">소개</i></a></li><li><a href="https://www.troislions.com/#tl-practice">Practice <i class="tlx-kr" lang="ko">업무 분야</i></a></li><li><a href="https://www.troislions.com/european-project">European Project <i class="tlx-kr" lang="ko">유럽 프로젝트</i></a></li><li><a href="https://www.troislions.com/engagement">Engagement <i class="tlx-kr" lang="ko">수임 형태</i></a></li><li><a href="https://www.troislions.com/#tl-approach">Approach <i class="tlx-kr" lang="ko">수행 원칙</i></a></li><li><a href="https://www.troislions.com/#tl-theatres">Theatres <i class="tlx-kr" lang="ko">활동 지역</i></a></li><li><a href="https://www.troislions.com/reports">Reports <i class="tlx-kr" lang="ko">보고서</i></a></li><li><a href="https://www.troislions.com/resources" class="is-current">Resources <i class="tlx-kr" lang="ko">자료실</i></a></li></ul></nav>
   <div class="wrap">
     <div class="mast-top"><span>Succession Diagnostic<i> · 가업승계 진단</i></span></div>
     <h1>가업승계 진단</h1>

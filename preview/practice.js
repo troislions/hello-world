@@ -10,53 +10,53 @@
 
   /* ── shared: principles (from the Approach section of the home page) ── */
   var WAYS = [
-    ['Principal-led', '파트너 직접 수행',
-      'Every engagement is conducted directly by a principal with contractual authority.',
-      '모든 자문은 계약상 권한을 가진 파트너가 직접 수행합니다.'],
-    ['Field intelligence', '현장 중심',
-      'Our counsel draws on direct presence in conflict zones, sovereign negotiations, and high-consequence environments across four continents and seven theatres.',
-      '분쟁 지역, 대정부 협상 등 고위험 현장에서 직접 활동한 경험을 바탕으로 자문합니다. 활동 범위는 4개 대륙, 7개 지역입니다.'],
-    ['Outcome over output', '결과 중심',
-      'We do not measure our work by what is presented. We measure it by what moves.',
-      '업무 성과는 실제로 일어난 변화로 평가합니다.']
+    ['Partner-Led', '파트너 직접 수행',
+      'Every engagement is conducted in person by a partner with authority to bind the firm.',
+      '모든 업무는 계약 체결 권한을 가진 파트너가 직접 수행합니다.'],
+    ['Field Intelligence', '현장 정보',
+      'Our counsel draws on work carried out in person in conflict zones, in negotiations with sovereign counterparties, and in other settings of grave consequence.',
+      '분쟁 지역, 정부·국가기관과의 협상 등 결과가 중대한 현장에서 직접 활동한 경험에 근거해 자문합니다.'],
+    ['Measured by Outcome', '결과 중심',
+      'Our work is measured by what changes as a result of it.',
+      '업무의 성과는 그 결과 실제로 달라진 것으로 평가합니다.']
   ];
 
   /* ── pages ── */
   var PAGES = {
     '/strategic-advisory': {
       label: ['Strategic Advisory', '전략 자문'],
-      lead: ['The architecture of decisions under conditions where information is partial, stakeholders are misaligned, and the consequences of error compound across jurisdictions and timeframes.',
-        '정보가 불완전하고, 이해관계자의 이해가 어긋나며, 오판의 대가가 관할권과 시간축을 넘어 복리로 쌓이는 조건에서 의사결정의 구조를 설계합니다.'],
+      lead: ['The design of decisions where information is partial, stakeholders are at odds, and the cost of error compounds across jurisdictions and over time.',
+        '정보가 불완전하고 이해관계자들의 이해가 엇갈리며, 오판의 대가가 여러 국가에 걸쳐 시간이 갈수록 불어나는 상황에서 의사결정의 구조를 설계합니다.'],
       when: {
         items: [
           ['Before a commitment that cannot be reversed.', '번복할 수 없는 의사결정을 앞둔 경우'],
           ['On entering a market where political risk and commercial logic cannot be separated.', '정치적 리스크와 상업적 논리를 분리할 수 없는 시장에 진입하는 경우'],
-          ['When a regulatory shift in one jurisdiction alters a transaction in another.', '한 관할권의 규제 변동이 다른 관할권의 거래에 영향을 미치는 경우'],
+          ['When a regulatory shift in one jurisdiction alters a transaction in another.', '한 국가의 규제 변동이 다른 국가의 거래에 영향을 미치는 경우'],
           ['When a single appointment to a board reshapes the balance of a venture.', '이사 한 명의 선임이 사업 전체의 균형을 바꾸는 경우']
         ],
         figure: 'compound',
         compound: {
           range: ['Point of engagement', '자문 착수 시점'],
           axis: ['Consequence of error', '오판의 대가'],
-          ends: [['Earlier', '조기'], ['Later', '사후']],
-          stages: [['Before the commitment', '의사결정 이전'], ['At the commitment', '의사결정 시점'], ['After second-order effects', '이차 효과 발생 이후'], ['After third-order effects', '삼차 효과 발생 이후']],
+          ends: [['Earlier', '조기'], ['Later', '지연']],
+          stages: [['Before the commitment', '의사결정 이전'], ['At the commitment', '의사결정 시점'], ['After second-order effects', '2차 효과 발생 이후'], ['After third-order effects', '3차 효과 발생 이후']],
           meter: ['Scope for prevention', '예방 가능 범위'],
-          caption: ['The consequences of error compound across jurisdictions and timeframes.', '오판의 대가는 관할권과 시간축을 넘어 복리로 쌓입니다.']
+          caption: ['The cost of error compounds across jurisdictions and over time.', '오판의 대가는 여러 국가에 걸쳐 시간이 갈수록 불어납니다.']
         }
       },
       does: {
         figure: 'topology',
         steps: [
           ['Formal structure review', '공식 구조 검토', 'The formal structure: the parties, the board, the regulator of record.', '계약 당사자, 이사회, 소관 규제기관 등 공식 구조를 검토합니다.'],
-          ['Stakeholder mapping', '이해관계자 분석', 'The unstated interests of sovereign actors, the institutional memory of regulators, the reputational calculus of principals who never appear in the documents.', '주권 행위자의 비공표 이해, 규제기관의 제도적 기억, 공식 문서에 등장하지 않는 의사결정자의 평판 셈법을 파악합니다.'],
-          ['Consequence analysis', '파급효과 분석', 'The second- and third-order effects that surface only after commitment.', '실행 이후에 드러나는 이차·삼차 효과를 분석합니다.'],
+          ['Stakeholder mapping', '이해관계자 분석', 'The unstated interests of sovereign actors, the institutional memory of regulators, the reputational calculus of principals who never appear in the documents.', '국가 행위자의 드러나지 않은 이해관계, 규제기관에 축적된 선례와 관행, 공식 문서에 등장하지 않는 의사결정자의 평판 부담을 파악합니다.'],
+          ['Consequence analysis', '파급효과 분석', 'The second- and third-order effects that surface only after commitment.', '실행 이후에 드러나는 2차·3차 효과를 분석합니다.'],
           ['Decision design', '의사결정 구조 설계', 'The sequence of regulatory engagement, the calibration of local partnerships, governance that survives political transition, and the interlocutors whose endorsement determines access.', '규제기관 협의 순서, 현지 파트너십, 정권 교체에도 유지되는 거버넌스, 시장 진입을 좌우하는 핵심 관계기관까지 포함해 의사결정 구조를 설계합니다.']
         ],
         topology: {
           alt: 'A decision at the centre, its formal structure, the informal networks around it, and the effects that follow.',
           labels: {
             hub: ['Decision', '의사결정'], B: ['Board', '이사회'], R: ['Regulator', '규제기관'], X: ['Counterparty', '거래 상대방'], L: ['Local partner', '현지 파트너'],
-            S: ['Sovereign actor', '주권 행위자'], M: ['Institutional memory', '제도적 기억'], P: ['Principal off the record', '비공식 의사결정자'], J: ['Another jurisdiction', '타 관할권']
+            S: ['Sovereign actor', '국가 행위자'], M: ['Institutional memory', '선례와 관행'], P: ['Principal off the record', '비공식 의사결정자'], J: ['Another jurisdiction', '다른 국가']
           }
         }
       },
@@ -75,14 +75,14 @@
 
     '/investment-attraction': {
       label: ['Investment Attraction', '투자 유치'],
-      lead: ['The full arc from pre-engagement positioning to term sheet execution, with the decisive work completed before the first meeting: the investment thesis, the financial architecture, and the identification of institutional counterparts.',
-        '사전 포지셔닝부터 텀시트 체결까지의 전 과정을 다루며, 결정적 작업은 첫 미팅 이전에 완료합니다. 투자 논거의 설계, 재무 구조의 구축, 대상 기관투자자의 식별이 그 작업입니다.'],
+      lead: ['The work runs from preparation to the executed term sheet, and its decisive part is completed before the first meeting: the investment thesis, the financial architecture, and the selection of institutional counterparts.',
+        '사전 준비부터 텀시트 체결까지의 전 과정을 다루며, 결정적 작업은 첫 면담 이전에 완료합니다. 투자 논거의 설계, 재무 구조의 구축, 대상 기관투자자의 선별이 그 작업입니다.'],
       when: {
         items: [
           ['Technology ventures and infrastructure projects with a technically complex proposition and a substantial capital requirement.', '기술적으로 복잡하고 자본 소요가 큰 기술 벤처와 인프라 프로젝트'],
           ['Where merit exists but has not been translated into the language and risk framework of institutional allocators.', '기술력은 있으나 기관투자자의 언어와 리스크 평가 체계로 제시되지 않은 경우'],
           ['Where the counterparts are sovereign wealth funds, development finance institutions, or strategic corporate investors.', '국부펀드, 개발금융기관, 전략적 투자자를 대상으로 유치하는 경우'],
-          ['Before the first meeting, while the investment thesis and the financial architecture are still to be built.', '첫 미팅 이전에 투자 논거와 재무 구조를 갖추어야 하는 경우']
+          ['Before the first meeting, while the investment thesis and the financial architecture are still to be built.', '첫 면담 이전에 투자 논거와 재무 구조를 갖추어야 하는 경우']
         ],
         figure: 'order',
         dial: {
@@ -93,21 +93,21 @@
           cuts: [0.25, 0.5, 0.78],
           stages: [['Narrative', '서사'], ['Investment thesis', '투자 논거'], ['Financial architecture', '재무 구조'], ['Investment-grade articulation', '투자 적격 수준의 구조']],
           meter: ['Readiness for institutional capital', '기관 자본 유치 여건'],
-          caption: ['Institutional capital deploys against structure.', '기관 자본은 구조를 보고 움직입니다.'],
+          caption: ['Institutional capital is committed to structure.', '기관 자본은 구조를 보고 움직입니다.'],
           demo: [0.06, 1], start: 6
         }
       },
       does: {
         figure: 'arc',
         steps: [
-          ['Pre-engagement positioning', '사전 포지셔닝', 'Proprietary capability translated into the language and risk framework of institutional allocators.', '고유 역량을 기관투자자의 언어와 리스크 평가 체계로 정리합니다.'],
+          ['Pre-engagement positioning', '사전 준비', 'Proprietary capability translated into the language and risk framework of institutional allocators.', '고유 역량을 기관투자자의 언어와 리스크 평가 체계로 정리합니다.'],
           ['Thesis and financial architecture', '투자 논거와 재무 구조 설계', 'The design of the investment thesis and the construction of the financial architecture.', '투자 논거를 설계하고 재무 구조를 구축합니다.'],
-          ['Institutional engagement', '기관투자자 협의', 'The counterparts for whom the opportunity resolves a portfolio-level constraint, identified and engaged.', '해당 기회가 포트폴리오 제약을 해소하는 기관투자자를 선별해 협의합니다.'],
+          ['Institutional engagement', '기관투자자 협의', 'The counterparts for whom the opportunity resolves a portfolio-level constraint, identified and engaged.', '이 투자로 포트폴리오상의 제약을 해소할 수 있는 기관투자자를 선별해 협의합니다.'],
           ['Term sheet execution', '텀시트 체결', 'From the negotiation of terms to an executed term sheet.', '조건 협상부터 텀시트 체결까지 수행합니다.']
         ],
         art: {
           alt: 'An arc of four stages from positioning to term sheet. The first two stages lie before the first meeting.',
-          labels: { n1: ['Positioning', '사전 포지셔닝'], n2: ['Thesis and architecture', '투자 논거·재무 구조'], n3: ['Engagement', '기관투자자 협의'], n4: ['Term sheet', '텀시트'], meet: ['First meeting', '첫 미팅'], band: ['Decisive work', '결정적 작업'] }
+          labels: { n1: ['Positioning', '사전 준비'], n2: ['Thesis and architecture', '투자 논거·재무 구조'], n3: ['Engagement', '기관투자자 협의'], n4: ['Term sheet', '텀시트'], meet: ['First meeting', '첫 면담'], band: ['Decisive work', '결정적 작업'] }
         }
       },
       left: {
@@ -117,7 +117,7 @@
           ['Intellectual property architecture', '지식재산권 구조', 'How the intellectual property is held and protected.', '지식재산권의 보유와 보호 구조를 정리합니다.'],
           ['Governance provisions', '거버넌스 조항', 'Provisions that satisfy fiduciary obligation.', '수탁자 책임을 충족하는 거버넌스 조항을 마련합니다.'],
           ['Exit mechanics', '투자 회수 구조', 'The mechanics that make institutional participation rational.', '기관투자자의 참여가 합리적 선택이 되도록 회수 구조를 설계합니다.'],
-          ['Institutional counterparts', '대상 기관투자자', 'The allocators for whom the opportunity resolves a portfolio-level constraint.', '해당 기회가 포트폴리오 제약을 해소하는 기관투자자를 특정합니다.']
+          ['Institutional counterparts', '대상 기관투자자', 'The allocators for whom the opportunity resolves a portfolio-level constraint.', '이 투자로 포트폴리오상의 제약을 해소할 수 있는 기관투자자를 특정합니다.']
         ],
         glyphs: ['route', 'frame', 'layers', 'balance', 'exit', 'one']
       }
@@ -126,10 +126,10 @@
     '/political-economy': {
       label: ['Political Economy', '정치경제 분석'],
       lead: ['The reconstruction of the actual decision environment in which principals must operate, beyond published indices and country reports.',
-        '공개된 지수와 국가 보고서의 범위를 넘어, 의사결정권자가 실제로 마주하는 환경을 복원합니다.'],
+        '공개된 지수와 국가 보고서의 범위를 넘어, 의사결정권자가 실제로 마주하는 환경을 재구성합니다.'],
       when: {
         items: [
-          ['Entry into, or operations in, conflict-affected states, post-conflict transitions, and frontier economies.', '분쟁 영향국, 분쟁 후 전환기 국가, 프런티어 경제권에 진출하거나 사업을 운영하는 경우'],
+          ['Entry into, or operations in, conflict-affected states, states in post-conflict transition, and frontier economies.', '분쟁 영향국, 분쟁 후 전환기 국가, 프런티어 경제권에 진출하거나 사업을 운영하는 경우'],
           ['Where published indices and country reports do not describe the actual decision environment.', '공개 지수와 국가 보고서만으로 실제 의사결정 환경을 파악하기 어려운 경우'],
           ['Where a single project is at once a development intervention, a diplomatic instrument, and a commercial transaction.', '하나의 사업이 개발 협력, 외교 수단, 상업 거래의 성격을 함께 갖는 경우'],
           ['Before long-horizon commitments exposed to fiscal, demographic, and resource constraints.', '재정, 인구, 자원 제약의 영향을 받는 장기 투자를 결정하는 경우']
@@ -142,7 +142,7 @@
           ends: [['Published', '공개 자료'], ['Field', '현장']],
           cuts: [0.2, 0.46, 0.72],
           stages: [['Published indices and country reports', '공개 지수와 국가 보고서'], ['Regulatory trajectories', '규제 방향'], ['Fiscal pressures', '재정 압력'], ['Informal power structures', '비공식 권력 구조']],
-          meter: ['Environment reconstructed', '의사결정 환경 복원 수준'],
+          meter: ['Environment reconstructed', '의사결정 환경 재구성 수준'],
           legend: [
             [0.2, 'Regulatory trajectories that have not yet been announced', '아직 발표되지 않은 규제 방향'],
             [0.46, 'Fiscal pressures not yet reflected in sovereign credit assessments', '국가신용등급에 아직 반영되지 않은 재정 압력'],
@@ -162,12 +162,12 @@
         ],
         art: {
           alt: 'Field observations. Three structural constraints are drawn across them, the region they enclose is marked, and a decision is placed within it.',
-          labels: { field: ['Field observations', '현장 관찰'], a: ['Fiscal arithmetic', '재정 여건'], b: ['Demography', '인구 구조 변화'], c: ['Resources', '자원 의존도'], zone: ['Boundaries of the possible', '가능한 것의 경계'], d: ['Decision', '의사결정'] }
+          labels: { field: ['Field observations', '현장 관찰'], a: ['Fiscal arithmetic', '재정 여건'], b: ['Demography', '인구 구조 변화'], c: ['Resources', '자원 의존도'], zone: ['Boundaries of the possible', '실현 가능 범위'], d: ['Decision', '의사결정'] }
         }
       },
       left: {
         items: [
-          ['Decision environment', '의사결정 환경 분석', 'The environment in which principals must actually operate, reconstructed.', '의사결정권자가 실제로 마주하는 환경을 복원합니다.'],
+          ['Decision environment', '의사결정 환경 분석', 'The environment in which principals must actually operate, reconstructed.', '의사결정권자가 실제로 마주하는 환경을 재구성합니다.'],
           ['Regulatory trajectories', '규제 방향 분석', 'Trajectories that have not yet been announced.', '아직 발표되지 않은 규제 방향을 파악합니다.'],
           ['Fiscal arithmetic', '재정 여건 분석', 'The arithmetic that constrains sovereign behaviour, whatever the stated policy.', '표명된 정책과 별개로 국가의 선택을 제약하는 재정 여건을 분석합니다.'],
           ['Informal power structures', '비공식 권력 구조 분석', 'What published governance frameworks do not capture.', '공개된 거버넌스 체계에 나타나지 않는 권력 구조를 파악합니다.'],
@@ -180,14 +180,14 @@
 
     '/dispute-negotiation': {
       label: ['Dispute &amp; Negotiation', '분쟁·협상'],
-      lead: ['Dispute resolution that begins long before the dispute: contractual architecture, evidentiary foundations, and governance mechanisms first, then pre-litigation strategy and negotiation.',
-        '분쟁 해결은 분쟁 이전에 시작합니다. 계약 구조, 증거 기반, 거버넌스 장치를 먼저 설계하고, 분쟁이 발생하면 소송 전 전략과 협상을 수행합니다.'],
+      lead: ['Dispute resolution that begins long before the dispute: contractual architecture, evidential foundations, and governance mechanisms first, then dispute strategy and negotiation.',
+        '분쟁 해결은 분쟁 이전에 시작됩니다. 계약 구조, 증거 기반, 거버넌스 장치를 먼저 설계하고, 분쟁이 발생하면 분쟁 대응 전략과 협상을 수행합니다.'],
       when: {
         items: [
           ['At the contracting stage, before any disagreement exists.', '분쟁이 발생하기 전, 계약을 체결하는 단계'],
           ['When a dispute has materialised and litigation is under consideration.', '분쟁이 현실화되어 소송을 검토하는 경우'],
           ['Where winning the legal argument and achieving the commercial objective diverge.', '법적 승소와 상업적 목적의 달성이 일치하지 않는 경우'],
-          ['Multi-party negotiations across cultural, jurisdictional, and linguistic boundaries.', '문화, 관할권, 언어의 경계를 넘는 다자간 협상']
+          ['Multi-party negotiations across cultural, jurisdictional, and linguistic boundaries.', '문화, 국가, 언어의 경계를 넘는 다자간 협상']
         ],
         figure: 'fan',
         dial: {
@@ -197,7 +197,7 @@
           ends: [['Before', '분쟁 이전'], ['Litigation', '소송']],
           cuts: [0.2, 0.46, 0.75],
           stages: [['Contract design', '계약 설계'], ['Disagreement', '이견 발생'], ['Dispute materialised', '분쟁 현실화'], ['Litigation', '소송']],
-          meter: ['Optionality preserved', '보전된 선택지'],
+          meter: ['Optionality preserved', '남은 선택지'],
           closes: [0.2, 0.46, 0.75, 9, 0.6, 0.33],
           caption: ['Dispute resolution begins long before the dispute.', '분쟁 해결은 분쟁 이전에 시작됩니다.'],
           demo: [0.9, 0.08], start: 90
@@ -206,23 +206,23 @@
       does: {
         figure: 'table',
         steps: [
-          ['Structural design', '사전 구조 설계', 'Contractual architectures that allocate risk with precision, evidentiary foundations established before they are needed, and governance mechanisms that channel conflict toward resolution.', '리스크를 정밀하게 배분하는 계약 구조, 사전에 확보하는 증거 기반, 갈등을 해결로 유도하는 거버넌스 장치를 설계합니다.'],
-          ['Evidential reconstruction', '증거 지형 복원', 'The full evidential landscape, contractual, regulatory, and relational.', '계약, 규제, 관계 측면의 증거 지형을 전면 복원합니다.'],
-          ['Pre-litigation strategy', '소송 전 전략 수립', 'Leverage maximised and optionality preserved, with the commercial objective kept distinct from the legal argument.', '협상력을 극대화하고 선택지를 보전합니다. 법적 쟁점의 승패와 상업적 목적의 달성을 구분해 판단합니다.'],
-          ['Negotiation', '협상 수행', 'Asymmetric information managed across cultural, jurisdictional, and linguistic boundaries, through the formal table and the informal channels.', '문화, 관할권, 언어의 경계를 넘어 정보 비대칭을 관리하며, 공식 협상과 비공식 소통 경로를 함께 운용합니다.']
+          ['Structural design', '사전 구조 설계', 'Contractual architectures that allocate risk with precision, evidential foundations established before they are needed, and governance mechanisms that channel conflict toward resolution.', '리스크를 정밀하게 배분하는 계약 구조, 사전에 확보하는 증거 기반, 갈등을 해결로 유도하는 거버넌스 장치를 설계합니다.'],
+          ['Evidential reconstruction', '증거 관계 재구성', 'The full evidential landscape, contractual, regulatory, and relational.', '계약, 규제, 관계 측면의 증거 관계를 빠짐없이 재구성합니다.'],
+          ['Dispute strategy', '분쟁 대응 전략 수립', 'Leverage maximised and optionality preserved, with the commercial objective kept distinct from the legal argument.', '협상력을 극대화하고 선택지를 남겨 둡니다. 법적 쟁점의 승패와 상업적 목적의 달성을 구분해 판단합니다.'],
+          ['Negotiation', '협상 수행', 'Asymmetric information managed across cultural, jurisdictional, and linguistic boundaries, through the formal table and the informal channels.', '문화, 국가, 언어의 경계를 넘어 정보 비대칭을 관리하며, 공식 협상과 비공식 소통 경로를 함께 운용합니다.']
         ],
         art: {
           alt: 'Two parties at a table. Beneath the table lie the contract, the evidence, and the governance mechanisms. Above it are the routes that remain open, and below it the informal channels.',
-          labels: { a: ['Principal', '의뢰인'], b: ['Counterparty', '상대방'], s1: ['Contract', '계약 구조'], s2: ['Evidence', '증거 기반'], s3: ['Governance', '거버넌스 장치'], land: ['Evidential landscape', '증거 지형'], lit: ['Litigation', '소송'], lev: ['Leverage', '협상력'], set: ['Settlement', '합의'], tab: ['Formal table', '공식 협상'], inf: ['Informal channels', '비공식 소통 경로'] }
+          labels: { a: ['Principal', '고객'], b: ['Counterparty', '상대방'], s1: ['Contract', '계약 구조'], s2: ['Evidence', '증거 기반'], s3: ['Governance', '거버넌스 장치'], land: ['Evidential landscape', '증거 관계'], lit: ['Litigation', '소송'], lev: ['Leverage', '협상력'], set: ['Settlement', '합의'], tab: ['Formal table', '공식 협상'], inf: ['Informal channels', '비공식 소통 경로'] }
         }
       },
       left: {
         items: [
           ['Contractual architecture', '계약 구조', 'Risk allocated with enough precision to keep disagreement narrow.', '이견의 폭을 좁히도록 리스크를 정밀하게 배분합니다.'],
-          ['Evidentiary foundation', '증거 기반', 'Established before it is needed.', '필요한 시점 이전에 증거를 확보합니다.'],
+          ['Evidential foundation', '증거 기반', 'Established before it is needed.', '필요한 시점 이전에 증거를 확보합니다.'],
           ['Governance mechanisms', '거버넌스 장치', 'Mechanisms that channel conflict toward resolution.', '갈등을 해결로 유도하는 장치를 마련합니다.'],
-          ['Evidential landscape', '증거 지형 분석', 'Contractual, regulatory, and relational evidence, reconstructed in full.', '계약, 규제, 관계 측면의 증거를 전면 복원합니다.'],
-          ['Pre-litigation strategy', '소송 전 전략', 'Leverage maximised, optionality preserved.', '협상력을 극대화하고 선택지를 보전합니다.'],
+          ['Evidential landscape', '증거 관계 분석', 'Contractual, regulatory, and relational evidence, reconstructed in full.', '계약, 규제, 관계 측면의 증거를 빠짐없이 재구성합니다.'],
+          ['Dispute strategy', '분쟁 대응 전략', 'Leverage maximised, optionality preserved.', '협상력을 극대화하고 선택지를 남겨 둡니다.'],
           ['Negotiation', '협상 수행', 'Conducted in Korean, English, and French.', '한국어, 영어, 프랑스어로 협상을 수행합니다.']
         ],
         glyphs: ['layers', 'scan', 'route', 'nodes', 'balance', 'meet']
@@ -232,19 +232,19 @@
     '/esg-governance': {
       label: ['ESG &amp; Governance', 'ESG·거버넌스'],
       lead: ['Governance architectures that satisfy institutional scrutiny through the substance of compliance, for enterprises seeking access to international capital markets.',
-        '국제 자본시장 진입을 준비하는 기업을 위해, 기관투자자의 검증을 실질로 충족하는 거버넌스 구조를 설계합니다.'],
+        '국제 자본시장 진입을 준비하는 기업을 위해, 기관투자자의 검증을 실질적으로 통과하는 거버넌스 구조를 설계합니다.'],
       when: {
         items: [
           ['Enterprises seeking access to international capital markets.', '국제 자본시장 진입을 준비하는 기업'],
           ['Where ESG credibility is a precondition of institutional engagement.', 'ESG 신뢰성이 기관투자자 협의의 전제 조건인 경우'],
-          ['When an ESG audit must withstand adversarial examination.', 'ESG 감사가 적대적 검증을 견뎌야 하는 경우'],
-          ['When audit findings call for structural remediation.', '감사에서 발견된 사항에 구조적 시정이 필요한 경우']
+          ['When an ESG audit must withstand adversarial examination.', 'ESG 감사가 엄격한 외부 검증을 견뎌야 하는 경우'],
+          ['When audit findings call for structural remediation.', '감사 지적 사항에 구조적 시정이 필요한 경우']
         ],
         figure: 'load',
         load: {
           alt: 'A beam resting on four pillars under load. When a pillar is removed, the beam sags.',
           axis: ['Institutional scrutiny', '기관투자자의 검증'],
-          pillars: [['Board independence', '이사회 독립성'], ['Audit integrity', '감사 절차의 무결성'], ['Aligned compensation', '성과 연동 임원 보수'], ['Whistleblower and grievance mechanisms', '내부신고·고충처리 제도']],
+          pillars: [['Board independence', '이사회 독립성'], ['Audit integrity', '감사 절차의 신뢰성'], ['Aligned compensation', '성과 연동 임원 보수'], ['Whistleblower and grievance mechanisms', '내부신고·고충처리 제도']],
           count: ['Mechanisms in place', '작동 중인 장치'],
           states: [['Disclosure without accountability', '책임성 없는 공시'], ['Three points of failure', '취약 지점 3곳'], ['Two points of failure', '취약 지점 2곳'], ['One point of failure', '취약 지점 1곳'], ['Trust is structural', '신뢰가 구조로 작동']],
           meter: ['Structural trust', '구조화된 신뢰'],
@@ -255,9 +255,9 @@
       does: {
         figure: 'loop',
         steps: [
-          ['Governance architecture review', '거버넌스 구조 진단', 'Board composition and independence, audit integrity, executive compensation, and whistleblower and grievance mechanisms.', '이사회 구성과 독립성, 감사 절차의 무결성, 임원 보수 체계, 내부신고·고충처리 제도를 진단합니다.'],
-          ['ESG audit coordination', 'ESG 감사 조율', 'Audit processes that withstand adversarial examination, conducted by auditors with genuine independence.', '감사 절차가 적대적 검증을 견디는지, 감사인이 실질적 독립성을 갖추었는지 확인합니다.'],
-          ['Structural remediation', '구조적 시정', 'Findings addressed through changes to structure.', '감사에서 발견된 사항을 구조 개선으로 처리합니다.'],
+          ['Governance architecture review', '거버넌스 구조 진단', 'Board composition and independence, audit integrity, executive compensation, and whistleblower and grievance mechanisms.', '이사회 구성과 독립성, 감사 절차의 신뢰성, 임원 보수 체계, 내부신고·고충처리 제도를 진단합니다.'],
+          ['ESG audit coordination', 'ESG 감사 조율', 'Audit processes that withstand adversarial examination, conducted by auditors with genuine independence.', '감사 절차가 엄격한 외부 검증을 견디는지, 감사인이 실질적 독립성을 갖추었는지 확인합니다.'],
+          ['Structural remediation', '구조적 시정', 'Findings addressed through changes to structure.', '감사 지적 사항을 구조 개선으로 처리합니다.'],
           ['Institutional scrutiny', '기관투자자 검증 대응', 'Governance that fiduciary investors can verify for themselves.', '기관투자자가 직접 확인할 수 있는 수준으로 거버넌스를 정비합니다.']
         ],
         art: {
@@ -268,11 +268,11 @@
       left: {
         items: [
           ['Board composition and independence', '이사회 구성과 독립성', 'The independence of the board&rsquo;s oversight function.', '이사회 감독 기능의 독립성을 확보합니다.'],
-          ['Audit integrity', '감사 절차의 무결성', 'Audit processes, and the protection of those who conduct them.', '감사 절차를 정비하고 감사 수행자를 보호합니다.'],
+          ['Audit integrity', '감사 절차의 신뢰성', 'Audit processes, and the protection of those who conduct them.', '감사 절차를 정비하고 감사 수행자를 보호합니다.'],
           ['Executive compensation', '임원 보수 체계', 'Aligned with sustainable performance metrics.', '지속 가능한 성과 지표에 연동합니다.'],
           ['Whistleblower and grievance mechanisms', '내부신고·고충처리 제도', 'Mechanisms that function under pressure.', '압력이 가해지는 상황에서도 작동하도록 설계합니다.'],
-          ['ESG audit coordination', 'ESG 감사 조율', 'Audits that withstand adversarial examination.', '적대적 검증을 견디는 감사가 되도록 조율합니다.'],
-          ['Structural remediation', '구조적 시정', 'Findings addressed in structure.', '발견 사항을 구조 개선으로 처리합니다.']
+          ['ESG audit coordination', 'ESG 감사 조율', 'Audits that withstand adversarial examination.', '엄격한 외부 검증을 견디는 감사가 되도록 조율합니다.'],
+          ['Structural remediation', '구조적 시정', 'Findings addressed in structure.', '지적 사항을 구조 개선으로 처리합니다.']
         ],
         glyphs: ['gate', 'scan', 'balance', 'one', 'frame', 'loop']
       }
@@ -281,10 +281,10 @@
     '/cross-border-transactions': {
       label: ['Cross-Border Transactions', '국경 간 거래'],
       lead: ['Transaction architectures that account for jurisdictional asymmetry from inception: technology transfer, joint ventures, and infrastructure concessions across Africa, the Middle East, and South and Southeast Asia.',
-        '관할권 간 비대칭을 설계 단계부터 반영하는 거래 구조를 만듭니다. 아프리카, 중동, 남아시아와 동남아시아의 기술 이전, 합작 투자, 인프라 양허가 대상입니다.'],
+        '국가별 법·제도의 차이를 설계 단계부터 반영하는 거래 구조를 설계합니다. 아프리카, 중동, 남아시아와 동남아시아의 기술 이전, 합작 투자, 인프라 양허가 대상입니다.'],
       when: {
         items: [
-          ['Technology transfer across jurisdictions with incompatible intellectual property regimes.', '지식재산권 제도가 서로 다른 관할권 간의 기술 이전'],
+          ['Technology transfer across jurisdictions with incompatible intellectual property regimes.', '지식재산권 제도가 서로 다른 국가 간의 기술 이전'],
           ['Joint ventures in Africa, the Middle East, and South and Southeast Asia.', '아프리카, 중동, 남아시아와 동남아시아에서의 합작 투자'],
           ['Infrastructure concessions in frontier markets.', '프런티어 시장의 인프라 양허 사업'],
           ['Where the formal legal framework diverges from the operative regulatory reality.', '공식 법률 체계와 실제 규제 현실이 다른 지역에서의 거래']
@@ -295,10 +295,10 @@
           border: ['Border', '국경'],
           tabs: [['Technology transfer', '기술 이전'], ['Joint venture', '합작 투자'], ['Infrastructure concession', '인프라 양허']],
           v: [
-            { l: ['Originator', '기술 원천자'], r: ['Local operator', '현지 운영 주체'], top: ['Phased transfer', '단계적 이전'], low: ['Licensing terms', '라이선스 조건'],
-              pts: [['Intellectual property protection across incompatible regimes', '관할권별 지식재산권 보호 구조'], ['Licensing terms that incentivise local adoption without surrendering proprietary advantage', '기술 우위를 유지하면서 현지 도입을 유인하는 라이선스 조건'], ['Phased transfer protocols over the full lifecycle', '계약 전 기간에 걸친 단계적 이전 절차']] },
+            { l: ['Originator', '기술 제공자'], r: ['Local operator', '현지 기술 도입자'], top: ['Phased transfer', '단계적 이전'], low: ['Licensing terms', '라이선스 조건'],
+              pts: [['Intellectual property protection across incompatible regimes', '국가별 지식재산권 보호 구조'], ['Licensing terms that incentivise local adoption without surrendering proprietary advantage', '기술 우위를 유지하면서 현지 도입을 유인하는 라이선스 조건'], ['Phased transfer protocols over the full lifecycle', '계약 전 기간에 걸친 단계적 이전 절차']] },
             { l: ['Investor', '투자자'], r: ['Local partner', '현지 파트너'], top: ['Agreement', '주주간 계약'], c: ['Joint venture', '합작법인'], ll: ['Contribution', '출자'], rl: ['Contribution', '출자'],
-              pts: [['Jurisdictional asymmetry accounted for from inception', '설계 단계부터 반영하는 관할권 간 비대칭'], ['Political risk embedded in contractual performance', '계약 이행에 내재된 정치적 리스크'], ['The distance between a signed agreement and an implemented one', '서명된 합의와 이행된 합의 사이의 간극']] },
+              pts: [['Jurisdictional asymmetry accounted for from inception', '설계 단계부터 반영하는 국가별 법·제도의 차이'], ['Political risk embedded in contractual performance', '계약 이행에 내재된 정치적 리스크'], ['The distance between a signed agreement and an implemented one', '계약 체결과 실제 이행 사이의 간극']] },
             { l: ['Private capital', '민간 자본'], r: ['Host government', '투자유치국 정부'], top: ['Development finance', '개발금융기관'], c: ['Concession', '양허 사업'], ll: ['Returns', '수익 기대'], rl: ['Public interest', '공익 의무'],
               pts: [['Commercial, sovereign, and development finance perspectives within a single structure', '상업, 정부, 개발금융의 관점을 하나의 거래 구조에 통합'], ['Private return expectations and the public interest obligations of host governments', '민간 자본의 수익 기대와 투자유치국 정부의 공익 의무'], ['Imperatives designed to reinforce one another', '두 요구가 서로를 강화하는 구조']] }
           ],
@@ -308,22 +308,22 @@
       does: {
         figure: 'borders',
         steps: [
-          ['Jurisdictional analysis', '관할권 분석', 'Legal systems, regulatory expectations, and cultural assumptions made explicit at inception.', '법체계, 규제 환경, 문화적 전제의 차이를 거래 초기에 명시합니다.'],
-          ['Transaction architecture', '거래 구조 설계', 'A structure that accounts for jurisdictional asymmetry from inception.', '관할권 간 비대칭을 반영해 거래 구조를 설계합니다.'],
+          ['Jurisdictional analysis', '국가별 법·제도 분석', 'Legal systems, regulatory expectations, and cultural assumptions made explicit at inception.', '법체계, 규제 환경, 문화적 전제의 차이를 거래 초기에 명시합니다.'],
+          ['Transaction architecture', '거래 구조 설계', 'A structure that accounts for jurisdictional asymmetry from inception.', '국가별 법·제도의 차이를 반영해 거래 구조를 설계합니다.'],
           ['Alignment of interests', '이해관계 조정', 'Private return expectations and the public interest obligations of host governments, set to reinforce one another.', '민간 자본의 수익 기대와 투자유치국 정부의 공익 의무가 서로를 강화하도록 조정합니다.'],
           ['From signature to implementation', '체결 이후 이행 관리', 'The distance between a signed agreement and an implemented one, managed through relationships and institutional dynamics.', '계약 체결 이후 실제 이행에 이르기까지 관계와 제도 여건을 관리합니다.']
         ],
         art: {
           alt: 'Three jurisdictions separated by two borders, each with its own levels of law, regulation, and assumption. A single structure spans all three, and a line runs from signature to implementation.',
-          labels: { ja: ['Jurisdiction A', '관할권 A'], jb: ['Jurisdiction B', '관할권 B'], jc: ['Jurisdiction C', '관할권 C'], law: ['Legal system', '법체계'], reg: ['Regulation', '규제 환경'], prac: ['Assumptions', '문화적 전제'], arch: ['Transaction structure', '거래 구조'], pc: ['Private capital', '민간 자본'], hg: ['Host government', '투자유치국 정부'], sig: ['Signature', '계약 체결'], imp: ['Implementation', '이행'] }
+          labels: { ja: ['Jurisdiction A', '국가 A'], jb: ['Jurisdiction B', '국가 B'], jc: ['Jurisdiction C', '국가 C'], law: ['Legal system', '법체계'], reg: ['Regulation', '규제 환경'], prac: ['Assumptions', '문화적 전제'], arch: ['Transaction structure', '거래 구조'], pc: ['Private capital', '민간 자본'], hg: ['Host government', '투자유치국 정부'], sig: ['Signature', '계약 체결'], imp: ['Implementation', '이행'] }
         }
       },
       left: {
         items: [
-          ['Transaction architecture', '거래 구조', 'Jurisdictional asymmetry accounted for from inception.', '설계 단계부터 관할권 간 비대칭을 반영합니다.'],
-          ['Intellectual property protection', '지식재산권 보호 구조', 'Protection across jurisdictions with incompatible regimes.', '지식재산권 제도가 다른 관할권에 걸쳐 보호 구조를 설계합니다.'],
+          ['Transaction architecture', '거래 구조', 'Jurisdictional asymmetry accounted for from inception.', '설계 단계부터 국가별 법·제도의 차이를 반영합니다.'],
+          ['Intellectual property protection', '지식재산권 보호 구조', 'Protection across jurisdictions with incompatible regimes.', '지식재산권 제도가 다른 여러 국가에 걸쳐 보호 구조를 설계합니다.'],
           ['Licensing terms', '라이선스 조건', 'Local adoption incentivised, proprietary advantage retained.', '현지 도입을 유인하면서 기술 우위를 유지하도록 조건을 정합니다.'],
-          ['Phased transfer protocol', '단계적 이전 절차', 'Originator and local operator aligned over the full lifecycle.', '계약 전 기간에 걸쳐 기술 원천자와 현지 운영 주체의 이해를 맞춥니다.'],
+          ['Phased transfer protocol', '단계적 이전 절차', 'Originator and local operator aligned over the full lifecycle.', '계약 전 기간에 걸쳐 기술 제공자와 현지 기술 도입자의 이해를 맞춥니다.'],
           ['Concession structure', '양허 사업 구조', 'Commercial, sovereign, and development finance perspectives in one structure.', '상업, 정부, 개발금융의 관점을 하나의 거래 구조에 통합합니다.'],
           ['Implementation management', '이행 관리', 'From a signed agreement to an implemented one.', '서명된 합의가 실제 이행에 이르도록 관리합니다.']
         ],
@@ -859,6 +859,89 @@
     });
   }
 
+  /* 2027-01-01 · wording revised after the audit of the site's copy. The page's own statement (its code block) is being edited to the same wording.
+     While a block still carries the text of before (told by a hash of its paragraphs, or by its heading), the revised text stands in for it;
+     a block that reads differently is left exactly as the page gives it. Headings written by the owner are not in this table. */
+  var REVISED = {
+    '/strategic-advisory': {
+      h2k: ['자문의가치는그것이막아낸것으로측정됩니다.', '자문의 가치는<br>막아낸 손실로 측정됩니다.'],
+      en: ['a4d28668', [
+        'Strategic advisory is the design of decisions taken where information is partial and stakeholders are at odds.',
+        'We operate in environments where political risk and commercial logic cannot be separated. A regulatory shift in one jurisdiction can undo a transaction in another; a single appointment to a board can alter the balance of a venture. Our counsel covers the whole of a decision: its formal structure, the informal networks of influence, and the second- and third-order effects that surface only after commitment.',
+        'Stakeholder mapping extends beyond organisational charts. It accounts for the unstated interests of sovereign actors, the institutional memory of regulators, and the reputational calculus of principals who may never appear in formal documentation. We reconstruct the decision environment as it actually exists.',
+        'Market entry advisory covers the sequence of regulatory engagement, the choice and weighting of local partners, governance that survives political transition, and the institutions whose endorsement determines access.']],
+      kr: ['f8cd1bc9', [
+        '전략 자문은 정보가 불완전하고 이해관계자들의 이해가 엇갈리는 상황에서 의사결정의 구조를 설계하는 일입니다.',
+        '정치적 리스크와 상업적 논리를 분리할 수 없는 환경에서 활동합니다. 이런 환경에서는 한 국가의 규제 변동이 다른 국가에서 추진하는 거래의 성사 여부를 바꾸고, 이사 한 명의 선임이 사업 전체의 균형을 바꿉니다. 의사결정의 공식 구조와 비공식 영향력의 관계망, 그리고 실행 이후에야 드러나는 2차·3차 효과까지 다룹니다.',
+        '이해관계자 분석은 조직도에 나타나지 않는 범위까지 다룹니다. 국가 행위자의 드러나지 않은 이해관계, 규제기관에 축적된 선례와 관행, 공식 문서에 등장하지 않는 의사결정자의 평판 부담을 파악합니다. 의사결정 환경을 실제 그대로 재구성합니다.',
+        '시장 진입 자문은 규제기관 협의 순서, 현지 파트너의 선정과 비중, 정권 교체에도 유지되는 거버넌스, 시장 진입을 좌우하는 관계기관의 특정을 다룹니다.']]
+    },
+    '/investment-attraction': {
+      h2e: ['Capitaldoesnotflowtowardpromise.Itflowstowardstructure.', 'Capital follows structure.'],
+      h2k: ['자본은약속을향해흐르지않습니다.구조를향해흐릅니다.', '자본은 구조가 갖춰진<br>곳으로 흐릅니다.'],
+      en: ['74f51845', [
+        'Investment attraction differs from fundraising in its premise: institutional capital is committed to structure. The work runs from preparation to the executed term sheet, and its decisive part is done before the first meeting.',
+        'We work principally with technology ventures and infrastructure projects whose proposition is technically complex and whose capital requirement is substantial. In such engagements merit is seldom lacking. What is lacking is its translation into the language and risk framework of institutional allocators: sovereign wealth funds, development finance institutions, and strategic corporate investors, whose criteria run on timescales and measures quite unlike those of venture capital.',
+        'Our deliverable is a statement of the venture that an institutional investor can underwrite: the regulatory pathway, the unit economics under stress, the intellectual property architecture, the governance provisions that satisfy fiduciary obligation, and the exit mechanics that make institutional participation rational. The inventor knows what the technology does; the allocator must know what the investment returns. We put the first into the terms of the second.']],
+      kr: ['c4a26448', [
+        '투자 유치는 자금 조달과 전제가 다릅니다. 기관 자본은 구조를 보고 움직입니다. 업무는 사전 준비에서 텀시트 체결까지 이어지며, 결정적인 작업은 첫 면담 이전에 끝납니다.',
+        '기술적으로 복잡하고 자본 소요가 큰 기술 벤처와 인프라 프로젝트를 주로 다룹니다. 이런 사안에서 기술력이 부족한 경우는 드뭅니다. 고유한 역량을 기관투자자의 언어와 리스크 평가 체계로 제시하지 못한 데 문제가 있습니다. 국부펀드, 개발금융기관, 전략적 투자자는 벤처 캐피털과 전혀 다른 투자 기간과 지표를 기준으로 판단합니다.',
+        '산출물은 기관투자자가 투자 심사에 바로 쓸 수 있는 사업 설명서입니다. 규제 경로, 스트레스 상황의 단위 경제성, 지식재산권 구조, 수탁자 책임을 충족하는 거버넌스 조항, 기관투자자의 참여를 합리적 선택으로 만드는 투자 회수 구조를 담습니다. 발명가는 기술이 하는 일을 알고, 기관투자자는 투자의 수익을 알아야 합니다. 트로아리옹은 전자를 후자의 언어로 옮깁니다.']]
+    },
+    '/political-economy': {
+      en: ['3278d176', [
+        'Political economy analysis reconstructs the decision environment in which principals must in fact operate: the regulatory course not yet announced, the fiscal pressure not yet reflected in sovereign credit assessments, and the informal structures of power that published frameworks omit.',
+        'Our analysis draws on direct presence in conflict-affected states, states in post-conflict transition, and frontier economies, where the gap between formal institutions and actual governance is widest. We have worked where humanitarian, commercial, and geopolitical interests meet. There an infrastructure concession is at once a development project, a diplomatic instrument, and a commercial transaction, and to misread any one of the three is to misread the whole.',
+        'We attend to structure: the fiscal arithmetic that constrains sovereign behaviour whatever the stated policy, the demographic pressures that reshape labour markets and consumer demand over decades, and the resource dependencies that create both leverage and vulnerability in bilateral relationships. We establish the structural limits within which any outcome must fall.']],
+      kr: ['7a13b899', [
+        '정치경제 분석은 의사결정권자가 실제로 마주하는 환경을 재구성하는 작업입니다. 아직 발표되지 않은 규제 방향, 아직 국가신용등급에 반영되지 않은 재정 압력, 공개된 거버넌스 체계에 드러나지 않는 비공식 권력 구조를 다룹니다.',
+        '분석은 분쟁 영향국, 분쟁 후 전환기 국가, 그리고 공식 제도와 실제 통치의 간극이 가장 큰 프런티어 경제권에서 직접 활동한 경험에 근거합니다. 트로아리옹은 인도주의, 상업, 지정학의 이해가 한데 만나는 현장에서 활동해 왔습니다. 그런 현장에서 인프라 양허 한 건은 개발협력 사업이자 외교 수단이며 상업 거래입니다. 셋 중 하나만 잘못 읽어도 전체를 잘못 읽게 됩니다.',
+        '분석의 초점은 구조적 요인에 둡니다. 표방한 정책과 무관하게 국가의 행동을 제약하는 재정 여건, 10년 단위로 노동시장과 소비 수요를 바꾸는 인구 구조 변화, 양자 관계에서 협상력이자 취약점이 되는 자원 의존도를 살핍니다. 어떤 결과도 벗어날 수 없는 구조적 한계를 확정합니다.']]
+    },
+    '/dispute-negotiation': {
+      en: ['252a58db', [
+        'Dispute resolution begins long before the dispute. The interventions of greatest consequence are structural: contractual architectures that allocate risk precisely enough to keep disagreement narrow, evidential foundations laid before they are needed, and governance mechanisms that channel conflict towards resolution.',
+        'Once a dispute has arisen, our approach is forensic and strategic. We reconstruct the evidence in full, contractual, regulatory, and relational, and design a dispute strategy that maximises leverage and keeps options open. We distinguish between winning a legal argument and achieving a commercial objective: the two often diverge, and to mistake litigation for strategy is among the costliest errors in cross-border commerce. Legal services are performed by the law firms with which Trois Lions works.',
+        'Negotiation is the management of asymmetric information between parties who depend on one another. We negotiate across cultural, jurisdictional, and linguistic boundaries. The formal table is only the visible part of the decision; the informal channels determine whether an agreement survives its implementation.',
+        'We work in Korean, English, and French. Command of the three lets us see how a counterpart understands obligation, risk, and commitment, and negotiate on those terms without conceding our own.']],
+      kr: ['d0c3c754', [
+        '분쟁 해결은 분쟁 이전에 시작됩니다. 가장 효과가 큰 조치는 구조를 갖추는 일입니다. 이견의 폭을 좁힐 만큼 리스크를 정밀하게 배분하는 계약 구조를 설계하고, 필요해지기 전에 증거 기반을 확보하며, 갈등이 해결로 이어지도록 거버넌스 장치를 마련합니다.',
+        '분쟁이 이미 발생한 경우에는 증거를 엄밀히 확인하고 전략을 세웁니다. 계약·규제·관계 측면의 증거 관계를 빠짐없이 재구성하고, 협상력을 극대화하면서 선택지를 남겨 두는 분쟁 대응 전략을 설계합니다. 법적 쟁점에서 이기는 것과 상업적 목적을 달성하는 것을 구분합니다. 둘은 자주 어긋나며, 소송을 전략으로 혼동하는 것은 국경 간 거래에서 가장 대가가 큰 오류에 속합니다. 법률 사무는 협업 법무법인이 수행합니다.',
+        '협상은 서로 의존하는 당사자 사이에서 정보 비대칭을 관리하는 작업입니다. 문화, 국가, 언어의 경계를 넘어 협상합니다. 공식 협상 테이블은 실제 의사결정 과정에서 겉으로 드러난 일부이며, 합의가 이행될지는 비공식 소통 경로에서 결정됩니다.',
+        '한국어, 영어, 프랑스어로 업무를 수행합니다. 상대방이 의무, 리스크, 약정을 어떻게 이해하는지 그 언어로 파악하고, 그 이해에 맞추어 협상하되 우리의 기준은 지킵니다.']]
+    },
+    '/esg-governance': {
+      en: ['410089b8', [
+        'As ESG frameworks have multiplied, disclosure has grown; accountability has not grown with it. We design governance that meets institutional scrutiny in substance.',
+        'We advise enterprises seeking access to international capital markets, where ESG credibility is a precondition of institutional engagement. Here governance is the means by which fiduciary investors satisfy themselves that management incentives, board oversight, and operational conduct serve long-term value.',
+        'Our governance design covers board composition and the independence of its oversight, the integrity of audit processes and the protection of those who conduct them, executive remuneration tied to measures of sustainable performance, and whistleblowing and grievance mechanisms that work under pressure.',
+        'ESG audit coordination is exacting. We see that the audit withstands hostile examination, that the auditors are independent in fact, and that findings are remedied in structure. An ESG programme is judged by what the enterprise does when its own reports are unfavourable.']],
+      kr: ['55cb5204', [
+        'ESG 기준이 늘면서 공시는 많아졌지만 책임은 그만큼 늘지 않았습니다. 트로아리옹은 기관투자자의 검증을 실질적으로 통과하는 거버넌스 구조를 설계합니다.',
+        '국제 자본시장 진입을 준비하는 기업을 자문합니다. 이 시장에서는 기관투자자와 협의할 때 ESG 신뢰성이 전제 조건입니다. 여기서 거버넌스는 경영진의 인센티브, 이사회의 감독, 회사의 운영이 장기 가치를 지키는 방향으로 맞춰져 있음을 수탁자 책임을 지는 기관투자자가 직접 확인할 수 있게 하는 장치입니다.',
+        '이사회 구성과 감독 기능의 독립성, 감사 절차의 신뢰성과 감사 수행자의 보호, 지속 가능한 성과 지표에 연동된 임원 보수 체계, 압력을 받는 상황에서도 실제로 작동하는 내부신고·고충처리 제도까지 포함해 거버넌스 구조를 설계합니다.',
+        'ESG 감사 조율은 형식에 그치지 않도록 엄밀하게 수행합니다. 감사 절차가 엄격한 외부 검증을 견디는지, 감사인이 실질적 독립성을 갖추었는지, 지적 사항을 구조 개선으로 처리하는지 확인합니다. ESG 프로그램의 신뢰성은 보고서에 불리한 내용이 나왔을 때 기업이 어떻게 행동하는지로 판가름 납니다.']]
+    },
+    '/cross-border-transactions': {
+      en: ['bbf7d385', [
+        'Cross-border transactions fail when legal systems, regulatory expectations, and cultural assumptions that were never made explicit collide. We design the transaction to account for those differences from inception.',
+        'We advise on technology transfer, joint ventures, and infrastructure concessions across Africa, the Middle East, and South and Southeast Asia. In these regions the formal legal framework often diverges from regulatory practice, and political risk is embedded in contractual performance. Whether a signed agreement is carried out depends on relationships and institutional conditions that no due diligence report fully captures.',
+        'Technology transfer demands particular precision: intellectual property protection structured across jurisdictions whose regimes differ, licensing terms set to encourage local adoption without surrendering proprietary advantage, and a phased transfer that aligns the interests of the originator with those of the local operator for the life of the engagement.',
+        'Infrastructure concessions in frontier markets require commercial, sovereign, and development finance perspectives to be integrated within a single transaction structure. We design structures in which the return sought by private capital and the public-interest obligations of the host government support each other.']],
+      kr: ['68ef2cf9', [
+        '국경 간 거래는 명시되지 않은 법체계, 규제 환경, 문화적 전제가 충돌할 때 실패합니다. 트로아리옹은 국가별 법·제도의 차이를 거래 구조의 설계 단계부터 반영합니다.',
+        '아프리카, 중동, 남아시아와 동남아시아에서 기술 이전, 합작 투자, 인프라 양허를 자문합니다. 이 지역에서는 공식 법률 체계와 실제 규제 운용이 자주 어긋나고, 정치적 리스크가 계약 이행에 내재되어 있습니다. 계약 체결과 실제 이행 사이의 간극은 관계와 제도 여건이 좌우하며, 어떤 실사 보고서도 이를 온전히 담지 못합니다.',
+        '기술 이전 자문에는 특별한 정밀함이 필요합니다. 서로 다른 지식재산권 제도를 가진 국가들에 걸친 지식재산권 보호 구조의 설계, 고유한 기술 우위를 지키면서 현지 도입을 유도하는 라이선스 조건의 조정, 계약 전 기간에 걸쳐 기술 제공자와 현지 기술 도입자의 이해를 맞추는 단계적 이전 절차의 설계가 포함됩니다.',
+        '프런티어 시장의 인프라 양허에는 상업, 정부, 개발금융의 관점을 하나의 거래 구조 안에 통합하는 작업이 필요합니다. 민간 자본의 수익 기대와 투자유치국 정부의 공익 의무가 서로를 뒷받침하는 구조를 설계합니다.']]
+    }
+  };
+  function fnv(s) { var h = 0x811c9dc5, i; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+  function restate(el, rv) {
+    if (!el || !rv) return;
+    var now = [].slice.call(el.querySelectorAll('p')).map(function (p) { return p.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join('\n');
+    if (fnv(now) !== rv[0]) return;
+    el.innerHTML = rv[1].map(function (t) { return '<p>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>'; }).join('');
+  }
   function init() {
     var d = PAGES[(window.TLP_PATH || location.pathname).replace(/\/+$/, '')];
     var content = document.querySelector('.tl-content');
@@ -887,9 +970,14 @@
     };
     var root = document.createElement('div');
     root.className = 'tlp-root';
-    root.innerHTML = render(d, [lines(h2e), lines(h2k)]);
+    var rv = REVISED[(window.TLP_PATH || location.pathname).replace(/\/+$/, '')] || {}, th = [lines(h2e), lines(h2k)];
+    var flat = function (el) { return el.textContent.replace(/\s+/g, ''); };
+    if (rv.h2e && flat(h2e) === rv.h2e[0]) th[0] = rv.h2e[1];
+    if (rv.h2k && flat(h2k) === rv.h2k[0]) th[1] = rv.h2k[1];
+    root.innerHTML = render(d, th);
     content.insertBefore(root, content.firstChild);
     var be = en.querySelector('.tl-body-text'), bk = kr.querySelector('.tl-body-text');
+    restate(be, rv.en); restate(bk, rv.kr);
     if (be) root.querySelector('.tlp-st-en').appendChild(be);
     if (bk) root.querySelector('.tlp-st-kr').appendChild(bk);
     [en, kr, content.querySelector('.tl-lang-divider')].forEach(function (e) { if (e) e.style.display = 'none'; });
