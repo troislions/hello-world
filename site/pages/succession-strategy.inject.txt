@@ -1,0 +1,27 @@
+<!-- TL PAGE succession-strategy: 본문은 diagnostic.troislions.com/site/pages/succession-strategy.js 가 세운다 (tl-site/www) -->
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html.tl-doc{font-size:100% !important;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto !important;background:#000 !important}
+html.tl-doc body{margin:0 !important;padding:0 !important;background:#000 !important}
+html.tl-doc.tl-doc-on,html.tl-doc.tl-doc-on body{background:#f7f5f2 !important}
+html.tl-doc:not(.tlx-lock),html.tl-doc:not(.tlx-lock) body{overflow:visible !important}
+html.tl-doc #siteWrapper,html.tl-doc .header-skip-link,html.tl-doc body>.tlx-bar,html.tl-doc body>.tlx-menu-btn,html.tl-doc body>.tlx-menu{display:none !important}
+html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
+</style>
+<script>
+(function(){var w=window,d=document,e=d.documentElement,S='succession-strategy';
+if(w.__tlDoc)return;
+try{if(w.top!==w&&/^\/config(\/|$)/.test(w.top.location.pathname))return}catch(_){}
+var pv=/[?&]preview=1(&|$)/.test(location.search),T=w.__tlDoc={slug:S,preview:pv};
+function off(){if(T.off||T.on)return;T.off=true;e.classList.remove('tl-doc');if(T.menu)T.menu()}
+var t=setTimeout(off,7000);
+T.fail=off;T.done=function(){clearTimeout(t);T.on=true;e.classList.add('tl-doc-on')};
+e.classList.add('tl-doc');
+var s=d.createElement('script');s.async=true;s.onerror=off;
+s.src='https://diagnostic.troislions.com/'+(pv?'preview':'site')+'/pages/'+S+'.js'+(pv?'?v='+Date.now():'');
+d.head.appendChild(s);
+})();
+</script>
