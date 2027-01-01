@@ -50,7 +50,10 @@
     'End-to-end capital formation and investment structuring for technology and infrastructure ventures, from institutional engagement to term sheet execution.':
       'Capital formation and investment structuring for technology and infrastructure ventures, from the first institutional approach to the executed term sheet.',
     'Contextual analysis of political risk, regulatory trajectories, and macroeconomic dynamics in frontier markets, grounded in field-level intelligence.':
-      'Analysis of political risk, regulatory direction, and macroeconomic conditions in frontier markets, founded on intelligence gathered in the field.'
+      'Analysis of political risk, regulatory direction, and macroeconomic conditions in frontier markets, founded on intelligence gathered in the field.',
+    /* 04: the same term the Dispute & Negotiation page gave up (work that reads as the practice of law is done by the partner law firms) */
+    'Pre-litigation strategy, commercial dispute resolution, and structured negotiation for complex multi-party conflicts with cross-border dimensions.':
+      'Dispute strategy and structured negotiation for complex multi-party conflicts with cross-border dimensions.'
   };
   /* the six practices in Korean: the page's blocks carry the English description only */
   var DESC_KR = {
