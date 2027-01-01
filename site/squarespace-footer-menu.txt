@@ -33,13 +33,16 @@ html.tlx-lock,html.tlx-lock body{overflow:hidden !important}
 .tlx-row li a{display:block;font-family:'Jost',sans-serif !important;font-size:.68rem !important;font-weight:500 !important;line-height:1rem !important;letter-spacing:.2em !important;text-transform:uppercase !important;text-decoration:none !important;white-space:nowrap;color:rgba(255,255,255,.86) !important;transition:color .3s}
 html .tlx-bar .tlx-row li a:hover{color:#fff !important}
 .tlx-navlist{gap:clamp(1.75rem,calc((100vw - 869px) / 8),2.5rem) !important}
+.tlx-navlist{position:relative;top:-12px}
+.tlx-navlist li a{position:relative}
+.tlx-navlist li a .tlx-kr{position:absolute;left:0;top:100%;display:block;margin:5px 0 0 !important;padding:0 !important;font-family:'Noto Serif KR',serif !important;font-style:normal !important;font-size:11.5px !important;font-weight:500 !important;line-height:15px !important;letter-spacing:1.15px !important;text-transform:none !important;white-space:nowrap;color:inherit;opacity:.85}
 html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hover,html .tlx-navlist li a.is-current:hover{color:#cdb98f !important}
 @media (max-width:1280px){.tlx-navlist{display:none !important}.tlx-row{height:2.4rem;padding-top:0}}
 @media (max-width:900px){.tlx-bar .tl-page-crest{padding:3rem 2rem calc(2rem + 12.2px)}.tlx-bar .tl-page-crest a{max-width:300px}}
 @media (max-width:767px){.tlx-menu-btn{right:calc(6vw + 10px)}}
 </style>
 <script>
-/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·European Project·Engagement를 더하고 Press Release 자리에 Resources(자료실)를 놓으며, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓고 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. European Project·Engagement·Resources 는 이 사이트 안의 주소다(2027-01-01). */
+/* 메뉴: 페이지 사이 이동. (1) 메뉴 줄에 Home·European Project·Engagement를 더하고 Press Release 자리에 Resources(자료실)를 놓으며, 메뉴 줄이 없는 페이지(글 본문 등)에는 다른 페이지와 같은 머리(문장 로고와 메뉴 줄)를 놓고 (2) 이 페이지에 없는 구역 링크는 홈의 그 구역으로 보내고 (3) 메뉴 줄이 보이지 않을 때 Menu 단추와 펼침 메뉴를 띄운다. European Project·Engagement·Resources 는 이 사이트 안의 주소다(2027-01-01). 메뉴 줄의 각 항목 아래에는 한국어 이름을 함께 적는다(2027-01-01). */
 (function() {
   if (window.tlxMenuReady) return;
   window.tlxMenuReady = true;
@@ -60,6 +63,20 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     if (cls) e.className = cls;
     if (text) e.textContent = text;
     return e;
+  }
+  /* 메뉴 줄의 한국어 이름. 홈의 구역 이름(소개·영역·접근·활동 지역), 각 페이지의 이름과 같다 */
+  var KR = { 'home': '홈', 'about': '소개', 'practice': '영역', 'european project': '유럽 프로젝트', 'engagement': '수임 형태', 'approach': '접근', 'theatres': '활동 지역', 'reports': '보고서', 'resources': '자료실' };
+  function withKr(a) {
+    if (!a || a.querySelector('.tlx-kr')) return;
+    var kr = KR[(a.textContent || '').replace(/\s+/g, ' ').replace(/^ | $/g, '').toLowerCase()];
+    if (!kr) return;
+    a.appendChild(document.createTextNode(' '));
+    var k = make('i', 'tlx-kr', kr);
+    k.setAttribute('lang', 'ko');
+    a.appendChild(k);
+  }
+  function krRow(list) {
+    Array.prototype.forEach.call(list.querySelectorAll('a'), withKr);
   }
   function init() {
     var isHome = !!document.getElementById('tl-about');
@@ -141,6 +158,11 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
         var h = a.getAttribute('href');
         if (h && h !== '/' && isCurrent(h)) a.classList.add('is-current');
       });
+      /* 각 항목 아래에 한국어 이름. 다른 스크립트가 나중에 넣는 항목(홈의 Engagement)에도 붙인다 */
+      krRow(list);
+      if (window.MutationObserver) {
+        new MutationObserver(function() { krRow(list); }).observe(list, { childList: true });
+      }
     });
 
     /* 메뉴 줄이 없는 페이지(Reports의 글 본문 등)에는 다른 페이지와 같은 머리를 놓는다: 문장 로고(홈으로) 아래에 메뉴 줄 */
@@ -161,6 +183,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
         var li = make('li');
         var a = make('a', isCurrent(l[0]) ? 'is-current' : '', l[1]);
         a.setAttribute('href', l[0]);
+        withKr(a);
         li.appendChild(a);
         row.appendChild(li);
       });
@@ -202,7 +225,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
       if (isCurrent(href)) a.className += ' is-current';
       nav.appendChild(a);
     }
-    entry('/', 'Home');
+    entry('/', 'Home', '홈');
     entry('/#tl-about', 'About', '소개');
     entry('/#tl-practice', 'Practice', '영역');
     var sub = make('div', 'tlx-m-sub');
@@ -220,7 +243,7 @@ html .tlx-navlist li a.is-current,html .tlx-bar .tlx-navlist li a.is-current:hov
     entry(ENGAGEMENT, 'Engagement', '수임 형태');
     entry('/#tl-approach', 'Approach', '접근');
     entry('/#tl-theatres', 'Theatres', '활동 지역');
-    entry('/reports', 'Reports');
+    entry('/reports', 'Reports', '보고서');
     entry(RESOURCES, 'Resources', '자료실');
     menu.appendChild(closeBtn);
     menu.appendChild(nav);
