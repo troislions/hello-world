@@ -1,0 +1,154 @@
+{
+ "/strategic-advisory": {
+  "en": {
+   "old": "a4d28668",
+   "new": [
+    "Strategic advisory is the design of decisions taken where information is partial and stakeholders are at odds.",
+    "We operate in environments where political risk and commercial logic cannot be separated. A regulatory shift in one jurisdiction can undo a transaction in another; a single appointment to a board can alter the balance of a venture. Our counsel covers the whole of a decision: its formal structure, the informal networks of influence, and the second- and third-order effects that surface only after commitment.",
+    "Stakeholder mapping extends beyond organisational charts. It accounts for the unstated interests of sovereign actors, the institutional memory of regulators, and the reputational calculus of principals who may never appear in formal documentation. We reconstruct the decision environment as it actually exists.",
+    "Market entry advisory covers the sequence of regulatory engagement, the choice and weighting of local partners, governance that survives political transition, and the institutions whose endorsement determines access."
+   ],
+   "newHash": "ed24b9e3",
+   "oldCount": 4
+  },
+  "kr": {
+   "old": "f8cd1bc9",
+   "new": [
+    "전략 자문은 정보가 불완전하고 이해관계자들의 이해가 엇갈리는 상황에서 의사결정의 구조를 설계하는 일입니다.",
+    "정치적 리스크와 상업적 논리를 분리할 수 없는 환경에서 활동합니다. 이런 환경에서는 한 국가의 규제 변동이 다른 국가에서 추진하는 거래의 성사 여부를 바꾸고, 이사 한 명의 선임이 사업 전체의 균형을 바꿉니다. 의사결정의 공식 구조와 비공식 영향력의 관계망, 그리고 실행 이후에야 드러나는 2차·3차 효과까지 다룹니다.",
+    "이해관계자 분석은 조직도에 나타나지 않는 범위까지 다룹니다. 국가 행위자의 드러나지 않은 이해관계, 규제기관에 축적된 선례와 관행, 공식 문서에 등장하지 않는 의사결정자의 평판 부담을 파악합니다. 의사결정 환경을 실제 그대로 재구성합니다.",
+    "시장 진입 자문은 규제기관 협의 순서, 현지 파트너의 선정과 비중, 정권 교체에도 유지되는 거버넌스, 시장 진입을 좌우하는 관계기관의 특정을 다룹니다."
+   ],
+   "newHash": "26b9c2cb",
+   "oldCount": 3
+  },
+  "h2k": {
+   "old": "자문의가치는그것이막아낸것으로측정됩니다.",
+   "new": "자문의 가치는<br>막아낸 손실로 측정됩니다."
+  }
+ },
+ "/investment-attraction": {
+  "en": {
+   "old": "74f51845",
+   "new": [
+    "Investment attraction differs from fundraising in its premise: institutional capital is committed to structure. The work runs from preparation to the executed term sheet, and its decisive part is done before the first meeting.",
+    "We work principally with technology ventures and infrastructure projects whose proposition is technically complex and whose capital requirement is substantial. In such engagements merit is seldom lacking. What is lacking is its translation into the language and risk framework of institutional allocators: sovereign wealth funds, development finance institutions, and strategic corporate investors, whose criteria run on timescales and measures quite unlike those of venture capital.",
+    "Our deliverable is a statement of the venture that an institutional investor can underwrite: the regulatory pathway, the unit economics under stress, the intellectual property architecture, the governance provisions that satisfy fiduciary obligation, and the exit mechanics that make institutional participation rational. The inventor knows what the technology does; the allocator must know what the investment returns. We put the first into the terms of the second."
+   ],
+   "newHash": "17862a6a",
+   "oldCount": 3
+  },
+  "kr": {
+   "old": "c4a26448",
+   "new": [
+    "투자 유치는 자금 조달과 전제가 다릅니다. 기관 자본은 구조를 보고 움직입니다. 업무는 사전 준비에서 텀시트 체결까지 이어지며, 결정적인 작업은 첫 면담 이전에 끝납니다.",
+    "기술적으로 복잡하고 자본 소요가 큰 기술 벤처와 인프라 프로젝트를 주로 다룹니다. 이런 사안에서 기술력이 부족한 경우는 드뭅니다. 고유한 역량을 기관투자자의 언어와 리스크 평가 체계로 제시하지 못한 데 문제가 있습니다. 국부펀드, 개발금융기관, 전략적 투자자는 벤처 캐피털과 전혀 다른 투자 기간과 지표를 기준으로 판단합니다.",
+    "산출물은 기관투자자가 투자 심사에 바로 쓸 수 있는 사업 설명서입니다. 규제 경로, 스트레스 상황의 단위 경제성, 지식재산권 구조, 수탁자 책임을 충족하는 거버넌스 조항, 기관투자자의 참여를 합리적 선택으로 만드는 투자 회수 구조를 담습니다. 발명가는 기술이 하는 일을 알고, 기관투자자는 투자의 수익을 알아야 합니다. 트로아리옹은 전자를 후자의 언어로 옮깁니다."
+   ],
+   "newHash": "780c1cf4",
+   "oldCount": 3
+  },
+  "h2e": {
+   "old": "Capitaldoesnotflowtowardpromise.Itflowstowardstructure.",
+   "new": "Capital follows structure."
+  },
+  "h2k": {
+   "old": "자본은약속을향해흐르지않습니다.구조를향해흐릅니다.",
+   "new": "자본은 구조가 갖춰진<br>곳으로 흐릅니다."
+  }
+ },
+ "/political-economy": {
+  "en": {
+   "old": "3278d176",
+   "new": [
+    "Political economy analysis reconstructs the decision environment in which principals must in fact operate: the regulatory course not yet announced, the fiscal pressure not yet reflected in sovereign credit assessments, and the informal structures of power that published frameworks omit.",
+    "Our analysis draws on direct presence in conflict-affected states, states in post-conflict transition, and frontier economies, where the gap between formal institutions and actual governance is widest. We have worked where humanitarian, commercial, and geopolitical interests meet. There an infrastructure concession is at once a development project, a diplomatic instrument, and a commercial transaction, and to misread any one of the three is to misread the whole.",
+    "We attend to structure: the fiscal arithmetic that constrains sovereign behaviour whatever the stated policy, the demographic pressures that reshape labour markets and consumer demand over decades, and the resource dependencies that create both leverage and vulnerability in bilateral relationships. We establish the structural limits within which any outcome must fall."
+   ],
+   "newHash": "b00302db",
+   "oldCount": 3
+  },
+  "kr": {
+   "old": "7a13b899",
+   "new": [
+    "정치경제 분석은 의사결정권자가 실제로 마주하는 환경을 재구성하는 작업입니다. 아직 발표되지 않은 규제 방향, 아직 국가신용등급에 반영되지 않은 재정 압력, 공개된 거버넌스 체계에 드러나지 않는 비공식 권력 구조를 다룹니다.",
+    "분석은 분쟁 영향국, 분쟁 후 전환기 국가, 그리고 공식 제도와 실제 통치의 간극이 가장 큰 프런티어 경제권에서 직접 활동한 경험에 근거합니다. 트로아리옹은 인도주의, 상업, 지정학의 이해가 한데 만나는 현장에서 활동해 왔습니다. 그런 현장에서 인프라 양허 한 건은 개발협력 사업이자 외교 수단이며 상업 거래입니다. 셋 중 하나만 잘못 읽어도 전체를 잘못 읽게 됩니다.",
+    "분석의 초점은 구조적 요인에 둡니다. 표방한 정책과 무관하게 국가의 행동을 제약하는 재정 여건, 10년 단위로 노동시장과 소비 수요를 바꾸는 인구 구조 변화, 양자 관계에서 협상력이자 취약점이 되는 자원 의존도를 살핍니다. 어떤 결과도 벗어날 수 없는 구조적 한계를 확정합니다."
+   ],
+   "newHash": "58e34a39",
+   "oldCount": 3
+  }
+ },
+ "/dispute-negotiation": {
+  "en": {
+   "old": "252a58db",
+   "new": [
+    "Dispute resolution begins long before the dispute. The interventions of greatest consequence are structural: contractual architectures that allocate risk precisely enough to keep disagreement narrow, evidential foundations laid before they are needed, and governance mechanisms that channel conflict towards resolution.",
+    "Once a dispute has arisen, our approach is forensic and strategic. We reconstruct the evidence in full, contractual, regulatory, and relational, and design a dispute strategy that maximises leverage and keeps options open. We distinguish between winning a legal argument and achieving a commercial objective: the two often diverge, and to mistake litigation for strategy is among the costliest errors in cross-border commerce. Legal services are performed by the law firms with which Trois Lions works.",
+    "Negotiation is the management of asymmetric information between parties who depend on one another. We negotiate across cultural, jurisdictional, and linguistic boundaries. The formal table is only the visible part of the decision; the informal channels determine whether an agreement survives its implementation.",
+    "We work in Korean, English, and French. Command of the three lets us see how a counterpart understands obligation, risk, and commitment, and negotiate on those terms without conceding our own."
+   ],
+   "newHash": "cd30e386",
+   "oldCount": 4
+  },
+  "kr": {
+   "old": "d0c3c754",
+   "new": [
+    "분쟁 해결은 분쟁 이전에 시작됩니다. 가장 효과가 큰 조치는 구조를 갖추는 일입니다. 이견의 폭을 좁힐 만큼 리스크를 정밀하게 배분하는 계약 구조를 설계하고, 필요해지기 전에 증거 기반을 확보하며, 갈등이 해결로 이어지도록 거버넌스 장치를 마련합니다.",
+    "분쟁이 이미 발생한 경우에는 증거를 엄밀히 확인하고 전략을 세웁니다. 계약·규제·관계 측면의 증거 관계를 빠짐없이 재구성하고, 협상력을 극대화하면서 선택지를 남겨 두는 분쟁 대응 전략을 설계합니다. 법적 쟁점에서 이기는 것과 상업적 목적을 달성하는 것을 구분합니다. 둘은 자주 어긋나며, 소송을 전략으로 혼동하는 것은 국경 간 거래에서 가장 대가가 큰 오류에 속합니다. 법률 사무는 트로아리옹과 협력 관계에 있는 법무법인이 수행합니다.",
+    "협상은 서로 의존하는 당사자 사이에서 정보 비대칭을 관리하는 작업입니다. 문화, 국가, 언어의 경계를 넘어 협상합니다. 공식 협상 테이블은 실제 의사결정 과정에서 겉으로 드러난 일부이며, 합의가 이행될지는 비공식 소통 경로에서 결정됩니다.",
+    "한국어, 영어, 프랑스어로 업무를 수행합니다. 상대방이 의무, 리스크, 약정을 어떻게 이해하는지 그 언어로 파악하고, 그 이해에 맞추어 협상하되 우리의 기준은 지킵니다."
+   ],
+   "newHash": "172f71d8",
+   "oldCount": 4
+  }
+ },
+ "/esg-governance": {
+  "en": {
+   "old": "410089b8",
+   "new": [
+    "As ESG frameworks have multiplied, disclosure has grown; accountability has not grown with it. We design governance that meets institutional scrutiny in substance.",
+    "We advise enterprises seeking access to international capital markets, where ESG credibility is a precondition of institutional engagement. Here governance is the means by which fiduciary investors satisfy themselves that management incentives, board oversight, and operational conduct serve long-term value.",
+    "Our governance design covers board composition and the independence of its oversight, the integrity of audit processes and the protection of those who conduct them, executive remuneration tied to measures of sustainable performance, and whistleblowing and grievance mechanisms that work under pressure.",
+    "ESG audit coordination is exacting. We see that the audit withstands hostile examination, that the auditors are independent in fact, and that findings are remedied in structure. An ESG programme is judged by what the enterprise does when its own reports are unfavourable."
+   ],
+   "newHash": "410d1b0",
+   "oldCount": 4
+  },
+  "kr": {
+   "old": "55cb5204",
+   "new": [
+    "ESG 기준이 늘면서 공시는 많아졌지만 책임은 그만큼 늘지 않았습니다. 트로아리옹은 기관투자자의 검증을 실질적으로 통과하는 거버넌스 구조를 설계합니다.",
+    "국제 자본시장 진입을 준비하는 기업을 자문합니다. 이 시장에서는 기관투자자와 협의할 때 ESG 신뢰성이 전제 조건입니다. 여기서 거버넌스는 경영진의 인센티브, 이사회의 감독, 회사의 운영이 장기 가치를 지키는 방향으로 맞춰져 있음을 수탁자 책임을 지는 기관투자자가 직접 확인할 수 있게 하는 장치입니다.",
+    "이사회 구성과 감독 기능의 독립성, 감사 절차의 신뢰성과 감사 수행자의 보호, 지속 가능한 성과 지표에 연동된 임원 보수 체계, 압력을 받는 상황에서도 실제로 작동하는 내부신고·고충처리 제도까지 포함해 거버넌스 구조를 설계합니다.",
+    "ESG 감사 조율은 형식에 그치지 않도록 엄밀하게 수행합니다. 감사 절차가 엄격한 외부 검증을 견디는지, 감사인이 실질적 독립성을 갖추었는지, 지적 사항을 구조 개선으로 처리하는지 확인합니다. ESG 프로그램의 신뢰성은 보고서에 불리한 내용이 나왔을 때 기업이 어떻게 행동하는지로 판가름 납니다."
+   ],
+   "newHash": "23b4c7fc",
+   "oldCount": 4
+  }
+ },
+ "/cross-border-transactions": {
+  "en": {
+   "old": "bbf7d385",
+   "new": [
+    "Cross-border transactions fail when legal systems, regulatory expectations, and cultural assumptions that were never made explicit collide. We design the transaction to account for those differences from inception.",
+    "We advise on technology transfer, joint ventures, and infrastructure concessions across Africa, the Middle East, and South and Southeast Asia. In these regions the formal legal framework often diverges from regulatory practice, and political risk is embedded in contractual performance. Whether a signed agreement is carried out depends on relationships and institutional conditions that no due diligence report fully captures.",
+    "Technology transfer demands particular precision: intellectual property protection structured across jurisdictions whose regimes differ, licensing terms set to encourage local adoption without surrendering proprietary advantage, and a phased transfer that aligns the interests of the originator with those of the local operator for the life of the engagement.",
+    "Infrastructure concessions in frontier markets require commercial, sovereign, and development finance perspectives to be integrated within a single transaction structure. We design structures in which the return sought by private capital and the public-interest obligations of the host government support each other."
+   ],
+   "newHash": "ab1a0f9",
+   "oldCount": 4
+  },
+  "kr": {
+   "old": "68ef2cf9",
+   "new": [
+    "국경 간 거래는 명시되지 않은 법체계, 규제 환경, 문화적 전제가 충돌할 때 실패합니다. 트로아리옹은 국가별 법·제도의 차이를 거래 구조의 설계 단계부터 반영합니다.",
+    "아프리카, 중동, 남아시아와 동남아시아에서 기술 이전, 합작 투자, 인프라 양허를 자문합니다. 이 지역에서는 공식 법률 체계와 실제 규제 운용이 자주 어긋나고, 정치적 리스크가 계약 이행에 내재되어 있습니다. 계약 체결과 실제 이행 사이의 간극은 관계와 제도 여건이 좌우하며, 어떤 실사 보고서도 이를 온전히 담지 못합니다.",
+    "기술 이전 자문에는 특별한 정밀함이 필요합니다. 서로 다른 지식재산권 제도를 가진 국가들에 걸친 지식재산권 보호 구조의 설계, 고유한 기술 우위를 지키면서 현지 도입을 유도하는 라이선스 조건의 조정, 계약 전 기간에 걸쳐 기술 제공자와 현지 기술 도입자의 이해를 맞추는 단계적 이전 절차의 설계가 포함됩니다.",
+    "프런티어 시장의 인프라 양허에는 상업, 정부, 개발금융의 관점을 하나의 거래 구조 안에 통합하는 작업이 필요합니다. 민간 자본의 수익 기대와 투자유치국 정부의 공익 의무가 서로를 뒷받침하는 구조를 설계합니다."
+   ],
+   "newHash": "86296e2e",
+   "oldCount": 4
+  }
+ }
+}
