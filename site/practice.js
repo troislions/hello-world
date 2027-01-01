@@ -231,11 +231,11 @@
 
     '/esg-governance': {
       label: ['ESG &amp; Governance', 'ESG·거버넌스'],
-      lead: ['Governance architectures that satisfy institutional scrutiny through the substance of compliance, for enterprises seeking access to international capital markets.',
+      lead: ['Governance architectures that satisfy institutional scrutiny through the substance of compliance, for companies seeking access to international capital markets.',
         '국제 자본시장 진입을 준비하는 기업을 위해, 기관투자자의 검증을 실질적으로 통과하는 거버넌스 구조를 설계합니다.'],
       when: {
         items: [
-          ['Enterprises seeking access to international capital markets.', '국제 자본시장 진입을 준비하는 기업'],
+          ['Companies seeking access to international capital markets.', '국제 자본시장 진입을 준비하는 기업'],
           ['Where ESG credibility is a precondition of institutional engagement.', 'ESG 신뢰성이 기관투자자 협의의 전제 조건인 경우'],
           ['When an ESG audit must withstand adversarial examination.', 'ESG 감사가 엄격한 외부 검증을 견뎌야 하는 경우'],
           ['When audit findings call for structural remediation.', '감사 지적 사항에 구조적 시정이 필요한 경우']
@@ -913,9 +913,9 @@
     '/esg-governance': {
       en: ['410089b8', [
         'As ESG frameworks have multiplied, disclosure has grown; accountability has not grown with it. We design governance that meets institutional scrutiny in substance.',
-        'We advise enterprises seeking access to international capital markets, where ESG credibility is a precondition of institutional engagement. Here governance is the means by which fiduciary investors satisfy themselves that management incentives, board oversight, and operational conduct serve long-term value.',
+        'We advise companies seeking access to international capital markets, where ESG credibility is a precondition of institutional engagement. Here governance is the means by which fiduciary investors satisfy themselves that management incentives, board oversight, and operational conduct serve long-term value.',
         'Our governance design covers board composition and the independence of its oversight, the integrity of audit processes and the protection of those who conduct them, executive remuneration tied to measures of sustainable performance, and whistleblowing and grievance mechanisms that work under pressure.',
-        'ESG audit coordination is exacting. We see that the audit withstands hostile examination, that the auditors are independent in fact, and that findings are remedied in structure. An ESG programme is judged by what the enterprise does when its own reports are unfavourable.']],
+        'ESG audit coordination is exacting. We see that the audit withstands hostile examination, that the auditors are independent in fact, and that findings are remedied in structure. An ESG programme is judged by what the company does when its own reports are unfavourable.']],
       kr: ['55cb5204', [
         'ESG 기준이 늘면서 공시는 많아졌지만 책임은 그만큼 늘지 않았습니다. 트로아리옹은 기관투자자의 검증을 실질적으로 통과하는 거버넌스 구조를 설계합니다.',
         '국제 자본시장 진입을 준비하는 기업을 자문합니다. 이 시장에서는 기관투자자와 협의할 때 ESG 신뢰성이 전제 조건입니다. 여기서 거버넌스는 경영진의 인센티브, 이사회의 감독, 회사의 운영이 장기 가치를 지키는 방향으로 맞춰져 있음을 수탁자 책임을 지는 기관투자자가 직접 확인할 수 있게 하는 장치입니다.',
@@ -942,7 +942,39 @@
     if (fnv(now) !== rv[0]) return;
     el.innerHTML = rv[1].map(function (t) { return '<p>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>'; }).join('');
   }
+  /* the six cards at the foot of each page (the page's own block): the descriptions revised together with the home page, and each description in Korean.
+     Only a description that still reads as before is replaced; the Korean line is added once, after the English one. */
+  var NAV_DESC = {
+    'End-to-end capital formation and investment structuring for technology and infrastructure ventures, from institutional engagement to term sheet execution.':
+      'Capital formation and investment structuring for technology and infrastructure ventures, from the first institutional approach to the executed term sheet.',
+    'Contextual analysis of political risk, regulatory trajectories, and macroeconomic dynamics in frontier markets, grounded in field-level intelligence.':
+      'Analysis of political risk, regulatory direction, and macroeconomic conditions in frontier markets, founded on intelligence gathered in the field.',
+    'Pre-litigation strategy, commercial dispute resolution, and structured negotiation for complex multi-party conflicts with cross-border dimensions.':
+      'Dispute strategy and structured negotiation for complex multi-party conflicts with cross-border dimensions.',
+    'Governance architecture, ESG audit coordination, and compliance design for enterprises seeking institutional credibility in international capital markets.':
+      'Governance architecture, ESG audit coordination, and compliance design for companies seeking institutional credibility in international capital markets.'
+  };
+  var NAV_KR = {
+    '/strategic-advisory': '규제와 정치 환경이 서로 다른 여러 국가에서 활동하는 의사결정권자를 위해 의사결정 구조를 설계하고 이해관계자를 분석합니다.',
+    '/investment-attraction': '기술·인프라 사업의 자본 조달과 투자 구조 설계를 기관투자자 협의부터 텀시트 체결까지 수행합니다.',
+    '/political-economy': '프런티어 시장의 정치적 리스크, 규제 방향, 거시경제 여건을 현장 정보에 근거해 분석합니다.',
+    '/dispute-negotiation': '국경을 넘는 다자간 분쟁에서 분쟁 대응 전략을 수립하고 협상을 수행합니다.',
+    '/esg-governance': '국제 자본시장에 진입하려는 기업의 거버넌스 구조를 설계하고 ESG 감사를 조율합니다.',
+    '/cross-border-transactions': '아프리카, 중동, 남아시아·동남아시아의 기술 이전, 합작 투자, 인프라 양허 사업을 자문합니다.'
+  };
+  function navCards() {
+    var lb = document.querySelector('.tl-practice-nav .tl-practice-nav-label');
+    if (lb && /·\s*영역\s*$/.test(lb.textContent)) lb.innerHTML = lb.innerHTML.replace(/영역(\s*)$/, '업무 분야$1');   /* the name of the section, as on the home page */
+    [].slice.call(document.querySelectorAll('.tl-practice-nav .tl-practice-nav-item')).forEach(function (a) {
+      var p = a.querySelector('p:not(.tlp-nav-kr)'), path = (a.getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+      if (p) { var t = p.textContent.replace(/\s+/g, ' ').trim(); if (NAV_DESC.hasOwnProperty(t)) p.textContent = NAV_DESC[t]; }
+      if (!NAV_KR.hasOwnProperty(path) || a.querySelector('.tlp-nav-kr')) return;
+      var k = document.createElement('p'); k.className = 'tlp-nav-kr'; k.setAttribute('lang', 'ko'); k.textContent = NAV_KR[path];
+      if (p && p.parentNode === a) a.insertBefore(k, p.nextSibling); else a.appendChild(k);
+    });
+  }
   function init() {
+    try { navCards(); } catch (e) {}
     var d = PAGES[(window.TLP_PATH || location.pathname).replace(/\/+$/, '')];
     var content = document.querySelector('.tl-content');
     if (!d || !content || content.querySelector('.tlp-root')) return;

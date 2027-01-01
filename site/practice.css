@@ -538,3 +538,7 @@
 html.tlp-on .fluid-engine>.fe-block{grid-column:1/-1!important}
 html.tlp-on #footer-sections .sqs-row{margin-left:0!important;margin-right:0!important}   /* the footer row stood 17px outside the text margin on each side */
 }
+
+/* 2027-01-01 · 바닥의 여섯 분야 카드: 영문 설명 아래의 국문 설명 (practice.js 의 navCards 가 넣는다). 영문 설명이 나타날 때 함께 나타난다. */
+.tl-practice-nav .tl-practice-nav-item p.tlp-nav-kr{margin:-.45rem 0 1rem;font-family:'Noto Serif KR',serif;font-size:.78rem;line-height:1.9;font-weight:400;letter-spacing:0;color:rgba(247,245,242,.64);word-break:keep-all;transition:opacity .9s ease}
+.tl-practice-nav .tl-practice-nav-item p.preFade:not(.fadeIn)+p.tlp-nav-kr{opacity:0}

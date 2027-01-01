@@ -53,7 +53,10 @@
       'Analysis of political risk, regulatory direction, and macroeconomic conditions in frontier markets, founded on intelligence gathered in the field.',
     /* 04: the same term the Dispute & Negotiation page gave up (work that reads as the practice of law is done by the partner law firms) */
     'Pre-litigation strategy, commercial dispute resolution, and structured negotiation for complex multi-party conflicts with cross-border dimensions.':
-      'Dispute strategy and structured negotiation for complex multi-party conflicts with cross-border dimensions.'
+      'Dispute strategy and structured negotiation for complex multi-party conflicts with cross-border dimensions.',
+    /* 05: "enterprises" outside the institutional terms (small and medium-sized enterprises, micro-enterprises) reads as "companies" */
+    'Governance architecture, ESG audit coordination, and compliance design for enterprises seeking institutional credibility in international capital markets.':
+      'Governance architecture, ESG audit coordination, and compliance design for companies seeking institutional credibility in international capital markets.'
   };
   /* the six practices in Korean: the page's blocks carry the English description only */
   var DESC_KR = {
