@@ -161,7 +161,7 @@
     for (i = 0; i < ps.length; i++) { x = norm(ps[i].textContent); if (x) t.push(x); }
     var h = d.querySelector('#siteWrapper h1.entry-title, #siteWrapper .blog-item-title h1, #siteWrapper .blog-item-title');
     var g = h ? fnv(norm(h.textContent) + '\n' + t.join('\n')) : '';
-    return !!h && (g === "144abb0e" || g === "f569e2be");
+    return !!h && (g === "144abb0e");
   }
   function start() { var ok = false; try { ok = same(); } catch (e) {} if (ok) mount(); else if (T.fail) T.fail(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
